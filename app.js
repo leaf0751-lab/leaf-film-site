@@ -1,0 +1,247 @@
+(function () {
+  const S = window.SITE, P = S.projects, app = document.getElementById('app');
+  const img = k => `img/${k}.jpg`;
+  const VR = { '1244675606': 426/180, '1244671665': 240/426, '1139815821': 426/240, '1105013649': 426/240, '1120595898': 240/300 };
+  const vid = u => (u || '').match(/vimeo\.com\/(\d+)/)?.[1];
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let timer = null, base = null; // base = 'landing' | 'work' | 'about'
+
+  const socials = () => [['Behance', S.links.behance], ['Instagram', S.links.instagram], ['Vimeo', S.links.vimeo]].filter(x => x[1]).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('&nbsp;&nbsp;&nbsp;');
+  const menu = active => `
+  <div class="menu" id="menu">
+    <div class="top"><a class="brand" href="#/">${S.name}</a><button class="menuBtn" data-close>CLOSE</button></div>
+    <div class="big"><a href="#/work" class="${active === 'work' ? 'on' : ''}">Work</a><a href="#/about" class="${active === 'about' ? 'on' : ''}">About</a><a href="#/about">Contact</a></div>
+    <div class="ps"><span class="mono ac">Work</span>${P.map(p => `<a href="#/work/${p.slug}">${esc(p.title)}</a>`).join('')}</div>
+    <div class="ft">${S.email}<br>${socials()}</div>
+  </div>`;
+
+  /* ---------- Landing ---------- */
+  function landing() {
+    const P = window.SITE.projects.filter(p => !p.hideHome);
+    app.innerHTML = `
+    <section class="landing page" id="top">
+      ${P.map((p, i) => `<div class="bg ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}"><img src="${img(p.bg)}" alt=""></div>`).join('')}
+      <div class="top"><a class="brand" href="#/">MINSUNG JI</a>
+        <nav class="nav"><a href="#/work">WORK</a><a href="#/about">ABOUT</a><a href="#/about">CONTACT</a></nav>
+        <button class="menuBtn" data-open>MENU</button></div>
+      <div class="list">${P.map((p, i) => `<a href="#/work/${p.slug}" data-i="${i}" class="${i === 0 ? 'on' : ''}">${esc(p.title)}</a>`).join('')}
+        <a class="all" href="#/work">VIEW ALL WORKS →</a></div>
+      <div class="foot"><div class="l"><a href="mailto:${S.email}">CONTACT</a>${S.links.behance ? `<a href="${S.links.behance}" target="_blank">BEHANCE</a>` : ''}${S.links.instagram ? `<a href="${S.links.instagram}" target="_blank">INSTAGRAM</a>` : ''}</div>
+        <div class="progress">${P.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
+        <div>© MINSUNG JI / 2026</div></div>
+      <a class="scrollcue" href="#/work"><span>SCROLL</span><i></i></a>
+    </section>${workSection()}${menu('')}`;
+    observe();
+    const bgs = [...app.querySelectorAll('.bg')], links = [...app.querySelectorAll('.list a[data-i]')], dots = [...app.querySelectorAll('.progress i')];
+    let cur = 0;
+    const set = i => { cur = i; bgs.forEach((b, j) => b.classList.toggle('on', j === i)); links.forEach((l, j) => l.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+    const restart = () => { clearInterval(timer); timer = setInterval(() => set((cur + 1) % P.length), 4500); };
+    links.forEach(l => l.addEventListener('mouseenter', () => { set(+l.dataset.i); restart(); }));
+    restart();
+  }
+
+  /* ---------- Shell (work / about) ---------- */
+  const shell = (inner, page, embedded, cur) => `
+  <div class="mbar"><a class="logo" href="#/">MINSUNG JI</a><button class="menuBtn" data-open>MENU</button></div>
+  <div class="shell page">
+    <aside class="side">
+      <a class="logo" href="#/">MINSUNG JI</a>
+      <a class="h" href="#/work">WORK</a>
+      ${P.map(p => `<a class="p ${cur === p.slug ? 'on' : ''}" href="#/work/${p.slug}">${esc(p.title)}</a>`).join('')}
+      <a class="p lablink ${cur === 'lab' ? 'on' : ''}" href="#/lab">Interaction Lab ✦</a>
+      <div class="gap"></div>
+      <a class="p ${page === 'about' ? 'on' : ''}" href="#/about">About</a><a class="p" href="#/about">Contact</a>
+      <div class="gap"></div><div class="soc">${S.links.behance ? `<a href="${S.links.behance}" target="_blank">Bē</a>` : ''}${S.links.instagram ? `<a href="${S.links.instagram}" target="_blank">◎</a>` : ''}${S.links.vimeo ? `<a href="${S.links.vimeo}" target="_blank">▶</a>` : ''}</div>
+    </aside>
+    <main class="main">${inner}</main>
+  </div>${embedded ? '' : menu(page)}`;
+
+  function workSection() {
+    return `<div id="work">${shell(`<div class="grid">${P.map(p => `
+      <a class="card reveal" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}</div>`, 'work', true)}</div>`;
+  }
+  function work() {
+    app.innerHTML = shell(`<div class="grid">${P.map(p => `
+      <a class="card reveal" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}</div>`, 'work');
+    observe();
+  }
+  function about() {
+    app.innerHTML = shell(`<div class="about">
+      <div class="mono ac">About</div>
+      <h1>관찰에서 메시지로.<br>시점이 감정을 만들고,<br>빛이 형태를 드러냅니다.</h1>
+      <p class="kr">콘티와 프리비즈로 장면을 먼저 설계하고, 룩뎁과 컴포지팅으로 빛과 분위기를 완성하는 3D 모션 아티스트입니다. 3D로 비효율적인 컷은 생성형 AI로 만들고, 그레인 · 렌즈 · 톤을 맞춰 3D 컷과 하나로 잇는 방식을 직접 실험해 왔습니다.</p>
+      <div class="list">
+        <div class="it"><span class="mono">2026</span><span>Pwnisher 13th Community Challenge — TOP 100</span></div>
+        <div class="it"><span class="mono">3D</span><span>Cinema 4D · Octane · Redshift · ZBrush · Marvelous · Substance</span></div>
+        <div class="it"><span class="mono">FX</span><span>EmberGen · Unreal Engine · MetaHuman</span></div>
+        <div class="it"><span class="mono">POST</span><span>After Effects · Premiere Pro · Photoshop</span></div>
+        <div class="it"><span class="mono">AI</span><span>ComfyUI · Generative Video · 3D × AI Compositing</span></div>
+      </div>
+      <div><div class="mono">Contact</div><a class="mail" href="mailto:${S.email}">${S.email}</a><div class="kr" style="margin-top:10px">${socials()}</div></div>
+    </div>`, 'about');
+    observe();
+  }
+
+  /* ---------- Behance-style project viewer ---------- */
+  function cell(k, ratio, shape) { return `<div class="cell ${shape || ''}" style="aspect-ratio:${ratio}"><img src="${img(k)}" alt="" loading="lazy"></div>`; }
+  function modules(b) {
+    let h = '';
+    if (b.label) h += `<div class="module sub">${esc(b.label)}</div>`;
+    if (b.k === 'row') {
+      const shape = b.round ? 'round' : b.capsule ? 'capsule' : '';
+      const n = b.items.length, pad = shape || n >= 4;
+      h += `<div class="module img ${pad ? 'pad' : ''}" style="grid-template-columns:repeat(${n},1fr)">${b.items.map(([k]) => cell(k, b.ratio, shape)).join('')}</div>`;
+      if (b.items.some(([, c]) => c)) h += `<div class="module caps" style="grid-template-columns:repeat(${n},1fr)">${b.items.map(([, c]) => { if (!c) return '<div></div>'; const [a, d] = c.split('\n'); return d !== undefined ? `<div><div class="c1">${esc(a)}</div><div class="c2 kr">${esc(d)}</div></div>` : `<div class="c0">${esc(a)}</div>`; }).join('')}</div>`;
+      return h;
+    }
+    if (b.k === 'cols') return h + `<div class="module info"><div class="cols">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div></div>`;
+    if (b.k === 'parts') return h + `<div class="module info"><div class="parts">${b.groups.map(([g, its]) => `<div><div class="mono ac" style="margin-bottom:12px">${g}</div>${its.map(([a, t]) => `<div class="it"><b>${a}</b><span class="kr">${esc(t)}</span></div>`).join('')}</div>`).join('')}</div></div>`;
+    if (b.k === 'feature') return h + `<div class="module img">${cell(b.img, '16/9')}</div><div class="module text" style="padding-top:40px"><div class="mono">${b.label}</div><h2 style="font-size:24px">${esc(b.title)}</h2><p class="kr" style="text-align:left">${esc(b.text)}</p></div>`;
+    if (b.k === 'refList') return `<div class="module info"><div class="ref"><div class="im">${cell(b.img, '1/1')}</div><div>${b.items.map(([a, t]) => `<div class="it"><span class="mono ac">${a}</span><span class="kr">${t}</span></div>`).join('')}</div></div></div>`;
+    if (b.k === 'stats') return h + `<div class="module info"><div class="stats">${b.items.map(([n, l]) => `<div><b class="${/^AI/.test(l) ? 'ac' : ''}">${n}</b><span class="mono">${l}</span></div>`).join('')}</div></div>`;
+    return h;
+  }
+  function embed(u) {
+    const m = u.match(/vimeo\.com\/(\d+)/); if (m) return `https://player.vimeo.com/video/${m[1]}?autoplay=1&quality=4k&title=0&byline=0&portrait=0&badge=0&dnt=1`;
+    const y = u.match(/(?:youtu\.be\/|v=)([\w-]{11})/); if (y) return `https://www.youtube.com/embed/${y[1]}?autoplay=1`;
+    return u;
+  }
+  function detail(slug) {
+    const i = P.findIndex(p => p.slug === slug); if (i < 0) { location.hash = '#/work'; return; }
+    const p = P[i], prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+    const film = `<div class="film ${p.vbg ? 'vert' : ''}" style="aspect-ratio:${p.heroRatio}">${p.vbg ? `<img class="blur" src="${img(p.vbg)}" alt=""><img class="fg" src="${img(p.vbg)}" alt="${esc(p.title)}">` : `<img src="${img(p.hero)}" alt="${esc(p.title)}">`}${p.film ? `<div class="ov" data-video="${p.video || ''}"><div class="play"></div><span class="mono" style="color:#f5f5f2">${p.film}</span></div>` : ''}</div>`;
+    const intro = `<div class="intro"><h1>${esc(p.title)}</h1><div class="sub">${esc(p.sub)}</div>
+      <div class="meta">${p.info.map(([a, b]) => `<div><div class="mono">${a}</div><div class="kr">${esc(b)}</div></div>`).join('')}</div>
+      ${(p.behance||(p.extra&&p.extra.length))?`<div class="links">${p.behance?`<a href="${p.behance}" target="_blank" rel="noopener">View on Behance ↗</a>`:''}${(p.extra||[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}</div>`;
+    const body = p.sections.map(s => `<div class="module text"><div class="mono">${esc(s.label)}</div><h2>${esc(s.title)}</h2>${s.body ? `<p class="kr">${esc(s.body)}</p>` : ''}</div>${s.blocks.map(modules).join('')}`).join('');
+    const end = `<div class="endnav">
+      <a href="#/work/${prev.slug}"><span class="mono">← Previous</span><div class="im"><img src="${img(prev.thumb)}" alt="" loading="lazy"></div><h3>${esc(prev.title)}</h3></a>
+      <a href="#/work/${next.slug}"><span class="mono">Next →</span><div class="im"><img src="${img(next.thumb)}" alt="" loading="lazy"></div><h3>${esc(next.title)}</h3></a></div>`;
+    app.innerHTML = shell(`<article class="sheet detail" data-prev="${prev.slug}" data-next="${next.slug}">${film}${intro}${body}${end}</article>`, 'work', false, p.slug);
+    window.scrollTo(0, 0);
+    const ov = app.querySelector('.film .ov');
+    if (ov) ov.addEventListener('click', () => { const u = ov.dataset.video; if (!u) return; const fm = ov.parentElement, r = VR[vid(u)]; fm.insertAdjacentHTML('beforeend', `<iframe src="${embed(u)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`); if (r && r < 1.5) { fm.classList.add('vert','playing'); const f = fm.lastElementChild; f.style.width = (r / (fm.clientWidth / fm.clientHeight) * 100) + '%'; f.style.left = '50%'; f.style.transform = 'translateX(-50%)'; } ov.remove(); });
+  }
+
+
+  /* ---------- Interaction Lab ---------- */
+  function lab() {
+    const sec = (n, t, d, inner) => `<section class="lx reveal"><div class="lx-h"><span class="mono">${n}</span><h2>${t}</h2><p class="kr">${d}</p></div>${inner}</section>`;
+    const wiper = (a, b, r, la, lb) => `<div class="wipe" style="aspect-ratio:${r}"><img src="${img(b)}" alt=""><div class="wtop"><img src="${img(a)}" alt=""></div><div class="wbar"><i></i></div><span class="wl">${la}</span><span class="wr">${lb}</span></div>`;
+    app.innerHTML = shell(`<article class="lab">
+      <header class="lab-h"><span class="mono">Test page</span><h1>INTERACTION LAB</h1><p class="sub">상세 페이지에 넣을 수 있는 인터랙션 디자인 테스트</p></header>
+      ${sec('01', 'Before / After Wiper', '가운데 바를 좌우로 드래그하세요. 클레이 → 최종 렌더, 3D 원본 → 컴포지팅 비교에 사용.',
+        `<div class="two">${wiper('h_c1_body', 'h_c3_final', '782/1160', 'BODY', 'FINAL')}${wiper('sy_c1', 'sy_f1', '1203/870', 'CLAY', 'RENDER')}</div>`)}
+      ${sec('02', 'Hover Swap', '이미지 위에 마우스를 올리면 다른 단계 이미지로 전환됩니다. 와이어 → 렌더에 적합.',
+        `<div class="three">${[['sy_c2','sy_f2'],['sy_c3','sy_f3'],['sy_c4','sy_f4']].map(([a,b])=>`<div class="hswap"><img src="${img(a)}" alt=""><img class="b" src="${img(b)}" alt=""></div>`).join('')}</div>`)}
+      ${sec('03', 'Drag Scrub Sequence', '이미지 위에서 좌우로 드래그하면 프레임이 넘어갑니다. 턴테이블 / 제작 과정에 사용.',
+        `<div class="scrub" data-frames="h_c1_body,h_c2_cloth,h_c3_final"><img src="${img('h_c1_body')}" alt=""><div class="sbar"><i></i></div><span class="mono">← DRAG →</span></div>`)}
+      ${sec('04', 'Ambient Video Loop', 'GIF 대신 무음 자동재생 루프 영상. 스크롤해서 보이면 재생됩니다.',
+        `<div class="loop"><iframe data-src="https://player.vimeo.com/video/1244675606?background=1&autoplay=1&loop=1&muted=1&dnt=1" allow="autoplay; fullscreen"></iframe></div>`)}
+      ${sec('05', 'Parallax', '스크롤에 따라 이미지가 프레임 안에서 천천히 움직입니다.',
+        `<div class="para"><img src="${img('s012_126')}" alt=""></div>`)}
+      ${sec('06', 'Horizontal Drag Gallery', '스타일프레임을 옆으로 드래그(또는 가로 스크롤)해서 넘겨봅니다.',
+        `<div class="hgal">${['az_s1','az_s2','az_s3','az_s4','az_s5','az_l1','az_l2','az_l3'].map(k=>`<img src="${img(k)}" alt="" draggable="false">`).join('')}</div>`)}
+      ${sec('07', '3D Tilt Card', '마우스 위치에 따라 카드가 기울어집니다.',
+        `<div class="tiltw"><div class="tilt"><img src="${img('s032_310')}" alt=""></div></div>`)}
+      ${sec('08', 'Lightbox', '이미지를 클릭하면 크게 열리고 ← → 키로 넘겨봅니다.',
+        `<div class="three lb">${['vo_l1','vo_l2','vo_l3','vo_l4','vo_l5','vo_l6'].map(k=>`<img src="${img(k)}" alt="" data-lb>`).join('')}</div>`)}
+      ${sec('09', 'Scroll Reveal', '지금 이 페이지의 각 섹션처럼 화면에 들어올 때 서서히 떠오릅니다. (전체 사이트 적용 중)', '')}
+    </article>`, 'lab', false, 'lab');
+    window.scrollTo(0, 0); observe();
+    // wiper
+    app.querySelectorAll('.wipe').forEach(w => {
+      const set = x => { const r = w.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (x - r.left) / r.width)) * 100; w.style.setProperty('--p', p + '%'); };
+      let on = false;
+      w.addEventListener('pointerdown', e => { on = true; w.setPointerCapture(e.pointerId); set(e.clientX); });
+      w.addEventListener('pointermove', e => { if (on) set(e.clientX); });
+      w.addEventListener('pointerup', () => on = false);
+    });
+    // scrub
+    app.querySelectorAll('.scrub').forEach(s => {
+      const fr = s.dataset.frames.split(','), im = s.querySelector('img'), bar = s.querySelector('.sbar i');
+      fr.forEach(k => { const i = new Image(); i.src = img(k); });
+      let on = false;
+      const set = x => { const r = s.getBoundingClientRect(); const t = Math.max(0, Math.min(.999, (x - r.left) / r.width)); im.src = img(fr[Math.floor(t * fr.length)]); bar.style.width = (t * 100) + '%'; };
+      s.addEventListener('pointerdown', e => { on = true; s.setPointerCapture(e.pointerId); set(e.clientX); });
+      s.addEventListener('pointermove', e => { if (on || e.pointerType === 'mouse') set(e.clientX); });
+      s.addEventListener('pointerup', () => on = false);
+    });
+    // loop video lazy
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target; f.src = f.dataset.src; io.unobserve(f); } }));
+    app.querySelectorAll('.loop iframe').forEach(f => io.observe(f));
+    // parallax
+    const pr = app.querySelector('.para img');
+    const onScroll = () => { if (!document.body.contains(pr)) return window.removeEventListener('scroll', onScroll); const r = pr.parentElement.getBoundingClientRect(); const t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; pr.style.transform = `translateY(${t * -80}px) scale(1.25)`; };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // drag gallery
+    const g = app.querySelector('.hgal'); let gx = null, sl = 0;
+    g.addEventListener('pointerdown', e => { gx = e.clientX; sl = g.scrollLeft; g.setPointerCapture(e.pointerId); g.classList.add('drag'); });
+    g.addEventListener('pointermove', e => { if (gx !== null) g.scrollLeft = sl - (e.clientX - gx); });
+    g.addEventListener('pointerup', () => { gx = null; g.classList.remove('drag'); });
+    // tilt
+    const tw = app.querySelector('.tiltw'), tc = tw.querySelector('.tilt');
+    tw.addEventListener('pointermove', e => { const r = tw.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tc.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`; });
+    tw.addEventListener('pointerleave', () => tc.style.transform = '');
+    // lightbox
+    const lbs = [...app.querySelectorAll('[data-lb]')];
+    lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => x.src), i)));
+  }
+  function openLb(list, i) {
+    const o = document.createElement('div'); o.className = 'lbox';
+    const show = () => o.innerHTML = `<img src="${list[i]}" alt=""><span class="mono">${i + 1} / ${list.length}</span>`;
+    show(); document.body.appendChild(o);
+    const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); } };
+    const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
+    o.addEventListener('click', close); document.addEventListener('keydown', key, true);
+  }
+
+  function jump(id, smooth) {
+    const el = document.getElementById(id); if (!el) return;
+    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  function hoverPlay() {
+    app.querySelectorAll('.card').forEach(c => {
+      const p = P.find(x => c.getAttribute('href') === '#/work/' + x.slug); const m = p && p.video && p.video.match(/vimeo\.com\/(\d+)/); if (!m) return;
+      const th = c.querySelector('.th'); th.classList.add('hv'); let t;
+      c.addEventListener('mouseenter', () => { t = setTimeout(() => { if (th.querySelector('iframe')) return; th.insertAdjacentHTML('beforeend', `<iframe src="https://player.vimeo.com/video/${m[1]}?background=1&autoplay=1&loop=1&muted=1&dnt=1" allow="autoplay"></iframe>`); const f = th.querySelector('iframe'); const vr = VR[m[1]] || 16/9, tr = th.clientWidth / th.clientHeight; if (vr < 1) { th.classList.add('vplay'); f.style.height = '100%'; f.style.width = (vr / tr * 100) + '%'; } else if (vr > tr) { f.style.height = '100%'; f.style.width = (vr / tr * 100) + '%'; } else { f.style.width = '100%'; f.style.height = (tr / vr * 100) + '%'; } f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 400)); }, 150); });
+      c.addEventListener('mouseleave', () => { clearTimeout(t); th.classList.remove('vplay'); th.querySelector('iframe')?.remove(); });
+    });
+  }
+  function observe() {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+    app.querySelectorAll('.reveal').forEach(el => io.observe(el)); hoverPlay();
+  }
+
+  /* ---------- Router ---------- */
+  function route() {
+    const h = location.hash.replace(/^#/, '') || '/';
+    const m = h.match(/^\/work\/(.+)$/);
+    clearInterval(timer);
+    if (m) { base = 'detail'; detail(m[1]); return; }
+    if (h === '/lab') { base = 'lab'; lab(); return; }
+    const target = h === '/about' ? 'about' : 'home';
+    if (target === base) { if (target === 'home') jump(h === '/work' ? 'work' : 'top', true); return; }
+    base = target;
+    if (target === 'about') { about(); window.scrollTo(0, 0); return; }
+    landing();
+    if (h === '/work') jump('work', false); else window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const same = e.target.closest('a[href="#/work"], a[href="#/"]');
+    if (same && same.getAttribute('href') === (location.hash || '#/') && base === 'home') { e.preventDefault(); jump(same.getAttribute('href') === '#/work' ? 'work' : 'top', true); }
+    if (e.target.closest('[data-open]')) document.getElementById('menu')?.classList.add('open');
+    if (e.target.closest('[data-close]') || e.target.closest('.menu a')) document.getElementById('menu')?.classList.remove('open');
+  });
+  document.addEventListener('keydown', e => {
+    const d = app.querySelector('.detail'); if (!d) return;
+    if (e.key === 'Escape') location.hash = '#/work';
+    if (e.key === 'ArrowRight') location.hash = '#/work/' + d.dataset.next;
+    if (e.key === 'ArrowLeft') location.hash = '#/work/' + d.dataset.prev;
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
