@@ -560,3 +560,6 @@ html.enter .side{animation:none}
   .grid .card:hover .th img{scale:1.02}
 }
 .clabel{display:none!important}
+
+/* remove landing tagline */
+.lv .tag{display:none!important}
