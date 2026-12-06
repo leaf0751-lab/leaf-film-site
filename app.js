@@ -66,7 +66,7 @@
     };
     function build(y) {
       const cl = v => Math.min(1, Math.max(0, v)), ez = k => 1 - Math.pow(1 - k, 4), h = innerHeight;
-      const p = cl((y - (workEl.offsetTop - h * 0.78)) / (h * 0.8));
+      const p = cl((y - (workEl.offsetTop - h * (innerWidth < 820 ? 1.02 : 0.78))) / (h * 0.8));
       workEl.classList.remove('leave'); workEl.classList.toggle('arrive', p > 0);
       const side = [...workEl.querySelectorAll('.side > *')], fil = workEl.querySelector('.filters'), grid = workEl.querySelector('.grid');
       const cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1;
