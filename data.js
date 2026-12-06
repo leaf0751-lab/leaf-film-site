@@ -11,7 +11,7 @@ window.SITE = {
   home: ['mclaren', 'silent', 'azor', 'max-in-space', 'sony-fx3', 'oakley-plantaris', 'ui', '3di'],
   works: [
     {
-      slug: 'silent', type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
+      slug: 'silent', tags: ['cinematic'], type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
       thumb: 't_silent', bg: 'bg_silent', hero: 's012_126', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606',
       info: [['PERIOD', '약 6개월'], ['RUNTIME', '1:12 · 2.39:1 · 24fps'], ['ROLE', '2인 팀 프로젝트\n콘티 · 프리비즈 · 레이아웃 · 캐릭터 · 컴포지팅 · 사운드 담당\n기획 · 룩뎁 · 렌더 공동'], ['TOOLS', 'Cinema 4D · Octane · Redshift\nZBrush · Marvelous · Substance\nEmberGen · After Effects · Premiere']],
       sections: [
@@ -42,7 +42,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'azor', type: 'film', ratio: 240/426, title: 'THE FALLEN DEITY : AZOR', sub: 'Cinematic Card Character · 2026', kind: 'Pwnisher TOP 100',
+      slug: 'azor', tags: ['cinematic'], type: 'film', ratio: 240/426, title: 'THE FALLEN DEITY : AZOR', sub: 'Cinematic Card Character · 2026', kind: 'Pwnisher TOP 100',
       thumb: 't_azor', bg: 'bg_azor', vbg: 'v_azor', hero: 's014_142', heroRatio: '16/9', film: 'WATCH FILM · 0:05', video: 'https://vimeo.com/1244671665', behance: '', extra: [['Pwnisher Challenge', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=423s']],
       info: [['PERIOD', '약 2~3주'], ['RUNTIME', '5s · Vertical 4K'], ['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher Challenge\nTOP 100 (2026.08)'], ['TOOLS', 'C4D · Octane · ZBrush\nMarvelous · Substance\nEmberGen · After Effects']],
       sections: [
@@ -62,7 +62,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'max-in-space', type: 'film', ratio: 426/240, title: 'MAX IN SPACE', sub: '3D Character Animation · 2025', kind: '3D Character Animation',
+      slug: 'max-in-space', tags: ['character'], type: 'film', ratio: 426/240, title: 'MAX IN SPACE', sub: '3D Character Animation · 2025', kind: '3D Character Animation',
       thumb: 't_max', bg: 'bg_max', hero: 's020_206', heroRatio: '16/9', film: 'WATCH FILM · 0:33', video: 'https://vimeo.com/1139815821', behance: 'https://www.behance.net/gallery/239133727/MAX-IN-SPACE',
       info: [['PERIOD', '약 1개월'], ['RUNTIME', '33s · 16:9 FHD'], ['ROLE', '개인 작업 · 전 과정'], ['TOOLS', 'Cinema 4D · Redshift · Substance\nAfter Effects · Premiere · Photoshop']],
       sections: [
@@ -79,7 +79,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'sony-fx3', type: 'film', ratio: 426/240, title: 'SONY FX3', sub: '3D Product Film · 2025', kind: '3D Product Film',
+      slug: 'sony-fx3', tags: ['product'], type: 'film', ratio: 426/240, title: 'SONY FX3', sub: '3D Product Film · 2025', kind: '3D Product Film',
       thumb: 't_sony', bg: 'bg_sony', hero: 's025_246', heroRatio: '16/9', film: 'WATCH FILM · 0:27', video: 'https://vimeo.com/1105013649', behance: 'https://www.behance.net/gallery/231302587/Sony-FX3',
       info: [['PERIOD', '약 2주'], ['RUNTIME', '27s · 16:9 FHD'], ['ROLE', '개인 작업 · 전 과정'], ['TOOLS', 'Cinema 4D · Redshift · Substance\nAfter Effects · Premiere · Photoshop']],
       sections: [
@@ -94,7 +94,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'oakley-plantaris', type: 'film', ratio: 240/300, title: 'OAKLEY PLANTARIS', sub: '3D Product Film · 2025', kind: '3D Product Film',
+      slug: 'oakley-plantaris', tags: ['product'], type: 'film', ratio: 240/300, title: 'OAKLEY PLANTARIS', sub: '3D Product Film · 2025', kind: '3D Product Film',
       thumb: 't_oakley', bg: 'bg_oakley', vbg: 'v_oakley', hero: 's032_310', heroRatio: '16/9', film: 'WATCH FILM · 0:18', video: 'https://vimeo.com/1120595898', behance: 'https://www.behance.net/gallery/235070985/OAKLEY-PLANTARIS',
       info: [['PERIOD', '약 2주'], ['RUNTIME', '18s · 1080×1350'], ['ROLE', '개인 작업 · 전 과정'], ['TOOLS', 'Cinema 4D · Redshift\nPremiere · Photoshop · After Effects']],
       sections: [
@@ -106,7 +106,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'voider', type: 'film', ratio: 16/9, title: 'VOIDER', sub: 'MetaHuman Character & Poster · 2025', kind: 'MetaHuman Character & Poster',
+      slug: 'voider', tags: ['character'], type: 'film', ratio: 16/9, title: 'VOIDER', sub: 'MetaHuman Character & Poster · 2025', kind: 'MetaHuman Character & Poster',
       thumb: 's037_360', bg: 's034_320', vbg: 's034_320', bgGray: true, hero: 's034_320', heroRatio: '16/9', film: '', video: '',
       info: [['PERIOD', '약 2주'], ['FORMAT', 'Character · Key Visual Still'], ['ROLE', '개인 작업 · 전 과정'], ['TOOLS', 'Unreal Engine · Substance\nCinema 4D · Photoshop · Marvelous']],
       sections: [
@@ -122,8 +122,8 @@ window.SITE = {
           { k: 'row', ratio: '4/5', items: [['s037_360', ''], ['s037_362', ''], ['s037_364', '']] }] }
       ]
     },
-    { slug: 'ui', type: 'clip', ratio: 16/9, title: 'UI LOOPING', sub: 'Figma UI Motion · Loop' },
-    { slug: '3di', type: 'clip', ratio: 16/9, title: '3DI PROJECT', sub: '3D Motion' },
-    { slug: 'mclaren', type: 'clip', ratio: 16/9, title: 'AI PROJECT — McLAREN', sub: '3D × AI' }
+    { slug: 'ui', tags: ['motion'], type: 'clip', ratio: 16/9, title: 'UI LOOPING', sub: 'Figma UI Motion · Loop' },
+    { slug: '3di', tags: ['product'], type: 'clip', ratio: 16/9, title: 'LG SIGNATURE OLED R', sub: '3D Motion' },
+    { slug: 'mclaren', tags: ['product', 'cinematic'], type: 'clip', ratio: 16/9, title: 'AI PROJECT — McLAREN', sub: '3D × AI' }
   ]
 };
