@@ -450,3 +450,8 @@ html{scroll-behavior:auto}
 .about .list .it span:last-child{font-size:13px!important;font-weight:300!important}
 .about .mail,.about p.kr{font-weight:300!important}
 .about .soc a,.about .kr a{font-size:13px;font-weight:300}
+
+/* social icons */
+.sicon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--mute);margin-right:10px;transition:color .3s,border-color .3s}
+.sicon:hover{color:var(--fg);border-color:var(--fg)}
+.sicon .bi{font-size:12px;font-weight:600;letter-spacing:0;line-height:1}
