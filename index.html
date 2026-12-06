@@ -77,5 +77,20 @@ document.addEventListener("click", e => {
 /* mark the category bar as stuck once it pins to the top */
 addEventListener("scroll", () => { document.querySelectorAll("#work .filters").forEach(f => f.classList.toggle("stuck", f.getBoundingClientRect().top <= 0.5)); }, { passive: true });
 </script>
+<script>
+/* card hover: cursor label + image parallax (pointer devices only) */
+(function () {
+  if (!matchMedia("(pointer:fine)").matches) return;
+  const lab = document.createElement("div"); lab.className = "clabel mono"; document.body.appendChild(lab);
+  let mx = 0, my = 0, lx = 0, ly = 0, cur = null;
+  addEventListener("mousemove", e => {
+    mx = e.clientX; my = e.clientY;
+    const c = e.target.closest && e.target.closest("#work .card, .page .card");
+    if (c !== cur) { if (cur) { const i = cur.querySelector(".th img"); if (i) i.style.translate = ""; } cur = c; if (c) lab.textContent = c.classList.contains("clip") ? "▶ PLAY" : "VIEW ↗"; lab.classList.toggle("on", !!c); }
+    if (c) { const th = c.querySelector(".th"), im = th && th.querySelector("img"); if (im) { const r = th.getBoundingClientRect(), dx = (mx - r.left) / r.width - .5, dy = (my - r.top) / r.height - .5; im.style.translate = `${-dx * 14}px ${-dy * 10}px`; } }
+  }, { passive: true });
+  (function loop() { lx += (mx - lx) * .18; ly += (my - ly) * .18; lab.style.transform = `translate3d(${lx + 16}px,${ly + 14}px,0)`; requestAnimationFrame(loop); })();
+})();
+</script>
 </body>
 </html>
