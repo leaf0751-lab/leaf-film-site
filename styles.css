@@ -429,3 +429,7 @@ html{scroll-behavior:auto}
 .filters button.on{border-bottom-color:var(--fg)}
 .grid .card.off{display:none}
 @media (max-width:820px){.filters{gap:18px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 20px;padding-bottom:4px}}
+
+/* about copy button */
+.about .copy{background:none;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:10px;letter-spacing:.12em;padding:4px 12px;margin-left:14px;cursor:pointer;vertical-align:middle;transition:color .3s,border-color .3s}
+.about .copy:hover{color:var(--fg);border-color:var(--fg)}
