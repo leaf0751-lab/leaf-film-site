@@ -481,7 +481,7 @@ html{scroll-behavior:auto}
 
 /* v2 transition: work section rises over the pinned hero like a curtain */
 .landing.lv{background:var(--bg)}
-#work{position:relative;z-index:3;margin-top:15vh;background:var(--bg)}
+#work{position:relative;z-index:3;margin-top:0;background:var(--bg)}
 
 #work .card .th img{will-change:transform}
 html.lenis,html.lenis body{height:auto}
