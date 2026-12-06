@@ -102,11 +102,11 @@ addEventListener("scroll", () => { document.querySelectorAll("#work .filters").f
   const E = 'cubic-bezier(.2,.7,.2,1)';
   const o = document.createElement('div');
   o.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none';
-  o.innerHTML = '<span style="font:300 26px Inter,sans-serif;color:#fff;letter-spacing:.5em;padding-left:.5em;opacity:0">LYF</span>';
+  o.innerHTML = '<span style="font:500 15px Inter,sans-serif;color:#fff;letter-spacing:.5em;padding-left:.5em;opacity:0">LYF</span>';
   document.body.appendChild(o);
   const ui = [...document.querySelectorAll('.lv .top, .lv .list a, .lv .foot, .langBtn, .gsoc')].map(u => [u, u.style.opacity, getComputedStyle(u).opacity]).filter(x => +x[2] > 0);
   ui.forEach(([u]) => u.style.opacity = 0);
-  o.firstChild.animate([{ opacity: 0, letterSpacing: '1em', filter: 'blur(6px)' }, { opacity: 1, letterSpacing: '.5em', filter: 'blur(0)', offset: .45 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' });
+  o.firstChild.animate([{ opacity: 0, letterSpacing: '1.6em', filter: 'blur(8px)', easing: 'cubic-bezier(.16,1,.3,1)' }, { opacity: 1, letterSpacing: '.38em', filter: 'blur(0)', offset: .32, easing: 'cubic-bezier(.34,1.56,.64,1)' }, { opacity: 1, letterSpacing: '.5em', offset: .48 }, { opacity: 1, letterSpacing: '.5em', offset: .74, easing: 'cubic-bezier(.7,0,.84,0)' }, { opacity: 0, letterSpacing: '.2em', filter: 'blur(4px)' }], { duration: 2200, easing: 'linear', fill: 'forwards' });
   o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1200, delay: 1800, easing: 'ease-out', fill: 'forwards' }).onfinish = () => o.remove();
   ui.forEach(([u, prev, to], i) => { const d = 2100 + i * 60; setTimeout(() => { u.style.opacity = prev; u.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: to, transform: 'none' }], { duration: 800, easing: E }); }, d); });
 })();
