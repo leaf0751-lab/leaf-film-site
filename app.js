@@ -90,7 +90,7 @@
       <a class="p lablink ${cur === 'lab' ? 'on' : ''}" href="#/lab">Interaction Lab ✦</a>
       <div class="gap"></div>
       <a class="p ${page === 'about' ? 'on' : ''}" href="#/about">About</a><a class="p" href="#/about">Contact</a>
-      <div class="gap"></div><div class="soc">${S.links.behance ? `<a href="${S.links.behance}" target="_blank">Bē</a>` : ''}${S.links.instagram ? `<a href="${S.links.instagram}" target="_blank">◎</a>` : ''}${S.links.vimeo ? `<a href="${S.links.vimeo}" target="_blank">▶</a>` : ''}</div>
+      <div class="gap"></div><div class="soc">${socials()}</div>
     </aside>
     <main class="main">${inner}</main>
   </div>${embedded ? '' : menu(page)}`;
