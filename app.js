@@ -25,7 +25,7 @@
         return `<div class="bg ${vert ? 'vert' : ''} ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}">${id ? (vert ? `<iframe class="blur" data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe><iframe class="fg" data-r="${r}" data-fit="contain" data-src="${src}" allow="autoplay" title=""></iframe>` : `<iframe data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe>`) : ''}</div>`; })()}`).join('')}
       <div class="vign"></div>
       <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-      <div class="top"><a class="brand" href="#/">Lyf.film</a>
+      <div class="top"><a class="brand" href="#/">Lyf</a>
         <nav class="nav"><a href="#/work">WORK</a><a href="#/about">ABOUT</a><a href="#/about">CONTACT</a></nav>
         <button class="menuBtn" data-open>MENU</button></div>
       <div class="list">${P.map((p, i) => `<a href="${p.mp4 ? 'javascript:void 0' : '#/work/' + p.slug}" ${p.mp4 ? `data-clip="${p.mp4}"` : ''} data-i="${i}" class="${i === 0 ? 'on' : ''}">${esc(p.title)}</a>`).join('')}
@@ -60,13 +60,13 @@
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
       cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); stick.style.transform = `scale(${1 - .08 * q}) translateY(${q * 12}vh)`; stick.style.opacity = 1 - q * .85; stick.style.borderRadius = (q * 18) + 'px';
-      if (q > .25 && !snapping) workEl.classList.add('arrive');
+      if (q > .25 && !snapping && !workEl.classList.contains('arrive')) { workEl.classList.remove('leave'); workEl.classList.add('arrive'); workEl.querySelectorAll('.card.reveal').forEach(c => c.classList.add('in')); }
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     let snapping = false;
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1200, t0 = performance.now(); snapping = true; const cards = [...workEl.querySelectorAll('.card.reveal')];
-      if (y1 > 0) { cards.forEach(c => c.classList.remove('in')); workEl.classList.remove('leave'); workEl.classList.add('arrive'); setTimeout(() => cards.forEach(c => c.classList.add('in')), 250); }
+      if (y1 > 0) { cards.forEach(c => { c.style.transition = 'none'; c.classList.remove('in'); }); workEl.classList.remove('leave', 'arrive'); void workEl.offsetWidth; cards.forEach(c => c.style.transition = ''); workEl.classList.add('arrive'); setTimeout(() => cards.forEach(c => c.classList.add('in')), 200); }
       else { workEl.classList.add('leave'); workEl.classList.remove('arrive'); }
       (function f(now) { const t = Math.min(1, (now - t0) / d); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(f); else setTimeout(() => snapping = false, 200); })(t0); };
     const go = () => { if (snapping || scrollY > 10) return; glide(); };
@@ -76,14 +76,15 @@
     let ty = 0; hero.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
     hero.addEventListener('touchmove', e => { if (ty - e.touches[0].clientY > 30 && scrollY < 10) go(); }, { passive: true });
     hero.querySelector('.scrollcue').addEventListener('click', e => { e.preventDefault(); glide(); });
+    hero.querySelector('.all').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!snapping) glide(); history.replaceState(null, '', '#/work'); seo(null, '/work'); });
   }
 
   /* ---------- Shell (work / about) ---------- */
   const shell = (inner, page, embedded, cur) => `
-  <div class="mbar"><a class="logo" href="#/">Lyf.film</a><button class="menuBtn" data-open>MENU</button></div>
+  <div class="mbar"><a class="logo" href="#/">Lyf</a><button class="menuBtn" data-open>MENU</button></div>
   <div class="shell page">
     <aside class="side">
-      <a class="logo" href="#/">Lyf.film</a>
+      <a class="logo" href="#/">Lyf</a>
       <a class="h" href="#/work">WORK</a>
       ${P.map(p => `<a class="p ${cur === p.slug ? 'on' : ''}" href="#/work/${p.slug}">${esc(p.title)}</a>`).join('')}
       <a class="p lablink ${cur === 'lab' ? 'on' : ''}" href="#/lab">Interaction Lab ✦</a>
