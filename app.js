@@ -59,15 +59,15 @@
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6))), e = 1 - Math.pow(1 - p, 3);
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
-      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); stick.style.transform = `scale(${1 - .08 * q}) translateY(${q * 12}vh)`; stick.style.opacity = 1 - q * .85; stick.style.borderRadius = (q * 18) + 'px';
+      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, scrollY / (innerHeight * 0.8)), e2 = q2 * q2; stick.style.transform = `scale(${1 - .06 * e2})`; stick.style.opacity = 1 - e2; stick.style.borderRadius = (q2 * 18) + 'px';
       build(scrollY);
     };
     function build(y) {
       const cl = v => Math.min(1, Math.max(0, v)), cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], els = [...workEl.querySelectorAll('.side > *, .filters')];
-      const p = cl((y - (workEl.offsetTop - innerHeight)) / (innerHeight * 0.9));
+      const p = cl((y - (workEl.offsetTop - innerHeight * 0.95)) / (innerHeight * 0.85));
       workEl.classList.remove('leave'); workEl.classList.toggle('arrive', p > 0);
       if (p >= 1) { cards.concat(els).forEach(el => ['opacity', 'transform', 'filter', 'clip-path', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => c.classList.add('in')); return; }
-      cards.forEach((c, i) => { const k = cl(p * 1.8 - i * 0.09), e = 1 - Math.pow(1 - k, 3); c.classList.add('in'); c.style.transition = 'none'; c.style.opacity = e; c.style.transform = `translateY(${(1 - e) * 90}px) scale(${0.9 + 0.1 * e})`; c.style.filter = `blur(${(1 - e) * 10}px)`; c.style.clipPath = `inset(${(1 - e) * 100}% 0 0 0)`; });
+      cards.forEach((c, i) => { const k = cl(p * 1.6 - i * 0.08), e = 1 - Math.pow(1 - k, 3); c.classList.add('in'); c.style.transition = 'none'; c.style.opacity = e; c.style.transform = `translateY(${(1 - e) * 160}px) scale(${0.86 + 0.14 * e})`; c.style.filter = `blur(${(1 - e) * 14}px)`; c.style.clipPath = `inset(${(1 - e) * 100}% 0 0 0)`; });
       els.forEach((s, i) => { const k = cl(p * 2 - i * 0.06), e = 1 - Math.pow(1 - k, 3); s.style.transition = 'none'; s.style.opacity = e; s.style.transform = `translateX(${(1 - e) * -30}px)`; });
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
