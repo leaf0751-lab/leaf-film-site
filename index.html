@@ -29,6 +29,24 @@
 <div id="app"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="en.js"></script>
+<script>
+(function () {
+  const K = 'lyf-lang', app = document.getElementById('app'), orig = new WeakMap(); let lang = 'ko';
+  try { lang = localStorage.getItem(K) || 'ko'; } catch (e) {}
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'langBtn mono'; document.body.appendChild(b);
+  const apply = () => {
+    const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (!t) continue;
+      if (lang === 'en') { const e = window.EN && window.EN[t]; if (e) { orig.set(n, n.nodeValue); n.nodeValue = n.nodeValue.replace(t, e); } }
+      else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); } }
+    document.documentElement.lang = lang; b.innerHTML = lang === 'en' ? 'KR / <b>EN</b>' : '<b>KR</b> / EN';
+  };
+  b.onclick = () => { lang = lang === 'en' ? 'ko' : 'en'; try { localStorage.setItem(K, lang); } catch (e) {} apply(); };
+  new MutationObserver(() => { if (lang === 'en') apply(); }).observe(app, { childList: true, subtree: true });
+  apply();
+})();
+</script>
 <script data-goatcounter="https://lyf-film.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
