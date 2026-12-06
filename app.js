@@ -95,18 +95,29 @@
     <main class="main">${inner}</main>
   </div>${embedded ? '' : menu(page)}`;
 
+  function filters() {
+    return `<div class="filters mono">${[['all', 'ALL'], ['cinematic', 'CINEMATIC'], ['product', 'PRODUCT'], ['character', 'CHARACTER'], ['motion', 'MOTION']].map(([k, n], i) => `<button type="button" data-f="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.filters button'); if (!b) return;
+    const f = b.dataset.f, wrap = b.parentElement.parentElement, cards = [...wrap.querySelectorAll('.grid .card')]; let k = 0;
+    wrap.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    cards.forEach(c => { const ok = f === 'all' || (c.dataset.tags || '').split(' ').includes(f); c.style.transition = 'none'; c.classList.remove('in'); c.classList.toggle('off', !ok); if (ok) c.style.setProperty('--i', k++); });
+    void wrap.offsetWidth; cards.forEach(c => c.style.transition = '');
+    setTimeout(() => cards.filter(c => !c.classList.contains('off')).forEach(c => c.classList.add('in')), 30);
+  });
   function workSection() {
-    return `<div id="work">${shell(`<div class="grid">${P.map((p, i) => `
-      <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+    return `<div id="work">${shell(`${filters()}<div class="grid">${P.map((p, i) => `
+      <a class="card reveal" style="--i:${i}" data-tags="${(p.tags || []).join(' ')}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
       <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${CL.map(c => ({ ...c, key: c.slug })).map((c, j) => `
-      <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
+      <a class="card reveal clip" style="--i:${P.length + j}" data-tags="${(c.tags || []).join(' ')}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
       <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work', true)}</div>`;
   }
   function work() {
-    app.innerHTML = shell(`<div class="grid">${P.map((p, i) => `
-      <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+    app.innerHTML = shell(`${filters()}<div class="grid">${P.map((p, i) => `
+      <a class="card reveal" style="--i:${i}" data-tags="${(p.tags || []).join(' ')}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
       <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${CL.map(c => ({ ...c, key: c.slug })).map((c, j) => `
-      <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
+      <a class="card reveal clip" style="--i:${P.length + j}" data-tags="${(c.tags || []).join(' ')}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
       <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work');
     observe();
   }
