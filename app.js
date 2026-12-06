@@ -22,7 +22,7 @@
     app.innerHTML = `
     <section class="landing page lv" id="top"><div class="stick">
       ${P.map((p, i) => p.mp4 ? `<div class="bg mp ${i === 0 ? 'on' : ''}"><video muted loop playsinline autoplay preload="auto" src="${p.mp4}"></video></div>` : `${(() => { const id = vid(p.video), r = VR[id] || 16/9, vert = r < 1, src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
-        return `<div class="bg ${vert ? 'vert' : ''} ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}">${id ? (vert ? `<iframe class="blur" data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe><iframe class="fg" data-r="${r}" data-fit="contain" data-src="${src}" allow="autoplay" title=""></iframe>` : `<iframe data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe>`) : ''}</div>`; })()}`).join('')}
+        return `<div class="bg ${vert ? 'vert' : ''} ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}">${p.bg ? `<img class="poster" src="${img(p.bg)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'decoding="async"'}>` : ''}${id ? (vert ? `<iframe class="blur" data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe><iframe class="fg" data-r="${r}" data-fit="contain" data-src="${src}" allow="autoplay" title=""></iframe>` : `<iframe data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe>`) : ''}</div>`; })()}`).join('')}
       <div class="vign"></div>
       <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
       <div class="top"><a class="brand" href="#/">Lyf</a>
