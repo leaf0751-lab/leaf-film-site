@@ -69,10 +69,15 @@
       const side = [...workEl.querySelectorAll('.side > *')], fil = workEl.querySelector('.filters'), grid = workEl.querySelector('.grid');
       const cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1;
       const set = (el, d, dy) => { const e = ez(cl((p - d) / 0.42)); el.style.transition = 'none'; el.style.opacity = e; el.style.transform = `translate3d(0,${(1 - e) * dy}px,0)`; return e; };
-      if (p >= 1) { side.concat(cards, fil ? [fil] : []).forEach(el => ['opacity', 'transform', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => { c.classList.add('in'); const im = c.querySelector('.th img'); if (im) im.style.removeProperty('transform'); }); return; }
+      if (p >= 1) { side.concat(cards, fil ? [fil] : []).forEach(el => ['opacity', 'transform', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => { c.classList.add('in'); const th = c.querySelector('.th'), im = th && th.querySelector('img'); if (th) th.style.removeProperty('clip-path'); if (im) ['transform', 'filter', 'transition'].forEach(k => im.style.removeProperty(k)); c.querySelectorAll('.t, .s').forEach(x => ['opacity', 'transform', 'transition'].forEach(k => x.style.removeProperty(k))); }); return; }
       side.forEach((s, i) => set(s, i * 0.035, 28));
       if (fil) set(fil, 0.12, 24);
-      cards.forEach((c, i) => { c.classList.add('in'); const e = set(c, 0.18 + Math.floor(i / cols) * 0.14 + (i % cols) * 0.05, 70); const im = c.querySelector('.th img'); if (im) { im.style.transition = 'none'; im.style.transform = `scale(${1.16 - 0.16 * e})`; } });
+      cards.forEach((c, i) => { c.classList.add('in'); c.style.transition = 'none'; c.style.opacity = 1; c.style.transform = 'none';
+        const d = 0.12 + Math.floor(i / cols) * 0.14 + (i % cols) * 0.06, e = ez(cl((p - d) / 0.45)), l = ez(cl((p - d - 0.04) / 0.44)), k = ez(cl((p - d - 0.12) / 0.36));
+        const th = c.querySelector('.th'), im = th && th.querySelector('img');
+        if (th) th.style.clipPath = `inset(${(1 - e) * 100}% 0 0 0)`;
+        if (im) { im.style.transition = 'none'; im.style.transform = `translateY(${(1 - e) * 18}%) scale(${1.3 - 0.3 * e})`; im.style.filter = `grayscale(${1 - l}) brightness(${0.08 + 0.92 * l}) blur(${(1 - l) * 10}px)`; }
+        c.querySelectorAll('.t, .s').forEach(x => { x.style.transition = 'none'; x.style.opacity = k; x.style.transform = `translateY(${(1 - k) * 22}px)`; }); });
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     let snapping = false;
