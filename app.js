@@ -1,6 +1,7 @@
 (function () {
   const S = window.SITE, P = S.projects, app = document.getElementById('app');
-  const img = k => `img/${k}.jpg`;
+  const ASSET = 'https://lyf-film-assets.figma.site/';
+  const img = k => `${ASSET}img/${k}.jpg`;
   const VR = { '1244675606': 426/180, '1244671665': 240/426, '1139815821': 426/240, '1105013649': 426/240, '1120595898': 240/300 };
   const vid = u => (u || '').match(/vimeo\.com\/(\d+)/)?.[1];
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -17,35 +18,73 @@
 
   /* ---------- Landing ---------- */
   function landing() {
-    const P = window.SITE.projects.filter(p => !p.hideHome);
+    const C = (window.SITE.clips || []).map(c => ({ key: c.key, title: c.title, mp4: `${ASSET}vid/${c.key}.mp4`, bgv: `${ASSET}vid/${c.key}_bg.mp4` }));
+    const P = C.filter(c => c.key === 'mclaren').concat(window.SITE.projects.filter(p => !p.hideHome), C.filter(c => c.key !== 'mclaren'));
     app.innerHTML = `
-    <section class="landing page" id="top">
-      ${P.map((p, i) => `<div class="bg ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}"><img src="${img(p.bg)}" alt=""></div>`).join('')}
-      <div class="top"><a class="brand" href="#/">MINSUNG JI</a>
+    <section class="landing page lv" id="top"><div class="stick">
+      ${P.map((p, i) => p.mp4 ? `<div class="bg mp ${i === 0 ? 'on' : ''}"><video muted loop playsinline autoplay preload="auto" src="${p.mp4}"></video></div>` : `${(() => { const id = vid(p.video), r = VR[id] || 16/9, vert = r < 1, src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+        return `<div class="bg ${vert ? 'vert' : ''} ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}">${id ? (vert ? `<iframe class="blur" data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe><iframe class="fg" data-r="${r}" data-fit="contain" data-src="${src}" allow="autoplay" title=""></iframe>` : `<iframe data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe>`) : ''}</div>`; })()}`).join('')}
+      <div class="vign"></div>
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+      <div class="top"><a class="brand" href="#/">Lyf.film</a>
         <nav class="nav"><a href="#/work">WORK</a><a href="#/about">ABOUT</a><a href="#/about">CONTACT</a></nav>
         <button class="menuBtn" data-open>MENU</button></div>
-      <div class="list">${P.map((p, i) => `<a href="#/work/${p.slug}" data-i="${i}" class="${i === 0 ? 'on' : ''}">${esc(p.title)}</a>`).join('')}
+      <div class="list">${P.map((p, i) => `<a href="${p.mp4 ? 'javascript:void 0' : '#/work/' + p.slug}" ${p.mp4 ? `data-clip="${p.mp4}"` : ''} data-i="${i}" class="${i === 0 ? 'on' : ''}">${esc(p.title)}</a>`).join('')}
         <a class="all" href="#/work">VIEW ALL WORKS →</a></div>
+      <div class="tag"><h2>3D motion &amp; cinematic artist.</h2><p class="mono">Seoul — Character · Lookdev · Previz · 3D × AI</p></div>
       <div class="foot"><div class="l"><a href="mailto:${S.email}">CONTACT</a>${S.links.behance ? `<a href="${S.links.behance}" target="_blank">BEHANCE</a>` : ''}${S.links.instagram ? `<a href="${S.links.instagram}" target="_blank">INSTAGRAM</a>` : ''}</div>
         <div class="progress">${P.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
         <div>© MINSUNG JI / 2026</div></div>
       <a class="scrollcue" href="#/work"><span>SCROLL</span><i></i></a>
-    </section>${workSection()}${menu('')}`;
+    </div></section>${workSection()}${menu('')}`;
     observe();
-    const bgs = [...app.querySelectorAll('.bg')], links = [...app.querySelectorAll('.list a[data-i]')], dots = [...app.querySelectorAll('.progress i')];
+    const bgs = [...app.querySelectorAll('.lv .bg')], links = [...app.querySelectorAll('.list a[data-i]')], dots = [...app.querySelectorAll('.progress i')];
+    const frames = bgs.map(b => [...b.querySelectorAll('iframe')]), all = frames.flat();
+    const post = (f, m) => f && f.contentWindow && f.contentWindow.postMessage(JSON.stringify(m), '*');
+    const fit = () => all.forEach(f => { const v = f.parentNode, rr = +f.dataset.r, tr = v.clientWidth / v.clientHeight; if (f.dataset.fit === 'contain') { if (rr > tr) { f.style.width = '100%'; f.style.height = (tr / rr * 100) + '%'; } else { f.style.height = '100%'; f.style.width = (rr / tr * 100) + '%'; } return; } if (rr > tr) { f.style.height = '100%'; f.style.width = (rr / tr * 100) + '%'; } else { f.style.width = '100%'; f.style.height = (tr / rr * 100) + '%'; } });
+    fit(); addEventListener('resize', fit);
+    all.forEach(f => f.addEventListener('load', () => { post(f, { method: 'addEventListener', value: 'playing' }); post(f, { method: 'addEventListener', value: 'timeupdate' }); }));
+    addEventListener('message', e => { let h; try { h = new URL(e.origin).hostname; } catch (_) { return; } if (!/vimeo\.com$/.test(h)) return; let d; try { d = JSON.parse(e.data); } catch (_) { return; } if (d.event !== 'playing' && d.event !== 'timeupdate') return; const f = all.find(f => f.contentWindow === e.source); if (f) f.parentNode.classList.add('live'); });
+    let started = false; const startFrames = () => { if (started) return; started = true; all.forEach(f => { if (f.dataset.src) f.src = f.dataset.src; }); };
+    bgs.forEach(b => { const v = b.querySelector('video'); if (v) v.addEventListener('playing', () => { b.classList.add('live'); setTimeout(startFrames, 800); }); });
+    setTimeout(startFrames, 3000);
+    links.forEach(l => l.dataset.clip && l.addEventListener('click', e => { e.preventDefault(); openVid(l.dataset.clip); }));
     let cur = 0;
-    const set = i => { cur = i; bgs.forEach((b, j) => b.classList.toggle('on', j === i)); links.forEach((l, j) => l.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
-    const restart = () => { clearInterval(timer); timer = setInterval(() => set((cur + 1) % P.length), 4500); };
+    const set = i => { cur = i; frames[i].forEach(f => { post(f, { method: 'setCurrentTime', value: 0 }); post(f, { method: 'play' }); }); const mv = bgs[i].querySelector('video'); if (mv) { mv.currentTime = 0; mv.play().catch(() => {}); } bgs.forEach((b, j) => b.classList.toggle('on', j === i)); links.forEach((l, j) => l.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+    const restart = () => { clearInterval(timer); timer = setInterval(() => set((cur + 1) % P.length), 5000); };
     links.forEach(l => l.addEventListener('mouseenter', () => { set(+l.dataset.i); restart(); }));
     restart();
+    const workEl = document.getElementById('work'), hero = app.querySelector('.lv'), stick = hero.querySelector('.stick'), list = hero.querySelector('.list'), tag = hero.querySelector('.tag'), cue = hero.querySelector('.scrollcue'), foot = hero.querySelector('.foot');
+    const onScroll = () => {
+      if (!document.body.contains(hero)) return removeEventListener('scroll', onScroll);
+      const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6))), e = 1 - Math.pow(1 - p, 3);
+      list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
+      tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
+      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); stick.style.transform = `scale(${1 - .08 * q}) translateY(${q * 12}vh)`; stick.style.opacity = 1 - q * .85; stick.style.borderRadius = (q * 18) + 'px';
+      if (q > .25 && !snapping) workEl.classList.add('arrive');
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    let snapping = false;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1200, t0 = performance.now(); snapping = true; const cards = [...workEl.querySelectorAll('.card.reveal')];
+      if (y1 > 0) { cards.forEach(c => c.classList.remove('in')); workEl.classList.remove('leave'); workEl.classList.add('arrive'); setTimeout(() => cards.forEach(c => c.classList.add('in')), 250); }
+      else { workEl.classList.add('leave'); workEl.classList.remove('arrive'); }
+      (function f(now) { const t = Math.min(1, (now - t0) / d); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(f); else setTimeout(() => snapping = false, 200); })(t0); };
+    const go = () => { if (snapping || scrollY > 10) return; glide(); };
+    const onUp = e => { if (!document.body.contains(hero)) return removeEventListener('wheel', onUp); const wt = workEl.offsetTop; if (e.deltaY < -8 && !snapping && scrollY > 10 && scrollY <= wt + 10) { e.preventDefault(); glide(0); } };
+    addEventListener('wheel', onUp, { passive: false });
+    hero.addEventListener('wheel', e => { if (e.deltaY > 8 && scrollY < 10) { e.preventDefault(); go(); } }, { passive: false });
+    let ty = 0; hero.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchmove', e => { if (ty - e.touches[0].clientY > 30 && scrollY < 10) go(); }, { passive: true });
+    hero.querySelector('.scrollcue').addEventListener('click', e => { e.preventDefault(); glide(); });
   }
 
   /* ---------- Shell (work / about) ---------- */
   const shell = (inner, page, embedded, cur) => `
-  <div class="mbar"><a class="logo" href="#/">MINSUNG JI</a><button class="menuBtn" data-open>MENU</button></div>
+  <div class="mbar"><a class="logo" href="#/">Lyf.film</a><button class="menuBtn" data-open>MENU</button></div>
   <div class="shell page">
     <aside class="side">
-      <a class="logo" href="#/">MINSUNG JI</a>
+      <a class="logo" href="#/">Lyf.film</a>
       <a class="h" href="#/work">WORK</a>
       ${P.map(p => `<a class="p ${cur === p.slug ? 'on' : ''}" href="#/work/${p.slug}">${esc(p.title)}</a>`).join('')}
       <a class="p lablink ${cur === 'lab' ? 'on' : ''}" href="#/lab">Interaction Lab ✦</a>
@@ -57,14 +96,18 @@
   </div>${embedded ? '' : menu(page)}`;
 
   function workSection() {
-    return `<div id="work">${shell(`<div class="grid">${P.map(p => `
-      <a class="card reveal" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
-      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}</div>`, 'work', true)}</div>`;
+    return `<div id="work">${shell(`<div class="grid">${P.map((p, i) => `
+      <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${(window.SITE.clips || []).map((c, j) => `
+      <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
+      <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work', true)}</div>`;
   }
   function work() {
-    app.innerHTML = shell(`<div class="grid">${P.map(p => `
-      <a class="card reveal" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
-      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}</div>`, 'work');
+    app.innerHTML = shell(`<div class="grid">${P.map((p, i) => `
+      <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${(window.SITE.clips || []).map((c, j) => `
+      <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
+      <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work');
     observe();
   }
   function about() {
@@ -111,7 +154,7 @@
   function detail(slug) {
     const i = P.findIndex(p => p.slug === slug); if (i < 0) { location.hash = '#/work'; return; }
     const p = P[i], prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
-    const film = `<div class="film ${p.vbg ? 'vert' : ''}" style="aspect-ratio:${p.heroRatio}">${p.vbg ? `<img class="blur" src="${img(p.vbg)}" alt=""><img class="fg" src="${img(p.vbg)}" alt="${esc(p.title)}">` : `<img src="${img(p.hero)}" alt="${esc(p.title)}">`}${p.film ? `<div class="ov" data-video="${p.video || ''}"><div class="play"></div><span class="mono" style="color:#f5f5f2">${p.film}</span></div>` : ''}</div>`;
+    const film = `<div class="film ${p.vbg ? 'vert' : ''}" style="aspect-ratio:${p.heroRatio}">${p.vbg ? `<img class="blur" src="${img(p.vbg)}" alt=""><img class="fg" src="${img(p.vbg)}" alt="${esc(p.title)}">` : `<img src="${img(p.hero)}" alt="${esc(p.title)}">`}${p.film ? `<div class="ov" data-video="${p.video || ''}" data-mp4="${p.mp4 || ''}"><div class="play"></div><span class="mono" style="color:#f5f5f2">${p.film}</span></div>` : ''}</div>`;
     const intro = `<div class="intro"><h1>${esc(p.title)}</h1><div class="sub">${esc(p.sub)}</div>
       <div class="meta">${p.info.map(([a, b]) => `<div><div class="mono">${a}</div><div class="kr">${esc(b)}</div></div>`).join('')}</div>
       ${(p.behance||(p.extra&&p.extra.length))?`<div class="links">${p.behance?`<a href="${p.behance}" target="_blank" rel="noopener">View on Behance ↗</a>`:''}${(p.extra||[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}</div>`;
@@ -122,7 +165,7 @@
     app.innerHTML = shell(`<article class="sheet detail" data-prev="${prev.slug}" data-next="${next.slug}">${film}${intro}${body}${end}</article>`, 'work', false, p.slug);
     window.scrollTo(0, 0);
     const ov = app.querySelector('.film .ov');
-    if (ov) ov.addEventListener('click', () => { const u = ov.dataset.video; if (!u) return; const fm = ov.parentElement, r = VR[vid(u)]; fm.insertAdjacentHTML('beforeend', `<iframe src="${embed(u)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`); if (r && r < 1.5) { fm.classList.add('vert','playing'); const f = fm.lastElementChild; f.style.width = (r / (fm.clientWidth / fm.clientHeight) * 100) + '%'; f.style.left = '50%'; f.style.transform = 'translateX(-50%)'; } ov.remove(); });
+    if (ov) ov.addEventListener('click', () => { if (ov.dataset.mp4) { ov.parentElement.insertAdjacentHTML('beforeend', `<video class="mp4" src="${ov.dataset.mp4}" controls autoplay playsinline preload="auto"></video>`); ov.remove(); return; } const u = ov.dataset.video; if (!u) return; const fm = ov.parentElement, r = VR[vid(u)]; fm.insertAdjacentHTML('beforeend', `<iframe src="${embed(u)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`); if (r && r < 1.5) { fm.classList.add('vert','playing'); const f = fm.lastElementChild; f.style.width = (r / (fm.clientWidth / fm.clientHeight) * 100) + '%'; f.style.left = '50%'; f.style.transform = 'translateX(-50%)'; } ov.remove(); });
   }
 
 
@@ -198,6 +241,15 @@
     o.addEventListener('click', close); document.addEventListener('keydown', key, true);
   }
 
+  function openVid(src) {
+    const o = document.createElement('div'); o.className = 'lbox vbox';
+    o.innerHTML = `<video src="${src}" controls autoplay playsinline></video><span class="mono">ESC · CLOSE</span>`;
+    document.body.appendChild(o);
+    const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
+    const key = e => { if (e.key === 'Escape') close(); };
+    o.addEventListener('click', e => { if (e.target === o) close(); }); document.addEventListener('keydown', key, true);
+  }
+
   function jump(id, smooth) {
     const el = document.getElementById(id); if (!el) return;
     const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY;
@@ -214,6 +266,10 @@
   function observe() {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
     app.querySelectorAll('.reveal').forEach(el => io.observe(el)); hoverPlay();
+    app.querySelectorAll('.card.clip').forEach(a => { const v = a.querySelector('video');
+      a.addEventListener('mouseenter', () => { v.play().then(() => a.classList.add('vp')).catch(() => {}); });
+      a.addEventListener('mouseleave', () => { v.pause(); a.classList.remove('vp'); });
+      a.addEventListener('click', e => { e.preventDefault(); openVid(a.dataset.clip); }); });
   }
 
   /* ---------- Router ---------- */
@@ -242,6 +298,12 @@
     if (e.key === 'ArrowRight') location.hash = '#/work/' + d.dataset.next;
     if (e.key === 'ArrowLeft') location.hash = '#/work/' + d.dataset.prev;
   });
+  if (false) { // custom cursor removed
+    const c = document.createElement('div'); c.className = 'cur'; c.innerHTML = '<i></i>'; document.body.appendChild(c);
+    let x = -100, y = -100, cx = x, cy = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; c.classList.toggle('hov', !!e.target.closest('a,button,.card,[data-lb],.film .ov')); });
+    (function tick() { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(tick); })();
+  }
   window.addEventListener('hashchange', route);
   route();
 })();
