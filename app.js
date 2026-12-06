@@ -59,12 +59,12 @@
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6))), e = 1 - Math.pow(1 - p, 3);
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
-      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.1) / (innerHeight * 0.6))), e2 = q2 * q2 * (3 - 2 * q2); stick.style.transform = ''; stick.style.opacity = 1 - e2; stick.style.borderRadius = ''; const hid = scrollY > innerHeight * 1.1; if (hid !== stick._hid) { stick._hid = hid; stick.style.visibility = hid ? 'hidden' : ''; stick.querySelectorAll('video').forEach(v => hid ? v.pause() : (v.closest('.on') && v.play().catch(() => {}))); }
+      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.05) / (innerHeight * 0.45))), e2 = q2 * q2 * (3 - 2 * q2); stick.style.transform = ''; stick.style.opacity = 1 - e2; stick.style.borderRadius = ''; const hid = scrollY > innerHeight * 1.1; if (hid !== stick._hid) { stick._hid = hid; stick.style.visibility = hid ? 'hidden' : ''; stick.querySelectorAll('video').forEach(v => hid ? v.pause() : (v.closest('.on') && v.play().catch(() => {}))); }
       build(scrollY);
     };
     function build(y) {
       const cl = v => Math.min(1, Math.max(0, v)), ez = k => 1 - Math.pow(1 - k, 4), h = innerHeight;
-      const p = cl((y - (workEl.offsetTop - h * 0.75)) / (h * 0.75));
+      const p = cl((y - (workEl.offsetTop - h * 0.85)) / (h * 0.8));
       workEl.classList.remove('leave'); workEl.classList.toggle('arrive', p > 0);
       const side = [...workEl.querySelectorAll('.side > *')], fil = workEl.querySelector('.filters'), grid = workEl.querySelector('.grid');
       const cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1;
