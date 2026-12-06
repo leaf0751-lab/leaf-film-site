@@ -3,6 +3,11 @@ window.SITE = {
   name: 'Minsung Ji',
   email: 'leaf0751@gmail.com',
   links: { behance: 'https://www.behance.net/leaf5', instagram: 'https://www.instagram.com/leefy.creative', vimeo: '' },
+  clips: [
+    { key: 'ui', title: 'UI LOOPING', sub: 'Figma UI Motion · Loop' },
+    { key: '3di', title: '3DI PROJECT', sub: '3D Motion' },
+    { key: 'mclaren', title: 'AI PROJECT — McLAREN', sub: '3D × AI' },
+  ],
   projects: [
     {
       slug: 'silent', title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
@@ -36,7 +41,7 @@ window.SITE = {
       ]
     },
     {
-      slug: 'azor', hideHome: true, title: 'THE FALLEN DEITY : AZOR', sub: 'Cinematic Card Character · 2026', kind: 'Pwnisher TOP 100',
+      slug: 'azor', title: 'THE FALLEN DEITY : AZOR', sub: 'Cinematic Card Character · 2026', kind: 'Pwnisher TOP 100',
       thumb: 't_azor', bg: 'bg_azor', vbg: 'v_azor', hero: 's014_142', heroRatio: '16/9', film: 'WATCH FILM · 0:05', video: 'https://vimeo.com/1244671665', behance: '', extra: [['Pwnisher Challenge', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=423s']],
       info: [['PERIOD', '약 2~3주'], ['RUNTIME', '5s · Vertical 4K'], ['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher Challenge\nTOP 100 (2026.08)'], ['TOOLS', 'C4D · Octane · ZBrush\nMarvelous · Substance\nEmberGen · After Effects']],
       sections: [
