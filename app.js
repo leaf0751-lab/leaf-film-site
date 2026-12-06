@@ -290,6 +290,7 @@
     document.title = t;
     const set = (sel, v) => { const e = document.querySelector(sel); if (e) e.setAttribute('content', v); };
     set('meta[name=description]', p ? `${p.title} · ${p.sub}` : D);
+    const path = h || '/'; let tries = 0; (function gc() { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: t }); else if (tries++ < 20) setTimeout(gc, 500); })();
   }
   function route() {
     const h = location.hash.replace(/^#/, '') || '/';
