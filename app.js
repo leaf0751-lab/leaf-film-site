@@ -60,21 +60,21 @@
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
       cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); stick.style.transform = `scale(${1 - .08 * q}) translateY(${q * 12}vh)`; stick.style.opacity = 1 - q * .85; stick.style.borderRadius = (q * 18) + 'px';
-      if (q > .25 && !snapping && !workEl.classList.contains('arrive')) { workEl.classList.remove('leave'); workEl.classList.add('arrive'); workEl.querySelectorAll('.card.reveal').forEach(c => c.classList.add('in')); }
+      build(scrollY);
     };
+    function build(y) {
+      const cl = v => Math.min(1, Math.max(0, v)), cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], els = [...workEl.querySelectorAll('.side > *, .filters')];
+      const p = cl((y - (workEl.offsetTop - innerHeight)) / (innerHeight * 0.9));
+      workEl.classList.remove('leave'); workEl.classList.toggle('arrive', p > 0);
+      if (p >= 1) { cards.concat(els).forEach(el => ['opacity', 'transform', 'filter', 'clip-path', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => c.classList.add('in')); return; }
+      cards.forEach((c, i) => { const k = cl(p * 1.8 - i * 0.09), e = 1 - Math.pow(1 - k, 3); c.classList.add('in'); c.style.transition = 'none'; c.style.opacity = e; c.style.transform = `translateY(${(1 - e) * 90}px) scale(${0.9 + 0.1 * e})`; c.style.filter = `blur(${(1 - e) * 10}px)`; c.style.clipPath = `inset(${(1 - e) * 100}% 0 0 0)`; });
+      els.forEach((s, i) => { const k = cl(p * 2 - i * 0.06), e = 1 - Math.pow(1 - k, 3); s.style.transition = 'none'; s.style.opacity = e; s.style.transform = `translateX(${(1 - e) * -30}px)`; });
+    }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     let snapping = false;
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1200, t0 = performance.now(); snapping = true; const cards = [...workEl.querySelectorAll('.card.reveal')];
-      if (y1 > 0) { cards.forEach(c => { c.style.transition = 'none'; c.classList.remove('in'); }); workEl.classList.remove('leave', 'arrive'); void workEl.offsetWidth; cards.forEach(c => c.style.transition = ''); workEl.classList.add('arrive'); setTimeout(() => cards.forEach(c => c.classList.add('in')), 200); }
-      else { workEl.classList.add('leave'); workEl.classList.remove('arrive'); }
+    const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1400, t0 = performance.now(); snapping = true;
       (function f(now) { const t = Math.min(1, (now - t0) / d); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(f); else setTimeout(() => snapping = false, 200); })(t0); };
-    const go = () => { if (snapping || scrollY > 10) return; glide(); };
-    const onUp = e => { if (!document.body.contains(hero)) return removeEventListener('wheel', onUp); const wt = workEl.offsetTop; if (e.deltaY < -8 && !snapping && scrollY > 10 && scrollY <= wt + 10) { e.preventDefault(); glide(0); } };
-    addEventListener('wheel', onUp, { passive: false });
-    hero.addEventListener('wheel', e => { if (e.deltaY > 8 && scrollY < 10) { e.preventDefault(); go(); } }, { passive: false });
-    let ty = 0; hero.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    hero.addEventListener('touchmove', e => { if (ty - e.touches[0].clientY > 30 && scrollY < 10) go(); }, { passive: true });
     hero.querySelector('.scrollcue').addEventListener('click', e => { e.preventDefault(); glide(); });
     hero.querySelector('.all').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!snapping) glide(); history.replaceState(null, '', '#/work'); seo(null, '/work'); });
   }
