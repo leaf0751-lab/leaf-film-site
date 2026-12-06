@@ -57,5 +57,23 @@
   document.body.appendChild(d);
 })();
 </script>
+<script>
+/* card -> detail transition: thumbnail expands to full screen, then the detail page takes over */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.card[href^='#/work/']"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || document.querySelector(".xfer")) return;
+  const th = a.querySelector(".th"), im = th && th.querySelector("img"); if (!im) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = th.getBoundingClientRect(), o = document.createElement("div"); o.className = "xfer";
+  o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  o.innerHTML = `<img src="${im.currentSrc || im.src}" alt="">`; document.body.appendChild(o);
+  if (window.__lenis) window.__lenis.stop();
+  requestAnimationFrame(() => requestAnimationFrame(() => { o.classList.add("go"); o.style.cssText = "left:0;top:0;width:100vw;height:100vh"; }));
+  setTimeout(() => {
+    location.hash = a.getAttribute("href");
+    if (window.__lenis) { window.__lenis.start(); window.__lenis.scrollTo(0, { immediate: true, force: true }); } else window.scrollTo(0, 0);
+    setTimeout(() => { o.classList.add("out"); setTimeout(() => o.remove(), 800); }, 200);
+  }, 850);
+}, true);
+</script>
 </body>
 </html>
