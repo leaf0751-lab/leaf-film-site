@@ -27,6 +27,8 @@
 </head>
 <body>
 <div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if (window.Lenis && matchMedia("(pointer:fine)").matches) { window.__lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 }); (function raf(t) { window.__lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); }</script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="en.js"></script>
