@@ -73,5 +73,9 @@ document.addEventListener("click", e => {
   }, 260);
 }, true);
 </script>
+<script>
+/* mark the category bar as stuck once it pins to the top */
+addEventListener("scroll", () => { document.querySelectorAll("#work .filters").forEach(f => f.classList.toggle("stuck", f.getBoundingClientRect().top <= 0.5)); }, { passive: true });
+</script>
 </body>
 </html>
