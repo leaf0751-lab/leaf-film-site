@@ -487,3 +487,13 @@ html{scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
+
+/* global social icons: bottom-left, always visible (desktop) */
+.gsoc{display:none}
+@media (min-width:821px){
+  .gsoc{display:flex;align-items:center;position:fixed;left:40px;bottom:26px;z-index:50}
+  .gsoc .sicon:last-child{margin-right:0!important}
+  .lv .foot .l{visibility:hidden}
+  .side .soc{display:none!important}
+  .langBtn{right:40px}
+}
