@@ -8,7 +8,7 @@ window.SITE = {
      type: 'film' = 상세페이지 있는 작품(Vimeo) / 'clip' = 영상만(상세페이지 없음, vid/<slug>.mp4)
      ratio: 영상 가로/세로 비율 (1보다 작으면 세로영상 → 첫 화면에서 블러 배경)
      목록 순서 = WORK 페이지 순서. 첫 화면 순서·노출은 아래 home 에서 정함 */
-  home: ['mclaren', 'silent', 'azor', 'max-in-space', 'sony-fx3', 'oakley-plantaris', 'ui', '3di'],
+  home: ['silent', 'azor', 'max-in-space', 'sony-fx3', 'oakley-plantaris', 'ui', '3di', 'mclaren'],
   works: [
     {
       slug: 'silent', tags: ['cinematic'], type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
