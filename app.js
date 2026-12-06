@@ -44,9 +44,11 @@
     fit(); addEventListener('resize', fit);
     all.forEach(f => f.addEventListener('load', () => { post(f, { method: 'addEventListener', value: 'playing' }); post(f, { method: 'addEventListener', value: 'timeupdate' }); }));
     addEventListener('message', e => { let h; try { h = new URL(e.origin).hostname; } catch (_) { return; } if (!/vimeo\.com$/.test(h)) return; let d; try { d = JSON.parse(e.data); } catch (_) { return; } if (d.event !== 'playing' && d.event !== 'timeupdate') return; const f = all.find(f => f.contentWindow === e.source); if (f) f.parentNode.classList.add('live'); });
-    let started = false; const startFrames = () => { if (started) return; started = true; all.forEach(f => { if (f.dataset.src) f.src = f.dataset.src; }); };
+    let started = false; const startFrames = () => { if (started) return; started = true; all.forEach(f => { if (f.dataset.src && !f.getAttribute('src')) f.src = f.dataset.src; }); };
     bgs.forEach(b => { const v = b.querySelector('video'); if (v) v.addEventListener('playing', () => { b.classList.add('live'); setTimeout(startFrames, 800); }); });
-    setTimeout(startFrames, 3000);
+    bgs[0] && bgs[0].querySelectorAll('iframe').forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
+    if (bgs[0] && !bgs[0].querySelector('video')) { const fb = document.createElement('video'); fb.className = 'fb'; fb.muted = true; fb.loop = true; fb.playsInline = true; fb.autoplay = true; fb.preload = 'auto'; fb.src = `${ASSET}vid/mclaren_bg.mp4`; bgs[0].parentNode.prepend(fb); fb.play().catch(() => {}); }
+    setTimeout(startFrames, 2500);
     links.forEach(l => l.dataset.clip && l.addEventListener('click', e => { e.preventDefault(); openVid(l.dataset.clip); }));
     let cur = 0;
     const set = i => { cur = i; frames[i].forEach(f => { post(f, { method: 'setCurrentTime', value: 0 }); post(f, { method: 'play' }); }); const mv = bgs[i].querySelector('video'); if (mv) { mv.currentTime = 0; mv.play().catch(() => {}); } bgs.forEach((b, j) => b.classList.toggle('on', j === i)); links.forEach((l, j) => l.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
