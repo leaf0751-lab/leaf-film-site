@@ -404,3 +404,16 @@ html{scroll-behavior:auto}
 
 .lv .bg.mp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
 .lv .bg.mp.live video{opacity:1}
+
+/* mobile polish v1 */
+.mcap{display:none}
+@media (max-width:820px){
+  .module.img.wide{grid-template-columns:1fr!important}
+  .mcap{display:block;font-size:11px;line-height:1.5;color:var(--mute);margin:6px 0 4px}
+  .module.info>div{display:grid;gap:0;border-top:0;padding:0}
+  .module.info .cols>div{border-top:1px solid var(--line);padding:14px 0}
+  .parts .it b{width:96px}
+  .module.info .ref{grid-template-columns:1fr}
+  .ref .it span:first-child{width:110px}
+  .landing.lv .list a{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+}
