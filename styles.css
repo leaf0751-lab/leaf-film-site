@@ -549,3 +549,14 @@ html.enter .side{animation:none}
 .lv .stick:has(.bg.on.live) .fb{opacity:0}
 .lv .bg:not(.live){background:transparent!important}
 .lv .bg:not(.live) iframe{opacity:0}
+
+
+/* hover v2 (B): calm dim, slow 1.02 zoom, normal cursor, no label/parallax */
+@media (pointer:fine){
+  .grid .card{cursor:pointer}
+  .grid .card .th img{translate:none!important;transition:filter .5s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+  .grid:has(.card:hover) .card:not(:hover) .th img{filter:brightness(.7)}
+  .grid:has(.card:hover) .card:not(:hover) .t,.grid:has(.card:hover) .card:not(:hover) .s{opacity:.6}
+  .grid .card:hover .th img{scale:1.02}
+}
+.clabel{display:none!important}
