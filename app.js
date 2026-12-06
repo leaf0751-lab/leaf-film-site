@@ -133,8 +133,8 @@
     if (b.label) h += `<div class="module sub">${esc(b.label)}</div>`;
     if (b.k === 'row') {
       const shape = b.round ? 'round' : b.capsule ? 'capsule' : '';
-      const n = b.items.length, pad = shape || n >= 4;
-      h += `<div class="module img ${pad ? 'pad' : ''}" style="grid-template-columns:repeat(${n},1fr)">${b.items.map(([k]) => cell(k, b.ratio, shape)).join('')}</div>`;
+      const n = b.items.length, pad = shape || n >= 4, [rw, rh] = String(b.ratio).split('/').map(Number), wide = n === 1 || rw / rh > 1.3;
+      h += `<div class="module img ${pad ? 'pad' : ''} ${wide ? 'wide' : ''}" style="grid-template-columns:repeat(${n},1fr)">${b.items.map(([k, c]) => `<div class="fig">${cell(k, b.ratio, shape)}${c ? `<div class="mcap">${esc(c.replace('\n', ' — '))}</div>` : ''}</div>`).join('')}</div>`;
       if (b.items.some(([, c]) => c)) h += `<div class="module caps" style="grid-template-columns:repeat(${n},1fr)">${b.items.map(([, c]) => { if (!c) return '<div></div>'; const [a, d] = c.split('\n'); return d !== undefined ? `<div><div class="c1">${esc(a)}</div><div class="c2 kr">${esc(d)}</div></div>` : `<div class="c0">${esc(a)}</div>`; }).join('')}</div>`;
       return h;
     }
