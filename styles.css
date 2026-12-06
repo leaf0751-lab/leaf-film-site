@@ -481,7 +481,7 @@ html{scroll-behavior:auto}
 
 /* v2 transition: work section rises over the pinned hero like a curtain */
 .landing.lv{background:var(--bg)}
-#work{position:relative;z-index:3;margin-top:35vh;background:var(--bg)}
+#work{position:relative;z-index:3;margin-top:15vh;background:var(--bg)}
 
 #work .card .th img{will-change:transform}
 html.lenis,html.lenis body{height:auto}
@@ -529,3 +529,17 @@ html.enter .side{animation:none}
 /* gap transition: filters bar only gets a background once pinned */
 #work .filters{background:transparent}
 #work .filters.stuck{background:var(--bg)}
+
+/* step2: card hover — focus the hovered card, dim the rest */
+@media (pointer:fine){
+  .grid .card .th img{transition:filter .45s ease,translate .5s cubic-bezier(.2,.7,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)}
+  .grid:has(.card:hover) .card:not(:hover) .th img{filter:grayscale(1) brightness(.32)}
+  .grid:has(.card:hover) .card:not(:hover) .t,.grid:has(.card:hover) .card:not(:hover) .s{opacity:.35;transition:opacity .45s}
+  .grid .card:hover .th img{scale:1.04}
+  .grid .card .t{display:inline-block;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s cubic-bezier(.2,.7,.2,1),opacity .45s}
+  .grid .card:hover .t{background-size:100% 1px}
+  .grid .card:hover .s{color:var(--fg);transition:color .45s}
+  .grid .card{cursor:none}
+}
+.clabel{position:fixed;left:0;top:0;z-index:300;pointer-events:none;font-size:10px;letter-spacing:.14em;color:#000;background:var(--fg);padding:6px 10px;border-radius:99px;opacity:0;scale:.6;transition:opacity .25s,scale .3s cubic-bezier(.2,.7,.2,1)}
+.clabel.on{opacity:1;scale:1}
