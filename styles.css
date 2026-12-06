@@ -568,3 +568,7 @@ html.enter .side{animation:none}
 .card .th img{transition:filter .5s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
 .card .th.vplay img{filter:blur(22px) brightness(.4) saturate(1.1)!important;scale:1.2!important}
 .card .th.vplay iframe{box-shadow:0 0 40px rgba(0,0,0,.6)}
+
+/* hide thumbnail behind a playing (non-vertical) hover video so it never peeks at the edges */
+.card .th:has(iframe.on):not(.vplay) img{opacity:0;transition:opacity .3s .2s}
+.card .th iframe.on{scale:1.03}
