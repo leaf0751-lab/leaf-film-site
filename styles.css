@@ -563,3 +563,8 @@ html.enter .side{animation:none}
 
 /* remove landing tagline */
 .lv .tag{display:none!important}
+
+/* vertical video in card: blurred, dimmed backdrop on the sides */
+.card .th img{transition:filter .5s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+.card .th.vplay img{filter:blur(22px) brightness(.4) saturate(1.1)!important;scale:1.2!important}
+.card .th.vplay iframe{box-shadow:0 0 40px rgba(0,0,0,.6)}
