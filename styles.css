@@ -465,3 +465,6 @@ html{scroll-behavior:auto}
 /* full-width layout for large screens (fits 1920x1080) */
 @media (min-width:1200px){.shell{max-width:none;padding:40px 64px 80px;gap:72px}#work .shell{padding-top:40px}.main{padding-top:8px}.grid{gap:28px 18px}.card .th{aspect-ratio:1.9/1}.filters{margin-bottom:24px}}
 .side .soc{align-items:center}
+
+/* social icons pinned to bottom-right edge (desktop) */
+@media (min-width:821px){.side .soc{position:fixed;right:64px;bottom:32px;z-index:5;gap:0}.side .soc .sicon:last-child{margin-right:0!important}.about .kr:has(> .sicon){display:none!important}}
