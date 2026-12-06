@@ -50,5 +50,12 @@
 })();
 </script>
 <script data-goatcounter="https://lyf-film.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  const L = (window.SITE && window.SITE.links) || {}, d = document.createElement("div"); d.className = "gsoc";
+  d.innerHTML = (L.behance ? `<a class="sicon" href="${L.behance}" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="bi">Bē</span></a>` : "") + (L.instagram ? `<a class="sicon" href="${L.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>` : "");
+  document.body.appendChild(d);
+})();
+</script>
 </body>
 </html>
