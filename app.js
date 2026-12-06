@@ -124,19 +124,17 @@
   function about() {
     app.innerHTML = shell(`<div class="about">
       <div class="mono ac">About</div>
-      <h1>관찰에서 메시지로.<br>시점이 감정을 만들고,<br>빛이 형태를 드러냅니다.</h1>
-      <p class="kr">콘티와 프리비즈로 장면을 먼저 설계하고, 룩뎁과 컴포지팅으로 빛과 분위기를 완성하는 3D 모션 아티스트입니다. 3D로 비효율적인 컷은 생성형 AI로 만들고, 그레인 · 렌즈 · 톤을 맞춰 3D 컷과 하나로 잇는 방식을 직접 실험해 왔습니다.</p>
+      <h1>Minsung Ji · 3D Motion Artist</h1>
+      <p class="kr">3D 단편, 제품 필름, 캐릭터 작업을 합니다.<br>기획과 콘티부터 렌더, 컴포지팅까지 직접 진행하며, 필요한 컷에는 AI를 함께 활용합니다.</p>
       <div class="list">
-        <div class="it"><span class="mono">2026</span><span>Pwnisher 13th Community Challenge — TOP 100</span></div>
-        <div class="it"><span class="mono">3D</span><span>Cinema 4D · Octane · Redshift · ZBrush · Marvelous · Substance</span></div>
-        <div class="it"><span class="mono">FX</span><span>EmberGen · Unreal Engine · MetaHuman</span></div>
-        <div class="it"><span class="mono">POST</span><span>After Effects · Premiere Pro · Photoshop</span></div>
-        <div class="it"><span class="mono">AI</span><span>ComfyUI · Generative Video · 3D × AI Compositing</span></div>
+        <div class="it"><span class="mono">2026</span><span>Pwnisher Challenge — TOP 100</span></div>
+        <div class="it"><span class="mono">TOOLS</span><span>Cinema 4D · Redshift · Octane · ZBrush · Substance · After Effects · ComfyUI</span></div>
       </div>
-      <div><div class="mono">Contact</div><a class="mail" href="mailto:${S.email}">${S.email}</a><div class="kr" style="margin-top:10px">${socials()}</div></div>
+      <div><div class="mono">Contact</div><a class="mail" href="mailto:${S.email}">${S.email}</a><button type="button" class="copy mono" data-copy="${S.email}">COPY</button><div class="kr" style="margin-top:10px">${socials()}</div></div>
     </div>`, 'about');
     observe();
   }
+  document.addEventListener('click', e => { const b = e.target.closest('.copy'); if (!b) return; const done = () => { b.textContent = 'COPIED'; setTimeout(() => b.textContent = 'COPY', 1500); }; (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(done).catch(() => { const i = document.createElement('input'); i.value = b.dataset.copy; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); done(); }); });
 
   /* ---------- Behance-style project viewer ---------- */
   function cell(k, ratio, shape) { return `<div class="cell ${shape || ''}" style="aspect-ratio:${ratio}"><img src="${img(k)}" alt="" loading="lazy"></div>`; }
