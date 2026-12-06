@@ -572,3 +572,7 @@ html.enter .side{animation:none}
 /* hide thumbnail behind a playing (non-vertical) hover video so it never peeks at the edges */
 .card .th:has(iframe.on):not(.vplay) img{opacity:0;transition:opacity .3s .2s}
 .card .th iframe.on{scale:1.03}
+
+/* landing poster: only until the video plays, then hidden so it never shows at the edges */
+.lv .bg .poster{transition:opacity .8s ease .4s}
+.lv .bg.live .poster{opacity:0}
