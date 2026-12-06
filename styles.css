@@ -444,3 +444,9 @@ html{scroll-behavior:auto}
 .about .mail{font-size:16px!important;font-weight:300!important}
 .about p.kr{font-size:13px;font-weight:300}
 .about .list .it span:last-child{font-weight:300}
+
+/* about: thin weights + even sizes */
+.about h1{font-weight:200!important}
+.about .list .it span:last-child{font-size:13px!important;font-weight:300!important}
+.about .mail,.about p.kr{font-weight:300!important}
+.about .soc a,.about .kr a{font-size:13px;font-weight:300}
