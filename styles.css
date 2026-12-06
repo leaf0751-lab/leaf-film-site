@@ -417,3 +417,7 @@ html{scroll-behavior:auto}
   .ref .it span:first-child{width:110px}
   .landing.lv .list a{text-shadow:0 1px 10px rgba(0,0,0,.9)}
 }
+
+/* logo: LYF only, smaller */
+.landing .brand,.side .logo,.mbar .logo{font-size:15px!important}
+@media (max-width:820px){.landing .brand,.mbar .logo{font-size:13px!important}}
