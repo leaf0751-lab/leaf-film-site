@@ -478,3 +478,12 @@ html{scroll-behavior:auto}
 /* calars-style transition: hero pins and fades to black, work emerges after */
 .landing.lv{height:140vh!important}
 .lv .stick{position:sticky;top:0;height:100vh;height:100svh}
+
+/* v2 transition: work section rises over the pinned hero like a curtain */
+.landing.lv{background:var(--bg)}
+#work{position:relative;z-index:3;margin-top:-40vh;background:var(--bg)}
+#work::before{content:'';position:absolute;left:0;right:0;top:-38vh;height:38vh;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+#work .card .th img{will-change:transform}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
