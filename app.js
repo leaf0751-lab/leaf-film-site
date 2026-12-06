@@ -1,7 +1,7 @@
 (function () {
   const S = window.SITE, W = S.works, P = W.filter(w => w.type !== 'clip'), CL = W.filter(w => w.type === 'clip'), app = document.getElementById('app');
   const ASSET = 'https://lyf-film-assets.figma.site/';
-  const img = k => `${ASSET}img/${k}.jpg`;
+  const img = k => `${ASSET}img/${k}.webp`;
   const VR = {}; P.forEach(p => { const m = (p.video || '').match(/vimeo\.com\/(\d+)/); if (m && p.ratio) VR[m[1]] = p.ratio; });
   const vid = u => (u || '').match(/vimeo\.com\/(\d+)/)?.[1];
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
