@@ -59,22 +59,25 @@
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6))), e = 1 - Math.pow(1 - p, 3);
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
-      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, scrollY / (innerHeight * 0.9)), e2 = Math.pow(q2, 1.4); stick.style.transform = `scale(${1 - .06 * e2})`; stick.style.opacity = 1 - e2; stick.style.borderRadius = (q2 * 18) + 'px';
+      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.15) / (innerHeight * 0.75))), e2 = q2 * q2 * (3 - 2 * q2); stick.style.transform = `scale(${1 - .07 * e2})`; stick.style.opacity = 1 - e2 * 0.92; stick.style.borderRadius = (e2 * 14) + 'px';
       build(scrollY);
     };
     function build(y) {
-      const cl = v => Math.min(1, Math.max(0, v)), cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], els = [...workEl.querySelectorAll('.side > *, .filters')];
-      const p = cl((y - (workEl.offsetTop - innerHeight)) / (innerHeight * 0.85));
+      const cl = v => Math.min(1, Math.max(0, v)), ez = k => 1 - Math.pow(1 - k, 4), h = innerHeight;
+      const p = cl((y - (workEl.offsetTop - h * 0.6)) / (h * 0.6));
       workEl.classList.remove('leave'); workEl.classList.toggle('arrive', p > 0);
-      const ew = 1 - Math.pow(1 - cl(p * 1.6), 3); workEl.style.opacity = p >= 1 ? '' : cl(p * 2.2); workEl.style.transform = p >= 1 ? '' : `translateY(${(1 - ew) * 140}px) scale(${0.96 + 0.04 * ew})`; workEl.style.transformOrigin = '50% 0';
-      if (p >= 1) { cards.concat(els).forEach(el => ['opacity', 'transform', 'filter', 'clip-path', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => c.classList.add('in')); return; }
-      cards.forEach((c, i) => { const k = cl(p * 1.6 - i * 0.08), e = 1 - Math.pow(1 - k, 3); c.classList.add('in'); c.style.transition = 'none'; c.style.opacity = e; c.style.transform = `translateY(${(1 - e) * 160}px) scale(${0.86 + 0.14 * e})`; c.style.filter = `blur(${(1 - e) * 14}px)`; c.style.clipPath = `inset(${(1 - e) * 100}% 0 0 0)`; });
-      els.forEach((s, i) => { const k = cl(p * 2 - i * 0.06), e = 1 - Math.pow(1 - k, 3); s.style.transition = 'none'; s.style.opacity = e; s.style.transform = `translateX(${(1 - e) * -30}px)`; });
+      const side = [...workEl.querySelectorAll('.side > *')], fil = workEl.querySelector('.filters'), grid = workEl.querySelector('.grid');
+      const cards = [...workEl.querySelectorAll('.card.reveal:not(.off)')], cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1;
+      const set = (el, d, dy) => { const e = ez(cl((p - d) / 0.42)); el.style.transition = 'none'; el.style.opacity = e; el.style.transform = `translate3d(0,${(1 - e) * dy}px,0)`; return e; };
+      if (p >= 1) { side.concat(cards, fil ? [fil] : []).forEach(el => ['opacity', 'transform', 'transition'].forEach(k => el.style.removeProperty(k))); cards.forEach(c => { c.classList.add('in'); const im = c.querySelector('.th img'); if (im) im.style.removeProperty('transform'); }); return; }
+      side.forEach((s, i) => set(s, i * 0.035, 28));
+      if (fil) set(fil, 0.12, 24);
+      cards.forEach((c, i) => { c.classList.add('in'); const e = set(c, 0.18 + Math.floor(i / cols) * 0.14 + (i % cols) * 0.05, 70); const im = c.querySelector('.th img'); if (im) { im.style.transition = 'none'; im.style.transform = `scale(${1.16 - 0.16 * e})`; } });
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     let snapping = false;
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1400, t0 = performance.now(); snapping = true;
+    const glide = (to) => { const y0 = scrollY, y1 = to === undefined ? workEl.offsetTop : to, d = 1400, t0 = performance.now(); if (window.__lenis) { window.__lenis.scrollTo(y1, { duration: 1.8 }); return; } snapping = true;
       (function f(now) { const t = Math.min(1, (now - t0) / d); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(f); else setTimeout(() => snapping = false, 200); })(t0); };
     hero.querySelector('.scrollcue').addEventListener('click', e => { e.preventDefault(); glide(); });
     hero.querySelector('.all').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!snapping) glide(); history.replaceState(null, '', '#/work'); seo(null, '/work'); });
