@@ -272,9 +272,17 @@
   }
 
   /* ---------- Router ---------- */
+  function seo(p, h) {
+    const N = 'Minsung Ji — 3D Motion & Cinematic Artist', D = '서울 기반 3D 모션 · 시네마틱 아티스트 지민성의 포트폴리오. 3D 단편, 제품 필름, 캐릭터 작업.';
+    const t = p ? `${p.title} — Minsung Ji` : h === '/about' ? 'About — Minsung Ji' : h === '/work' ? 'Work — Minsung Ji' : N;
+    document.title = t;
+    const set = (sel, v) => { const e = document.querySelector(sel); if (e) e.setAttribute('content', v); };
+    set('meta[name=description]', p ? `${p.title} · ${p.sub}` : D);
+  }
   function route() {
     const h = location.hash.replace(/^#/, '') || '/';
     const m = h.match(/^\/work\/(.+)$/);
+    seo(m ? P.find(p => p.slug === m[1]) : null, h);
     clearInterval(timer);
     if (m) { base = 'detail'; detail(m[1]); return; }
     if (h === '/lab') { base = 'lab'; lab(); return; }
