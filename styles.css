@@ -476,5 +476,5 @@ html{scroll-behavior:auto}
 @media (max-width:820px){.langBtn{right:20px;bottom:18px}}
 
 /* calars-style transition: hero pins and fades to black, work emerges after */
-.landing.lv{height:180vh!important}
+.landing.lv{height:140vh!important}
 .lv .stick{position:sticky;top:0;height:100vh;height:100svh}
