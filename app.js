@@ -7,7 +7,7 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let timer = null, base = null; // base = 'landing' | 'work' | 'about'
 
-  const socials = () => [['Behance', S.links.behance], ['Instagram', S.links.instagram], ['Vimeo', S.links.vimeo]].filter(x => x[1]).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('&nbsp;&nbsp;&nbsp;');
+  const socials = () => [['Behance', S.links.behance, '<span class="bi">Bē</span>'], ['Instagram', S.links.instagram, '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'], ['Vimeo', S.links.vimeo, '<span class="bi">▶</span>']].filter(x => x[1]).map(([n, u, ic]) => `<a class="sicon" href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ic}</a>`).join('');
   const menu = active => `
   <div class="menu" id="menu">
     <div class="top"><a class="brand" href="#/">${S.name}</a><button class="menuBtn" data-close>CLOSE</button></div>
