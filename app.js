@@ -1,8 +1,8 @@
 (function () {
-  const S = window.SITE, P = S.projects, app = document.getElementById('app');
+  const S = window.SITE, W = S.works, P = W.filter(w => w.type !== 'clip'), CL = W.filter(w => w.type === 'clip'), app = document.getElementById('app');
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const img = k => `${ASSET}img/${k}.jpg`;
-  const VR = { '1244675606': 426/180, '1244671665': 240/426, '1139815821': 426/240, '1105013649': 426/240, '1120595898': 240/300 };
+  const VR = {}; P.forEach(p => { const m = (p.video || '').match(/vimeo\.com\/(\d+)/); if (m && p.ratio) VR[m[1]] = p.ratio; });
   const vid = u => (u || '').match(/vimeo\.com\/(\d+)/)?.[1];
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let timer = null, base = null; // base = 'landing' | 'work' | 'about'
@@ -18,8 +18,7 @@
 
   /* ---------- Landing ---------- */
   function landing() {
-    const C = (window.SITE.clips || []).map(c => ({ key: c.key, title: c.title, mp4: `${ASSET}vid/${c.key}.mp4`, bgv: `${ASSET}vid/${c.key}_bg.mp4` }));
-    const P = C.filter(c => c.key === 'mclaren').concat(window.SITE.projects.filter(p => !p.hideHome), C.filter(c => c.key !== 'mclaren'));
+    const P = (S.home || []).map(s => W.find(w => w.slug === s)).filter(Boolean).map(w => w.type === 'clip' ? { key: w.slug, title: w.title, mp4: `${ASSET}vid/${w.slug}.mp4`, bgv: `${ASSET}vid/${w.slug}_bg.mp4` } : w);
     app.innerHTML = `
     <section class="landing page lv" id="top"><div class="stick">
       ${P.map((p, i) => p.mp4 ? `<div class="bg mp ${i === 0 ? 'on' : ''}"><video muted loop playsinline autoplay preload="auto" src="${p.mp4}"></video></div>` : `${(() => { const id = vid(p.video), r = VR[id] || 16/9, vert = r < 1, src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
@@ -98,14 +97,14 @@
   function workSection() {
     return `<div id="work">${shell(`<div class="grid">${P.map((p, i) => `
       <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
-      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${(window.SITE.clips || []).map((c, j) => `
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${CL.map(c => ({ ...c, key: c.slug })).map((c, j) => `
       <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
       <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work', true)}</div>`;
   }
   function work() {
     app.innerHTML = shell(`<div class="grid">${P.map((p, i) => `
       <a class="card reveal" style="--i:${i}" href="#/work/${p.slug}"><div class="th"><img src="${img(p.thumb)}" alt="${esc(p.title)}" loading="lazy"></div>
-      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${(window.SITE.clips || []).map((c, j) => `
+      <div class="t">${esc(p.title)}</div><div class="s">${esc(p.sub)}</div></a>`).join('')}${CL.map(c => ({ ...c, key: c.slug })).map((c, j) => `
       <a class="card reveal clip" style="--i:${P.length + j}" href="javascript:void 0" data-clip="${ASSET}vid/${c.key}.mp4"><div class="th"><img src="${img('c_' + c.key)}" alt="${esc(c.title)}" loading="lazy"><video muted loop playsinline preload="none" src="${ASSET}vid/${c.key}.mp4"></video><span class="cbadge mono">▶ PLAY</span></div>
       <div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></a>`).join('')}</div>`, 'work');
     observe();
