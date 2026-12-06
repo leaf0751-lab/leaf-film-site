@@ -95,5 +95,22 @@ addEventListener("scroll", () => { document.querySelectorAll("#work .filters").f
   (function loop() { lx += (mx - lx) * .18; ly += (my - ly) * .18; lab.style.transform = `translate3d(${lx + 16}px,${ly + 14}px,0)`; requestAnimationFrame(loop); })();
 })();
 </script>
+<script>
+/* intro C: logo first, then video + UI (landing, once per session) */
+(function () {
+  if (location.hash && location.hash !== '#/') return;
+  try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (_) {}
+  const E = 'cubic-bezier(.2,.7,.2,1)';
+  const o = document.createElement('div');
+  o.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none';
+  o.innerHTML = '<span style="font:500 15px Inter,sans-serif;color:#fff;letter-spacing:.5em;padding-left:.5em;opacity:0">LYF</span>';
+  document.body.appendChild(o);
+  const ui = [...document.querySelectorAll('.lv .top, .lv .list a, .lv .tag, .lv .foot, .lv .scrollcue, .langBtn, .gsoc')];
+  ui.forEach(u => u.style.opacity = 0);
+  o.firstChild.animate([{ opacity: 0, letterSpacing: '.8em' }, { opacity: 1, letterSpacing: '.5em', offset: .4 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
+  o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1200, delay: 1200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => o.remove();
+  ui.forEach((u, i) => { const a = u.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 1500 + i * 60, easing: E, fill: 'backwards' }); a.onfinish = () => u.style.opacity = ''; setTimeout(() => u.style.opacity = '', 1500 + i * 60); });
+})();
+</script>
 </body>
 </html>
