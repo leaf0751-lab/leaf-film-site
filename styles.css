@@ -455,3 +455,9 @@ html{scroll-behavior:auto}
 .sicon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--mute);margin-right:10px;transition:color .3s,border-color .3s}
 .sicon:hover{color:var(--fg);border-color:var(--fg)}
 .sicon .bi{font-size:12px;font-weight:600;letter-spacing:0;line-height:1}
+
+/* social icons: plain, balanced */
+.sicon{width:auto!important;height:18px!important;border:0!important;border-radius:0!important;margin-right:16px!important;color:var(--mute);opacity:.85}
+.sicon:hover{color:var(--fg);opacity:1}
+.sicon .bi{font-size:14px!important;font-weight:700!important;letter-spacing:-.02em!important}
+.about .kr:has(> .sicon){display:flex;align-items:center;margin-top:16px!important}
