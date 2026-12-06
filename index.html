@@ -115,5 +115,19 @@ addEventListener("scroll", () => { document.querySelectorAll("#work .filters").f
   ui.forEach(([u, prev, to], i) => { const d = 2500 + i * 60; setTimeout(() => { u.style.opacity = prev; u.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: to, transform: 'none' }], { duration: 800, easing: E }); }, d); });
 })();
 </script>
+<script>
+/* back transition: detail -> list fades + rises in */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = 'html.back #app{animation:backIn .55s cubic-bezier(.2,.7,.2,1)}@keyframes backIn{from{opacity:0;transform:translateY(-12px)}}';
+  document.head.appendChild(st);
+  addEventListener('hashchange', e => {
+    const was = /#\/work\/[^/]+$/.test(e.oldURL), now = /#\/work\/[^/]+$/.test(e.newURL);
+    if (!was || now) return;
+    const h = document.documentElement; h.classList.remove('back'); void h.offsetWidth; h.classList.add('back');
+    setTimeout(() => h.classList.remove('back'), 700);
+  });
+})();
+</script>
 </body>
 </html>
