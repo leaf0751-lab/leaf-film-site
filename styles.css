@@ -481,7 +481,7 @@ html{scroll-behavior:auto}
 
 /* v2 transition: work section rises over the pinned hero like a curtain */
 .landing.lv{background:var(--bg)}
-#work{position:relative;z-index:3;margin-top:-40vh;background:linear-gradient(to bottom,transparent 0,var(--bg) 15vh)}
+#work{position:relative;z-index:3;margin-top:35vh;background:var(--bg)}
 
 #work .card .th img{will-change:transform}
 html.lenis,html.lenis body{height:auto}
@@ -525,3 +525,7 @@ html.enter .side{animation:none}
 /* sticky filters: category bar stays on top while scrolling the grid */
 #work .filters{position:sticky;top:0;z-index:10;background:var(--bg);padding:24px 0 16px;margin-top:-24px;transition:box-shadow .35s ease}
 #work .filters.stuck{box-shadow:0 1px 0 rgba(255,255,255,.07),0 14px 24px -14px rgba(0,0,0,.9)}
+
+/* gap transition: filters bar only gets a background once pinned */
+#work .filters{background:transparent}
+#work .filters.stuck{background:var(--bg)}
