@@ -59,7 +59,7 @@
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.6))), e = 1 - Math.pow(1 - p, 3);
       list.style.transform = `translateY(${-60 * e}px)`; list.style.opacity = 1 - e * 1.4;
       tag.style.opacity = Math.max(0, (p - 0.3) / 0.7); tag.style.transform = `translateY(${(1 - e) * 40}px)`;
-      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.15) / (innerHeight * 0.75))), e2 = q2 * q2 * (3 - 2 * q2); stick.style.transform = `scale(${1 - .07 * e2})`; stick.style.opacity = 1 - e2 * 0.92; stick.style.borderRadius = (e2 * 14) + 'px';
+      cue.style.opacity = foot.style.opacity = 1 - p * 2; const q = Math.min(1, scrollY / innerHeight); const q2 = Math.min(1, Math.max(0, (scrollY - innerHeight * 0.15) / (innerHeight * 0.75))), e2 = q2 * q2 * (3 - 2 * q2); stick.style.transform = `scale(${1 - .07 * e2})`; stick.style.opacity = 1 - e2 * 0.92; stick.style.borderRadius = (e2 * 14) + 'px'; const hid = scrollY > innerHeight * 1.1; if (hid !== stick._hid) { stick._hid = hid; stick.style.visibility = hid ? 'hidden' : ''; stick.querySelectorAll('video').forEach(v => hid ? v.pause() : (v.closest('.on') && v.play().catch(() => {}))); }
       build(scrollY);
     };
     function build(y) {
