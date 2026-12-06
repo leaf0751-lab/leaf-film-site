@@ -119,7 +119,7 @@ addEventListener("scroll", () => { document.querySelectorAll("#work .filters").f
 /* back transition: detail -> list fades + rises in */
 (function () {
   const st = document.createElement('style');
-  st.textContent = 'html.back #app{animation:backIn .55s cubic-bezier(.2,.7,.2,1)}@keyframes backIn{from{opacity:0;transform:translateY(-12px)}}';
+  st.textContent = 'html.back #app{animation:backIn .55s cubic-bezier(.2,.7,.2,1)}@keyframes backIn{from{opacity:0}}';
   document.head.appendChild(st);
   addEventListener('hashchange', e => {
     const was = /#\/work\/[^/]+$/.test(e.oldURL), now = /#\/work\/[^/]+$/.test(e.newURL);
