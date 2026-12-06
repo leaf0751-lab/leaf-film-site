@@ -421,3 +421,11 @@ html{scroll-behavior:auto}
 /* logo: LYF only, smaller */
 .landing .brand,.side .logo,.mbar .logo{font-size:15px!important}
 @media (max-width:820px){.landing .brand,.mbar .logo{font-size:13px!important}}
+
+/* work filters */
+.filters{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 32px;font-size:11px;letter-spacing:.14em}
+.filters button{background:none;border:0;padding:4px 0;color:var(--mute);font:inherit;letter-spacing:inherit;cursor:pointer;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.filters button:hover,.filters button.on{color:var(--fg)}
+.filters button.on{border-bottom-color:var(--fg)}
+.grid .card.off{display:none}
+@media (max-width:820px){.filters{gap:18px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 20px;padding-bottom:4px}}
