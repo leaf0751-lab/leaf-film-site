@@ -462,8 +462,8 @@ html{scroll-behavior:auto}
 .sicon .bi{font-size:14px!important;font-weight:700!important;letter-spacing:-.02em!important}
 .about .kr:has(> .sicon){display:flex;align-items:center;margin-top:16px!important}
 
-/* full-width layout for large screens (fits 1920x1080) */
-@media (min-width:1200px){.shell{max-width:none;padding:40px 64px 80px;gap:72px}#work .shell{padding-top:40px}.main{padding-top:8px}.grid{gap:28px 18px}.card .th{aspect-ratio:1.9/1}.filters{margin-bottom:24px}}
+/* large screens: same layout, wider only */
+@media (min-width:1200px){.shell{max-width:none;padding-left:64px;padding-right:64px}}
 .side .soc{align-items:center}
 
 /* social icons pinned to bottom-right edge (desktop) */
