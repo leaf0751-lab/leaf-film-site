@@ -438,3 +438,9 @@ html{scroll-behavior:auto}
 .about h1{font-size:clamp(24px,2.4vw,32px)!important;line-height:1.25!important;letter-spacing:-.01em;margin-bottom:20px!important}
 .about .mail{font-size:clamp(18px,1.6vw,22px)!important;letter-spacing:0!important}
 .about p.kr{font-size:14px;line-height:1.8}
+
+/* about: smaller + lighter */
+.about h1{font-size:clamp(18px,1.6vw,22px)!important;font-weight:300!important;letter-spacing:.01em}
+.about .mail{font-size:16px!important;font-weight:300!important}
+.about p.kr{font-size:13px;font-weight:300}
+.about .list .it span:last-child{font-weight:300}
