@@ -594,3 +594,13 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
 /* landing: no slow zoom on background (caused shaking) */
 .landing .bg,.landing .bg.on{transform:none!important;transition:opacity .7s!important}
+
+
+/* landing mp4 highlight backgrounds (random start) */
+.lv .bg.mv{overflow:hidden;background:#000}
+.lv .bg.mv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.lv .bg.mv.live video{opacity:1}
+.lv .bg.mv.vert video.fg{object-fit:contain}
+.lv .bg.mv.vert video.blur{filter:blur(40px) brightness(.45) saturate(1.1);transform:scale(1.15)}
+@media (max-aspect-ratio:9/16){.lv .bg.mv.vert video.fg{object-fit:cover}}
+@media (max-aspect-ratio:4/5){.lv .bg.mv.vert[data-r="0.80"] video.fg{object-fit:cover}}
