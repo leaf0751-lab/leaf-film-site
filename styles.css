@@ -580,3 +580,13 @@ html.enter .side{animation:none}
 
 /* landing: corner frame marks removed */
 .lv .cn{display:none!important}
+
+
+/* mobile pass 1 (2026-12-07): korean line breaks, list legibility, tap area, filter fade */
+body{word-break:keep-all;overflow-wrap:break-word}
+.lv .list a{position:relative}
+.lv .list a::after{content:"";position:absolute;inset:-9px -12px}
+@media(max-width:800px){
+  .lv .vign{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 32%,rgba(0,0,0,0) 55%),linear-gradient(to bottom,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 22%)!important}
+  #work .filters{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:36px}
+}
