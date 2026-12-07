@@ -106,7 +106,7 @@
   </div>${embedded ? '' : menu(page)}`;
 
   function filters() {
-    return `<div class="filters mono">${[['all', 'ALL'], ['cinematic', 'CINEMATIC'], ['product', 'PRODUCT'], ['character', 'CHARACTER'], ['motion', 'MOTION']].map(([k, n], i) => `<button type="button" data-f="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>`;
+    return `<div class="filters mono">${[['all', 'ALL'], ['cinematic', 'CINEMATIC'], ['product', 'PRODUCT'], ['character', 'CHARACTER'], ['motion', 'MOTION'], ['ai', 'AI']].map(([k, n], i) => `<button type="button" data-f="${k}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.filters button'); if (!b) return;
