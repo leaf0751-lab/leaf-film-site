@@ -47,7 +47,6 @@
     let started = false; const startFrames = () => { if (started) return; started = true; all.forEach(f => { if (f.dataset.src && !f.getAttribute('src')) f.src = f.dataset.src; }); };
     bgs.forEach(b => { const v = b.querySelector('video'); if (v) v.addEventListener('playing', () => { b.classList.add('live'); setTimeout(startFrames, 800); }); });
     bgs[0] && bgs[0].querySelectorAll('iframe').forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
-    if (bgs[0] && !bgs[0].querySelector('video')) { const fb = document.createElement('video'); fb.className = 'fb'; fb.muted = true; fb.loop = true; fb.playsInline = true; fb.autoplay = true; fb.preload = 'auto'; fb.src = `${ASSET}vid/mclaren_bg.mp4`; bgs[0].parentNode.prepend(fb); fb.play().catch(() => {}); }
     setTimeout(startFrames, 2500);
     links.forEach(l => l.dataset.clip && l.addEventListener('click', e => { e.preventDefault(); openVid(l.dataset.clip); }));
     let cur = 0;
