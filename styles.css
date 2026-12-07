@@ -576,3 +576,7 @@ html.enter .side{animation:none}
 /* landing poster: only until the video plays, then hidden so it never shows at the edges */
 .lv .bg .poster{transition:opacity .8s ease .4s}
 .lv .bg.live .poster{opacity:0}
+
+
+/* landing: corner frame marks removed */
+.lv .cn{display:none!important}
