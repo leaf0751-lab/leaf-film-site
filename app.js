@@ -2,7 +2,7 @@
   const S = window.SITE, W = S.works, P = W.filter(w => w.type !== 'clip'), CL = W.filter(w => w.type === 'clip'), app = document.getElementById('app');
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const img = k => `${ASSET}img/${k}.webp`;
-  const VID = 'https://global-trance-25197831.figma.site/vid/', BGV = ['silent', 'azor', 'max-in-space', 'sony-fx3', 'oakley-plantaris'];
+  const VID = 'https://rhyme-clasp-67296764.figma.site/vid/', BGV = ['silent', 'azor', 'max-in-space', 'sony-fx3', 'oakley-plantaris'];
   const mvBg = (p, i) => { const r = p.ratio || 16/9, vert = r < 1, src = `${VID}${p.slug}_bg.mp4`, v = c => `<video class="${c}" muted loop playsinline preload="none" data-src="${src}"></video>`; return `<div class="bg mv ${vert ? 'vert' : ''} ${i === 0 ? 'on' : ''}" data-r="${r.toFixed(2)}">${vert ? v('blur') : ''}${v('fg')}</div>`; };
   const VR = {}; P.forEach(p => { const m = (p.video || '').match(/vimeo\.com\/(\d+)/); if (m && p.ratio) VR[m[1]] = p.ratio; });
   const vid = u => (u || '').match(/vimeo\.com\/(\d+)/)?.[1];
