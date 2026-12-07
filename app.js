@@ -51,7 +51,7 @@
     bgs[0] && bgs[0].querySelectorAll('iframe').forEach(f => { if (f.dataset.src) f.src = f.dataset.src; });
     setTimeout(startFrames, 2500);
     links.forEach(l => l.dataset.clip && l.addEventListener('click', e => { e.preventDefault(); openVid(l.dataset.clip); }));
-    const mvOn = b => { if (!b || !b.classList.contains('mv')) return; const vs = [...b.querySelectorAll('video')]; vs.forEach(v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } }); const go = () => { const d = vs[0].duration; const t = d && isFinite(d) ? Math.random() * Math.max(0, d - 3) : 0; vs.forEach(v => { try { v.currentTime = t; } catch (_) {} v.play().catch(() => {}); }); }; vs[0].readyState >= 1 ? go() : vs[0].addEventListener('loadedmetadata', go, { once: true }); };
+    const mvOn = b => { if (!b || !b.classList.contains('mv')) return; const vs = [...b.querySelectorAll('video')]; vs.forEach(v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } }); const go = () => { const bf = vs[0].buffered, m = bf.length ? bf.end(bf.length - 1) - 2 : 0; const t = m > 1 ? Math.random() * m : 0; vs.forEach(v => { try { v.currentTime = t; } catch (_) {} v.play().catch(() => {}); }); }; vs[0].readyState >= 1 ? go() : vs[0].addEventListener('loadedmetadata', go, { once: true }); };
     const mvOff = b => b && b.classList.contains('mv') && b.querySelectorAll('video').forEach(v => v.pause());
     mvOn(bgs[0]); if (bgs[0]) { const v0 = bgs[0].querySelector('video'); v0 && v0.addEventListener('playing', () => { const n = bgs[1]; n && n.classList.contains('mv') && n.querySelectorAll('video').forEach(v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } }); }, { once: true }); }
     let cur = 0;
