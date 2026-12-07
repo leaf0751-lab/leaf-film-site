@@ -590,3 +590,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
   .lv .vign{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 32%,rgba(0,0,0,0) 55%),linear-gradient(to bottom,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 22%)!important}
   #work .filters{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:36px}
 }
+
+
+/* landing: no slow zoom on background (caused shaking) */
+.landing .bg,.landing .bg.on{transform:none!important;transition:opacity .7s!important}
