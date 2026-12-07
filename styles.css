@@ -608,3 +608,12 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
 /* mobile pass 2: KR/EN readable over cards */
 @media(max-width:820px){.langBtn{background:rgba(8,8,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px;right:14px}}
+
+
+/* scroll cue v2: hairline + one travelling dot */
+.lv .scrollcue{gap:0;bottom:30px}
+.lv .scrollcue span{display:none}
+.lv .scrollcue i{position:relative;display:block;width:1px;height:46px;transform:none;animation:none;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.35) 30%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0))}
+.lv .scrollcue i::after{content:"";position:absolute;left:-1.5px;top:0;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);animation:cueDot 2.8s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes cueDot{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(42px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lv .scrollcue i::after{animation:none;top:20px}}
