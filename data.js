@@ -124,6 +124,6 @@ window.SITE = {
     },
     { slug: 'ui', tags: ['motion'], type: 'clip', ratio: 16/9, title: 'UI LOOPING', sub: 'Figma UI Motion · Loop' },
     { slug: '3di', tags: ['product'], type: 'clip', ratio: 16/9, title: 'LG SIGNATURE OLED R', sub: '3D Motion' },
-    { slug: 'mclaren', tags: ['product', 'cinematic'], type: 'clip', ratio: 16/9, title: 'McLAREN', sub: 'AI Project' }
+    { slug: 'mclaren', tags: ['product', 'cinematic', 'ai'], type: 'clip', ratio: 16/9, title: 'McLAREN', sub: 'AI Project' }
   ]
 };
