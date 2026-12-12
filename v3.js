@@ -5,31 +5,36 @@
   const S = window.SITE; if (!S) return;
   const V3 = {
       slug: 'silent', v3: true, tags: ['cinematic'], type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
-      thumb: 't_silent', bg: 'bg_silent', hero: 's012_126', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606',
+      thumb: 't_silent', bg: 'bg_silent', hero: 'v3_m15', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606',
       desc: '멈추지 않는 전쟁과 혐오 끝에 고요해진 2055년의 세계. 폐허와 거대한 시설, 깨어나는 존재, 그리고 행성 규모의 결말을 하나의 시선으로 담은 3D 시네마틱 단편.',
       info: [['RUNTIME', '1:12 · 2.39:1 · 24fps'], ['TOOLS', 'Cinema 4D · Octane · Redshift\nZBrush · Marvelous · Substance\nEmberGen · After Effects · Premiere']],
       /* v3 상세: 항목 키가 'v:이름' 이면 vid/이름.mp4 무음 루프(화면에 보일 때 재생), 아니면 img/키.webp 정지 이미지 */
       sections: [
         { title: 'OVERVIEW.', head: 'A World That Stopped Trusting', blocks: [
           { k: 'cols', items: [['INTENT', '전쟁과 혐오가 멈추지 않는다면 세계는 어디에 닿을까. 그 끝의 선택은 한 사람의 광기가 아니라 우리가 만든 세계의 결과라는 질문.'], ['WORLD', '2055년, 전쟁은 일상이 되고 갈등은 데이터로만 기록된다. 누구도 서로를 믿지 않는, 스스로 멈출 수 없는 사회.'], ['STORY', '전쟁과 혐오 말고는 알지 못한 채 자란 주인공. 세계가 멈추지 않는다는 걸 깨닫고, 되돌릴 수 없는 선택을 한다.']] },
-          { k: 'loops', ratio: '2.37/1', items: [['s009_092', 'full'], ['s010_106', 'half'], ['s010_108', 'half'], ['s009_098', 'full'], ['s012_126', 'full'], ['s010_110', 'half'], ['s010_112', 'half'], ['s009_104', 'full'], ['s005_024', 'full']] }] },
+          { k: 'loops', ratio: '1040/439', items: [['v3_m01', 'full'], ['v3_m03', 'half'], ['v3_m05', 'half'], ['v3_i06', 'full'], ['v3_m06', 'full'], ['v3_src03', 'half'], ['v3_i07', 'half'], ['v3_i08', 'full'], ['v3_m08', 'full'], ['v3_m07', 'full'], ['v3_i12', 'full'], ['v3_i13', 'full'], ['v3_m16', 'full'], ['v3_m18', 'full'], ['v3_m21', 'full'], ['v3_m22', 'full']] }] },
         { title: 'CHARACTER & ASSET.', body: '캐릭터 디자인부터 텍스처링, 주요 에셋 모델링까지 직접 제작했습니다.', blocks: [
-          { k: 'stage', label: 'BODY SCULPT · CLOTH · FINAL', ratio: '1040/620', items: [['h_c1_body', 'BODY SCULPT'], ['h_c2_cloth', 'CLOTH'], ['h_c3_final', 'FINAL']] },
-          { k: 'pair', label: 'ZBRUSH · FACE DETAIL', items: [['h_f1_front', '16/9'], ['h_f2_34', '16/9']] },
-          { k: 'grid', label: 'TEXTURE · CAPE / ARMOR / SKIN (SUBSTANCE)', cols: 3, ratio: '2/3', items: ['h_t1_cape', 'h_t2_armor', 'h_t3_skin'] },
-          { k: 'carousel', label: 'ASSET · 기계 팔 / 마스크 / 커넥터 / 인젝터 / 바이러스 키트 / 런처', items: [['h_a1', '기계 팔'], ['h_a2', '마스크'], ['h_a3', '커넥터'], ['h_a4', '인젝터'], ['h_a5', '바이러스 키트'], ['h_a6', '런처']] }] },
+          { k: 'stage', label: 'BODY SCULPT · CLOTH · FINAL', ratio: '1040/620', items: [['v3_st1', 'BODY SCULPT'], ['v3_st2', 'CLOTH'], ['v3_st3', 'FINAL']] },
+          { k: 'pair', label: 'ZBRUSH · FACE DETAIL', items: [['v3_zbf', '316/416'], ['v3_zb34', '720/416']] },
+          { k: 'grid', label: 'TEXTURE · CAPE / ARMOR / SKIN (SUBSTANCE)', cols: 3, ratio: '344/510', items: ['v3_tx1', 'v3_tx2', 'v3_tx3'] },
+          { k: 'carousel', label: 'ASSET · 기계 팔 / 마스크 / 커넥터 / 인젝터 / 바이러스 키트 / 런처', items: [['v3_as1', '기계 팔'], ['v3_as2', '마스크'], ['v3_as3', '커넥터'], ['v3_as4', '인젝터'], ['v3_as5', '바이러스 키트'], ['v3_as6', '런처']] }] },
         { title: 'POST PROCESSING', body: 'FX 합성 위주의 장면을 와이퍼와 레이어 브레이크다운으로 보여줍니다. 렌더 위에 빛 · 대기 · 불꽃 · 연기 같은 요소를 한 겹씩 쌓아 최종 컷을 완성했습니다.', blocks: [
-          { k: 'grid', label: 'VFX BREAKDOWN · 시뮬 · 클레이 · 렌더 → 최종', cols: 1, loop: true, ratio: '2.37/1', items: ['s009_092', 's009_098', 's009_104'] },
-          { k: 'grid', cols: 2, loop: true, ratio: '2.37/1', items: ['s009_096', 's009_102'] }] },
+          { k: 'grid', label: 'VFX BREAKDOWN · 시뮬 · 클레이 · 렌더 → 최종으로 단계가 넘어가는 루프 영상', cols: 1, loop: true, ratio: '1040/439', items: ['v3_m01', 'v3_m07', 'v3_m09'] },
+          { k: 'grid', cols: 2, loop: true, ratio: '518/219', items: ['v3_i13', 'v3_m22'] }] },
         { title: 'AI PIPELINE.', body: '3D로 비효율적인 컷은 AI로 만들고, 컴포지팅으로 3D 컷과 톤을 맞춰 하나의 영상으로 이었습니다.', blocks: [
-          { k: 'grid', label: '3D MAIN 22  ·  3D INSERT 14  ·  AI INSERT 7', cols: 2, loop: true, ratio: '2.37/1', items: ['s010_106', 's010_108', 's010_110', 's010_112', 's010_114', 's010_116'] }] },
+          { k: 'grid', label: '3D MAIN 22   ·   3D INSERT 14   ·   AI INSERT 7', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
         { title: 'STYLE FRAME.', body: '영상 흐름 순서대로 정리한 최종 스틸.', blocks: [
-          { k: 'grid', label: 'FINAL STILLS', cols: 3, ratio: '2.37/1', items: ['s009_092', 's009_098', 's012_126', 's005_024', 's009_104', 's010_116'] }] }
+          { k: 'grid', label: 'FINAL STILLS', cols: 3, ratio: '344/146', items: ['v3_m01', 'v3_m03', 'v3_i02', 'v3_i06', 'v3_m04', 'v3_m05', 'v3_i07', 'v3_i08', 'v3_m06', 'v3_i09', 'v3_m07', 'v3_i12', 'v3_i13', 'v3_i11', 'v3_i10', 'v3_m08', 'v3_m09', 'v3_m10', 'v3_m11', 'v3_m12', 'v3_m13', 'v3_m14', 'v3_m15', 'v3_i14', 'v3_m16', 'v3_m17', 'v3_m18', 'v3_m20', 'v3_m21', 'v3_m22'] }] },
+        { title: 'CREDIT.', blocks: [
+          { k: 'credit', items: [['ROLE', '2인 팀 프로젝트\n콘티 · 프리비즈 · 레이아웃 · 캐릭터 · 컴포지팅 · 사운드 담당\n기획 · 룩뎁 · 렌더 공동'], ['TOOLS', 'Cinema 4D · Octane · Redshift\nZBrush · Marvelous · Substance\nEmberGen · After Effects · Premiere']] }] }
       ]
     };
   const i0 = S.works.findIndex(w => w.slug === V3.slug); if (i0 >= 0) S.works[i0] = V3;
   const ASSET = 'https://lyf-film-assets.figma.site/';
-  const img = k => `${ASSET}img/${k}.webp`;
+  const ASSET3 = 'https://markup-skew-65510956.figma.site/';
+  const img = k => k && k.startsWith('v3_') ? `${ASSET3}img/${k}.webp` : `${ASSET}img/${k}.webp`;
+  const SM = /^v3_(m|i|src|ai)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
+  const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
     const o = document.createElement('div'); o.className = 'lbox';
@@ -41,19 +46,20 @@
   }
   let app;
   /* ---------- v3 detail (WWIP header + seamless stack) ---------- */
-  function v3media(k, cls) {
+  function v3media(k, cls, sz) {
     if (!k) return `<div class="v3c empty ${cls || ''}"></div>`;
     if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline preload="none"></video></div>`;
-    return `<div class="v3c ${cls || ''}"><img src="${img(k)}" alt="" loading="lazy" data-lb></div>`;
+    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}<span class="xp" aria-hidden="true">⤢</span></div>`;
   }
   function v3block(b) {
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
     const r = b.ratio || '2.37/1';
-    if (b.k === 'loops') return h + `<div class="v3grid two">${b.items.map(([k, sz]) => `<div class="${sz === 'half' ? 'h' : 'f'}" style="aspect-ratio:${r}">${v3media(k, 'loop')}</div>`).join('')}</div>`;
-    if (b.k === 'grid') return h + `<div class="v3grid" style="grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '')}</div>`).join('')}</div>`;
+    if (b.k === 'loops') return h + `<div class="v3grid two">${b.items.map(([k, sz]) => `<div class="${sz === 'half' ? 'h' : 'f'}" style="aspect-ratio:${r}">${v3media(k, 'loop', sz === 'half' ? '(max-width:760px) 50vw, 520px' : '')}</div>`).join('')}</div>`;
+    if (b.k === 'grid') return h + `<div class="v3grid" style="grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
     if (b.k === 'pair') return h + `<div class="v3pair">${b.items.map(([k, rr]) => { const [a, c] = rr.split('/').map(Number); return `<div style="flex:${a / c};aspect-ratio:${rr}">${v3media(k)}</div>`; }).join('')}</div>`;
-    if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb>`).join('')}</div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;
+    if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb data-full="${img(k)}">`).join('')}<div class="th">${b.items.map(([k], i) => `<button class="${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}" aria-label="${i + 1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;
     if (b.k === 'carousel') return h + `<div class="v3car"><div class="trk">${b.items.map(([k, n]) => `<figure class="tl"><div class="tc">${v3media(k)}<figcaption class="kr">${esc(n)}</figcaption></div></figure>`).join('')}</div><div class="ctl"><div class="pg"><i></i></div><span class="mono cnt">01 / ${String(b.items.length).padStart(2, '0')}</span><button class="pv" aria-label="prev">‹</button><button class="nx" aria-label="next">›</button></div></div>`;
+    if (b.k === 'credit') return h + `<div class="v3cred">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div>`;
     if (b.k === 'cols') return h + `<div class="v3cols">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div>`;
     return h;
   }
@@ -79,8 +85,9 @@
     root.querySelectorAll('video[data-src]').forEach(v => vo.observe(v));
     // stage scrub
     root.querySelectorAll('.v3stage').forEach(st => {
-      const ims = [...st.querySelectorAll('.vw img')], bs = [...st.querySelectorAll('.tabs button')], vw = st.querySelector('.vw');
-      const go = i => { ims.forEach((m, j) => m.classList.toggle('on', j === i)); bs.forEach((b, j) => b.classList.toggle('on', j === i)); };
+      const ims = [...st.querySelectorAll('.vw > img')], bs = [...st.querySelectorAll('.tabs button')], tb = [...st.querySelectorAll('.th button')], vw = st.querySelector('.vw');
+      const go = i => { ims.forEach((m, j) => m.classList.toggle('on', j === i)); bs.forEach((b, j) => b.classList.toggle('on', j === i)); tb.forEach((b, j) => b.classList.toggle('on', j === i)); };
+      tb.forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); go(i); }));
       bs.forEach((b, i) => b.addEventListener('click', () => go(i)));
       vw.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = vw.getBoundingClientRect(); go(Math.min(ims.length - 1, Math.floor((e.clientX - r.left) / r.width * ims.length))); });
       vw.addEventListener('pointerleave', () => go(ims.length - 1));
@@ -106,7 +113,8 @@
     });
     // lightbox for still images
     const lbs = [...root.querySelectorAll('img[data-lb]')];
-    lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => x.src), i)));
+    root.querySelectorAll('.v3c .xp').forEach(x => x.addEventListener('click', () => x.previousElementSibling && x.previousElementSibling.click()));
+    lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => x.dataset.full || x.currentSrc || x.src), i)));
   }
 
 
@@ -119,6 +127,7 @@
     const film = old.querySelector('.film');
     const tmp = document.createElement('div'); tmp.innerHTML = v3html(p, prev, next, '<i class="v3film"></i>');
     const art = tmp.firstElementChild; art.querySelector('.v3film').replaceWith(film);
+    const hi = film && film.querySelector(':scope > img'); if (hi && p.hero && p.hero.startsWith('v3_')) { hi.src = img(p.hero); hi.srcset = `${img(p.hero + '_s')} 1280w, ${img(p.hero)} 2560w`; hi.sizes = '(max-width:760px) 100vw, 1040px'; }
     old.replaceWith(art); v3init();
   }
   const start = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(swap).observe(a, { childList: true, subtree: true }); swap(); };
