@@ -6,23 +6,23 @@
   const V3 = {
       slug: 'silent', v3: true, tags: ['cinematic'], type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
       thumb: 't_silent', bg: 'bg_silent', hero: 'v3_m15', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606',
-      desc: '멈추지 않는 전쟁과 혐오 끝에 고요해진 2055년의 세계. 폐허와 거대한 시설, 깨어나는 존재, 그리고 행성 규모의 결말을 하나의 시선으로 담은 3D 시네마틱 단편.',
-      info: [['RUNTIME', '1:12 · 2.39:1 · 24fps'], ['TOOLS', 'Cinema 4D · Octane · Redshift\nZBrush · Marvelous · Substance\nEmberGen · After Effects · Premiere']],
+      desc: '2055년, 고요해진 세계. 폐허와 거대한 시설, 깨어나는 존재, 행성 규모의 결말을 한 사람의 시선으로 담은 3D 시네마틱 단편.',
+      info: [['RUNTIME', '1:12 · 2.39:1 · 24fps']],
       /* v3 상세: 항목 키가 'v:이름' 이면 vid/이름.mp4 무음 루프(화면에 보일 때 재생), 아니면 img/키.webp 정지 이미지 */
       sections: [
         { title: 'OVERVIEW.', head: 'A World That Stopped Trusting', blocks: [
           { k: 'cols', items: [['INTENT', '전쟁과 혐오가 멈추지 않는다면 세계는 어디에 닿을까. 그 끝의 선택은 한 사람의 광기가 아니라 우리가 만든 세계의 결과라는 질문.'], ['WORLD', '2055년, 전쟁은 일상이 되고 갈등은 데이터로만 기록된다. 누구도 서로를 믿지 않는, 스스로 멈출 수 없는 사회.'], ['STORY', '전쟁과 혐오 말고는 알지 못한 채 자란 주인공. 세계가 멈추지 않는다는 걸 깨닫고, 되돌릴 수 없는 선택을 한다.']] },
           { k: 'loops', ratio: '1040/439', items: [['v3_m01', 'full'], ['v3_m03', 'half'], ['v3_m05', 'half'], ['v3_i06', 'full'], ['v3_m06', 'full'], ['v3_src03', 'half'], ['v3_i07', 'half'], ['v3_i08', 'full'], ['v3_m08', 'full'], ['v3_m07', 'full'], ['v3_i12', 'full'], ['v3_i13', 'full'], ['v3_m16', 'full'], ['v3_m18', 'full'], ['v3_m21', 'full'], ['v3_m22', 'full']] }] },
         { title: 'CHARACTER & ASSET.', body: '캐릭터 디자인부터 텍스처링, 주요 에셋 모델링까지 직접 제작했습니다.', blocks: [
-          { k: 'stage', label: 'BODY SCULPT · CLOTH · FINAL', ratio: '1040/620', items: [['v3_st1', 'BODY SCULPT'], ['v3_st2', 'CLOTH'], ['v3_st3', 'FINAL']] },
+          { k: 'stage', label: 'CHARACTER · STAGE', ratio: '1040/620', items: [['v3_st1', 'BODY SCULPT'], ['v3_st2', 'CLOTH'], ['v3_st3', 'FINAL']] },
           { k: 'pair', label: 'ZBRUSH · FACE DETAIL', items: [['v3_zbf', '316/416'], ['v3_zb34', '720/416']] },
           { k: 'grid', label: 'TEXTURE · CAPE / ARMOR / SKIN (SUBSTANCE)', cols: 3, ratio: '344/510', items: ['v3_tx1', 'v3_tx2', 'v3_tx3'] },
-          { k: 'carousel', label: 'ASSET · 기계 팔 / 마스크 / 커넥터 / 인젝터 / 바이러스 키트 / 런처', items: [['v3_as1', '기계 팔'], ['v3_as2', '마스크'], ['v3_as3', '커넥터'], ['v3_as4', '인젝터'], ['v3_as5', '바이러스 키트'], ['v3_as6', '런처']] }] },
-        { title: 'POST PROCESSING', body: 'FX 합성 위주의 장면을 와이퍼와 레이어 브레이크다운으로 보여줍니다. 렌더 위에 빛 · 대기 · 불꽃 · 연기 같은 요소를 한 겹씩 쌓아 최종 컷을 완성했습니다.', blocks: [
-          { k: 'grid', label: 'VFX BREAKDOWN · 시뮬 · 클레이 · 렌더 → 최종으로 단계가 넘어가는 루프 영상', cols: 1, loop: true, ratio: '1040/439', items: ['v3_m09', 'v3_m22', 'v3_m01'] },
+          { k: 'carousel', label: 'ASSET · MODELING', items: [['v3_as1', '기계 팔'], ['v3_as2', '마스크'], ['v3_as3', '커넥터'], ['v3_as4', '인젝터'], ['v3_as5', '바이러스 키트'], ['v3_as6', '런처']] }] },
+        { title: 'POST PROCESSING.', body: 'FX 합성 위주의 장면을 와이퍼와 레이어 브레이크다운으로 보여줍니다. 렌더 위에 빛 · 대기 · 불꽃 · 연기 같은 요소를 한 겹씩 쌓아 최종 컷을 완성했습니다.', blocks: [
+          { k: 'grid', label: 'VFX · FINAL SHOTS', cols: 1, loop: true, ratio: '1040/439', items: ['v3_m09', 'v3_m22', 'v3_m01'] },
           { k: 'grid', cols: 2, loop: true, ratio: '518/219', items: ['v3_m07', 'v3_i12'] }] },
         { title: 'AI PIPELINE.', body: '3D로 비효율적인 컷은 AI로 만들고, 컴포지팅으로 3D 컷과 톤을 맞춰 하나의 영상으로 이었습니다.', blocks: [
-          { k: 'grid', label: '3D MAIN 22   ·   3D INSERT 14   ·   AI INSERT 7', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
+          { k: 'grid', label: '3D MAIN 22 · 3D INSERT 14 · AI INSERT 7', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
         { title: 'STYLE FRAME.', body: '영상 흐름 순서대로 정리한 최종 스틸.', blocks: [
           { k: 'grid', label: 'FINAL STILLS', cols: 3, ratio: '344/146', items: ['v3_m01', 'v3_m03', 'v3_i02', 'v3_i06', 'v3_m04', 'v3_m05', 'v3_i07', 'v3_i08', 'v3_m06', 'v3_i09', 'v3_m07', 'v3_i12', 'v3_i13', 'v3_i11', 'v3_i10', 'v3_m08', 'v3_m09', 'v3_m10', 'v3_m11', 'v3_m12', 'v3_m13', 'v3_m14', 'v3_m15', 'v3_i14', 'v3_m16', 'v3_m17', 'v3_m18', 'v3_m20', 'v3_m21', 'v3_m22'] }] },
         { title: 'CREDIT.', blocks: [
