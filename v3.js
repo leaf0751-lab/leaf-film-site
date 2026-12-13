@@ -33,7 +33,7 @@
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://markup-skew-65510956.figma.site/';
   const img = k => k && k.startsWith('v3_') ? `${ASSET3}img/${k}.webp` : `${ASSET}img/${k}.webp`;
-  const VID3 = 'https://best-fling-11193931.figma.site/';
+  const VID3 = 'https://dahlia-handle-91976766.figma.site/';
   const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i08', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
   const SM = /^v3_(m|i|src|ai)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
   const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
