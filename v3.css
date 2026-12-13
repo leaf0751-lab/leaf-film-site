@@ -117,4 +117,5 @@
 .v3stage .tabs button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.2px;white-space:nowrap}
 .v3grid > *{min-width:0;overflow:hidden}
 .v3grid + .v3grid{margin-top:4px}
+.v3stage .vw{background:transparent}
 /* v3 detail end */
