@@ -40,11 +40,11 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
     const o = document.createElement('div'); o.className = 'lbox';
-    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>`; };
+    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>${list.length > 1 ? '<button class="lbn p" type="button" aria-label="Previous">‹</button><button class="lbn n" type="button" aria-label="Next">›</button>' : ''}`; };
     show(); document.body.appendChild(o);
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); } };
     const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
-    o.addEventListener('click', close); document.addEventListener('keydown', key, true);
+    o.addEventListener('click', e => { const bt = e.target.closest('.lbn'); if (bt) { i = (i + (bt.classList.contains('n') ? 1 : -1) + list.length) % list.length; show(); return; } close(); }); document.addEventListener('keydown', key, true);
   }
   let app;
   /* ---------- v3 detail (WWIP header + seamless stack) ---------- */
