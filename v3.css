@@ -114,4 +114,5 @@
 .v3car .ctl .pg.on i{transition:none}
 .v3car .ctl .cnt{flex:0 0 auto;white-space:nowrap;font-size:12px}
 .v3 .kr{font-weight:300}
+.v3stage .tabs button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.2px;white-space:nowrap}
 /* v3 detail end */
