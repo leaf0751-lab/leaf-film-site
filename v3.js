@@ -40,7 +40,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
     const o = document.createElement('div'); o.className = 'lbox';
-    const show = () => o.innerHTML = `<img src="${list[i]}" alt=""><span class="mono">${i + 1} / ${list.length}</span>`;
+    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>`; };
     show(); document.body.appendChild(o);
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); } };
     const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
@@ -120,7 +120,7 @@
     // lightbox for still images
     const lbs = [...root.querySelectorAll('img[data-lb]')];
     root.querySelectorAll('.v3c .xp').forEach(x => x.addEventListener('click', () => x.previousElementSibling && x.previousElementSibling.click()));
-    lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => x.dataset.full || x.currentSrc || x.src), i)));
+    lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => { const lv = x.nextElementSibling && x.nextElementSibling.matches('video.lp') ? x.nextElementSibling.dataset.src.replace(/_m\.mp4$/, '.mp4') : ''; return { s: x.dataset.full || x.currentSrc || x.src, v: lv }; }), i)));
   }
 
 
