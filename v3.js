@@ -22,7 +22,7 @@
           { k: 'grid', label: 'VFX · FINAL SHOTS', cols: 1, loop: true, ratio: '1040/439', items: ['v3_m09', 'v3_m22', 'v3_m01'] },
           { k: 'grid', cols: 2, loop: true, ratio: '518/219', items: ['v3_m07', 'v3_i12'] }] },
         { title: 'AI PIPELINE.', body: '3D로 비효율적인 컷은 AI로 만들고, 컴포지팅으로 3D 컷과 톤을 맞춰 하나의 영상으로 이었습니다.', blocks: [
-          { k: 'grid', label: '3D MAIN 22 · 3D INSERT 14 · AI INSERT 7', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
+          { k: 'grid', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
         { title: 'STYLE FRAME.', body: '영상 흐름 순서대로 정리한 최종 스틸.', blocks: [
           { k: 'grid', label: 'FINAL STILLS', cols: 3, ratio: '344/146', items: ['v3_m01', 'v3_m03', 'v3_i02', 'v3_i06', 'v3_m04', 'v3_m05', 'v3_i07', 'v3_i08', 'v3_m06', 'v3_i09', 'v3_m07', 'v3_i12', 'v3_i13', 'v3_i11', 'v3_i10', 'v3_m08', 'v3_m09', 'v3_m10', 'v3_m11', 'v3_m12', 'v3_m13', 'v3_m14', 'v3_m15', 'v3_i14', 'v3_m16', 'v3_m17', 'v3_m18', 'v3_m20', 'v3_m21', 'v3_m22'] }] },
         { title: 'CREDIT.', blocks: [
