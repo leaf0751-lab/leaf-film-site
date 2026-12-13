@@ -128,4 +128,5 @@
 .pgtop:hover span{background:rgba(245,245,242,.1);border-color:#f5f5f2}
 .pgtop.on{opacity:.85;transform:none;pointer-events:auto}
 @media (max-width:760px){.pgsb{display:none}.pgtop{right:16px;bottom:16px}}
+.lbox video{max-width:90vw;max-height:84vh;object-fit:contain;pointer-events:none}
 /* v3 detail end */
