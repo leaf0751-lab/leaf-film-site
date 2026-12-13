@@ -12,7 +12,7 @@
       sections: [
         { title: 'OVERVIEW.', head: 'A World That Stopped Trusting', blocks: [
           { k: 'cols', items: [['INTENT', '전쟁과 혐오가 멈추지 않는다면 세계는 어디에 닿을까. 그 끝의 선택은 한 사람의 광기가 아니라 우리가 만든 세계의 결과라는 질문.'], ['WORLD', '2055년, 전쟁은 일상이 되고 갈등은 데이터로만 기록된다. 누구도 서로를 믿지 않는, 스스로 멈출 수 없는 사회.'], ['STORY', '전쟁과 혐오 말고는 알지 못한 채 자란 주인공. 세계가 멈추지 않는다는 걸 깨닫고, 되돌릴 수 없는 선택을 한다.']] },
-          { k: 'loops', ratio: '1040/439', items: [['v3_m01', 'full'], ['v3_m03', 'half'], ['v3_m05', 'half'], ['v3_i06', 'full'], ['v3_m06', 'full'], ['v3_src03', 'half'], ['v3_i07', 'half'], ['v3_i08', 'full'], ['v3_m08', 'full'], ['v3_m07', 'full'], ['v3_i12', 'full'], ['v3_i13', 'full'], ['v3_m16', 'full'], ['v3_m18', 'full'], ['v3_m21', 'full'], ['v3_m22', 'full']] }] },
+          { k: 'loops', ratio: '1040/439', items: [['v3_m01', 'full'], ['v3_m03', 'half'], ['v3_m05', 'half'], ['v3_i06', 'full'], ['v3_m06', 'full'], ['v3_src03', 'half'], ['v3_i07', 'half'], ['v3_i08', 'full'], ['v3_m08', 'full'], ['v3_m07', 'full'], ['v3_i12', 'full'], ['v3_i13', 'full'], ['v3_x10', 'full'], ['v3_m16', 'full'], ['v3_m18', 'full'], ['v3_m21', 'full'], ['v3_m22', 'full']] }] },
         { title: 'CHARACTER & ASSET.', body: '캐릭터 디자인부터 텍스처링, 주요 에셋 모델링까지 직접 제작했습니다.', blocks: [
           { k: 'stage', label: 'CHARACTER · STAGE', ratio: '1040/620', items: [['v3_st1', 'BODY SCULPT'], ['v3_st2', 'CLOTH'], ['v3_st3', 'FINAL']] },
           { k: 'pair', label: 'ZBRUSH · FACE DETAIL', items: [['v3_zbf', '316/416'], ['v3_zb34', '720/416']] },
@@ -31,10 +31,10 @@
     };
   const i0 = S.works.findIndex(w => w.slug === V3.slug); if (i0 >= 0) S.works[i0] = V3;
   const ASSET = 'https://lyf-film-assets.figma.site/';
-  const ASSET3 = 'https://chat-pond-66218238.figma.site/';
+  const ASSET3 = 'https://hush-map-74517433.figma.site/';
   const img = k => k && k.startsWith('v3_') ? `${ASSET3}img/${k}.webp` : `${ASSET}img/${k}.webp`;
-  const VID3 = 'https://chat-pond-66218238.figma.site/';
-  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
+  const VID3 = 'https://hush-map-74517433.figma.site/';
+  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
   const SM = /^v3_(m|i|src|ai)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
   const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -138,4 +138,30 @@
   }
   const start = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(swap).observe(a, { childList: true, subtree: true }); swap(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* 스크롤 표시(오른쪽 바) + 맨 위로 버튼 — 긴 페이지에서만 */
+(() => {
+  const bar = document.createElement('div'); bar.className = 'pgsb'; bar.innerHTML = '<i></i>';
+  const top = document.createElement('button'); top.className = 'pgtop'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.innerHTML = '<span>↑</span>TOP';
+  document.body.append(bar, top);
+  const th = bar.firstChild; let drag = false, hide;
+  const upd = () => {
+    const d = document.documentElement, max = d.scrollHeight - innerHeight, long = max > innerHeight * 1.5;
+    bar.classList.toggle('long', long); top.classList.toggle('on', long && scrollY > max - innerHeight * 0.8);
+    if (!long) return;
+    const h = Math.max(24, bar.clientHeight * innerHeight / d.scrollHeight);
+    th.style.height = h + 'px'; th.style.transform = `translateY(${(bar.clientHeight - h) * (max ? scrollY / max : 0)}px)`;
+    bar.classList.add('on'); clearTimeout(hide); if (!drag) hide = setTimeout(() => bar.classList.remove('on'), 1200);
+  };
+  const seek = e => { const r = bar.getBoundingClientRect(), max = document.documentElement.scrollHeight - innerHeight; scrollTo(0, Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * max); };
+  bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); seek(e); e.preventDefault(); });
+  bar.addEventListener('pointermove', e => { if (drag) seek(e); });
+  const end = () => { drag = false; bar.classList.remove('drag'); upd(); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  bar.addEventListener('pointerenter', () => { bar.classList.add('on'); clearTimeout(hide); });
+  bar.addEventListener('pointerleave', () => { if (!drag) hide = setTimeout(() => bar.classList.remove('on'), 800); });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('hashchange', () => setTimeout(upd, 300));
+  new ResizeObserver(upd).observe(document.body); upd();
 })();
