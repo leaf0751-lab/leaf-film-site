@@ -132,5 +132,21 @@ window.EN = {
 "고보 라이팅 · 강한 대비와 그림자": "Gobo lighting · strong contrast and shadows",
 "SFX 위주": "Mainly SFX",
 "메타휴먼으로 얼굴을 만들고, 마블러스로 제작한 의상을 가져와 섭스턴스에서 텍스처링했습니다.": "I built the face with MetaHuman, brought in a costume made in Marvelous, and textured it in Substance.",
-"언리얼에서 캐릭터 · 의상을 고화질 3D로 라이팅 렌더한 뒤, 배경과 오브젝트를 합성해 스틸컷으로 완성했습니다.": "I rendered the character and costume as high-res 3D lighting renders in Unreal, then composited backgrounds and objects to finish the stills."
+"언리얼에서 캐릭터 · 의상을 고화질 3D로 라이팅 렌더한 뒤, 배경과 오브젝트를 합성해 스틸컷으로 완성했습니다.": "I rendered the character and costume as high-res 3D lighting renders in Unreal, then composited backgrounds and objects to finish the stills.",
+"런처": "Launcher",
+"ASSET · 기계 팔 / 마스크 / 커넥터 / 인젝터 / 바이러스 키트 / 런처": "ASSET · Mechanical Arm / Mask / Connector / Injector / Virus Kit / Launcher",
+"멈추지 않는 전쟁과 혐오 끝에 고요해진 2055년의 세계. 폐허와 거대한 시설, 깨어나는 존재, 그리고 행성 규모의 결말을 하나의 시선으로 담은 3D 시네마틱 단편.": "2055. After endless war and hatred, the world has fallen silent. A 3D cinematic short that follows ruins, vast facilities, an awakening being and a planet-scale ending through a single point of view.",
+"FX 합성 위주의 장면을 와이퍼와 레이어 브레이크다운으로 보여줍니다. 렌더 위에 빛 · 대기 · 불꽃 · 연기 같은 요소를 한 겹씩 쌓아 최종 컷을 완성했습니다.": "FX-heavy shots shown as wipers and layer breakdowns. Light, atmosphere, fire and smoke were stacked on top of the render, one layer at a time, to finish each shot.",
+"VFX BREAKDOWN · 시뮬 · 클레이 · 렌더 → 최종으로 단계가 넘어가는 루프 영상": "VFX BREAKDOWN · Loops that step from sim · clay · render → final",
+"영상 흐름 순서대로 정리한 최종 스틸.": "Final stills, in the order they appear in the film.",
+"상세 페이지에 넣을 수 있는 인터랙션 디자인 테스트": "Interaction design tests for the detail pages",
+"가운데 바를 좌우로 드래그하세요. 클레이 → 최종 렌더, 3D 원본 → 컴포지팅 비교에 사용.": "Drag the center bar left and right. For comparing clay → final render, or raw 3D → composite.",
+"이미지 위에 마우스를 올리면 다른 단계 이미지로 전환됩니다. 와이어 → 렌더에 적합.": "Hover over the image to switch to another stage. Good for wire → render.",
+"이미지 위에서 좌우로 드래그하면 프레임이 넘어갑니다. 턴테이블 / 제작 과정에 사용.": "Drag left and right on the image to scrub frames. For turntables and process.",
+"GIF 대신 무음 자동재생 루프 영상. 스크롤해서 보이면 재생됩니다.": "A silent autoplay loop instead of a GIF. Plays when scrolled into view.",
+"스크롤에 따라 이미지가 프레임 안에서 천천히 움직입니다.": "The image drifts slowly inside its frame as you scroll.",
+"스타일프레임을 옆으로 드래그(또는 가로 스크롤)해서 넘겨봅니다.": "Drag sideways (or scroll horizontally) through the style frames.",
+"마우스 위치에 따라 카드가 기울어집니다.": "The card tilts with the mouse position.",
+"이미지를 클릭하면 크게 열리고 ← → 키로 넘겨봅니다.": "Click an image to open it large, and use ← → to browse.",
+"지금 이 페이지의 각 섹션처럼 화면에 들어올 때 서서히 떠오릅니다. (전체 사이트 적용 중)": "Like each section on this page, content fades up as it enters the screen. (Applied site-wide)"
 };
