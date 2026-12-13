@@ -102,4 +102,6 @@
   .v3car .tl{flex-basis:78vw}
   .v3cred{grid-template-columns:1fr;gap:28px}
 }
+.v3c video.lp{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.v3c video.lp.on{opacity:1}
 /* v3 detail end */
