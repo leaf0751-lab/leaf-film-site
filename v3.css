@@ -105,4 +105,12 @@
 .v3c video.lp{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
 .v3c video.lp.on{opacity:1}
 .v3c:has(video.lp.on) > img{opacity:0;transition:opacity 0s .6s}
+.v3car .ctl{gap:24px}
+.v3car .ctl .pg{flex:1 1 auto;width:auto;height:22px;background:none;cursor:grab;touch-action:none}
+.v3car .ctl .pg:before{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:#3a3a3e}
+.v3car .ctl .pg i{top:10px;transition:height .2s,top .2s}
+.v3car .ctl .pg:hover i,.v3car .ctl .pg.on i{top:9px;height:4px}
+.v3car .ctl .pg.on{cursor:grabbing}
+.v3car .ctl .pg.on i{transition:none}
+.v3car .ctl .cnt{flex:0 0 auto;white-space:nowrap;font-size:12px}
 /* v3 detail end */
