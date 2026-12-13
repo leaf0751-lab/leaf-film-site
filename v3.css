@@ -115,4 +115,6 @@
 .v3car .ctl .cnt{flex:0 0 auto;white-space:nowrap;font-size:12px}
 .v3 .kr{font-weight:300}
 .v3stage .tabs button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1.2px;white-space:nowrap}
+.v3grid > *{min-width:0;overflow:hidden}
+.v3grid + .v3grid{margin-top:4px}
 /* v3 detail end */
