@@ -104,4 +104,5 @@
 }
 .v3c video.lp{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
 .v3c video.lp.on{opacity:1}
+.v3c:has(video.lp.on) > img{opacity:0;transition:opacity 0s .6s}
 /* v3 detail end */
