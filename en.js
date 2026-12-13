@@ -148,5 +148,6 @@ window.EN = {
 "스타일프레임을 옆으로 드래그(또는 가로 스크롤)해서 넘겨봅니다.": "Drag sideways (or scroll horizontally) through the style frames.",
 "마우스 위치에 따라 카드가 기울어집니다.": "The card tilts with the mouse position.",
 "이미지를 클릭하면 크게 열리고 ← → 키로 넘겨봅니다.": "Click an image to open it large, and use ← → to browse.",
-"지금 이 페이지의 각 섹션처럼 화면에 들어올 때 서서히 떠오릅니다. (전체 사이트 적용 중)": "Like each section on this page, content fades up as it enters the screen. (Applied site-wide)"
+"지금 이 페이지의 각 섹션처럼 화면에 들어올 때 서서히 떠오릅니다. (전체 사이트 적용 중)": "Like each section on this page, content fades up as it enters the screen. (Applied site-wide)",
+"2055년, 고요해진 세계. 폐허와 거대한 시설, 깨어나는 존재, 행성 규모의 결말을 한 사람의 시선으로 담은 3D 시네마틱 단편.": "2055. A world gone silent. A 3D cinematic short that follows ruins, vast facilities, an awakening being and a planet-scale ending through one person's eyes."
 };
