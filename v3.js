@@ -60,7 +60,7 @@
     if (b.k === 'grid') return h + `<div class="v3grid" style="grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
     if (b.k === 'pair') return h + `<div class="v3pair">${b.items.map(([k, rr]) => { const [a, c] = rr.split('/').map(Number); return `<div style="flex:${a / c};aspect-ratio:${rr}">${v3media(k)}</div>`; }).join('')}</div>`;
     if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb data-full="${img(k)}">`).join('')}<div class="th">${b.items.map(([k], i) => `<button class="${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}" aria-label="${i + 1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;
-    if (b.k === 'carousel') return h + `<div class="v3car"><div class="trk">${b.items.map(([k, n]) => `<figure class="tl"><div class="tc">${v3media(k)}<figcaption class="kr">${esc(n)}</figcaption></div></figure>`).join('')}</div><div class="ctl"><div class="pg"><i></i></div><span class="mono cnt">01 / ${String(b.items.length).padStart(2, '0')}</span><button class="pv" aria-label="prev">‹</button><button class="nx" aria-label="next">›</button></div></div>`;
+    if (b.k === 'carousel') return h + `<div class="v3car"><div class="trk">${b.items.map(([k, n]) => `<figure class="tl"><div class="tc">${v3media(k)}<figcaption class="kr">${esc(n)}</figcaption></div></figure>`).join('')}</div><div class="ctl"><div class="pg"><i></i></div><span class="mono cnt">01 / ${String(b.items.length).padStart(2, '0')}</span></div></div>`;
     if (b.k === 'credit') return h + `<div class="v3cred">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div>`;
     if (b.k === 'cols') return h + `<div class="v3cols">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div>`;
     return h;
@@ -100,9 +100,13 @@
     root.querySelectorAll('.v3car').forEach(c => {
       const t = c.querySelector('.trk'), pg = c.querySelector('.pg i'), cnt = c.querySelector('.cnt'), n = t.children.length;
       const step = () => t.children[0].getBoundingClientRect().width + 4;
-      const upd = () => { const max = t.scrollWidth - t.clientWidth; pg.style.width = (t.clientWidth / t.scrollWidth * 100) + '%'; pg.style.left = (max ? t.scrollLeft / t.scrollWidth * 100 : 0) + '%'; cnt.textContent = String(Math.min(n, Math.round(t.scrollLeft / step()) + 1)).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); };
-      c.querySelector('.pv').addEventListener('click', () => t.scrollBy({ left: -step(), behavior: 'smooth' }));
-      c.querySelector('.nx').addEventListener('click', () => t.scrollBy({ left: step(), behavior: 'smooth' }));
+      const upd = () => { const max = t.scrollWidth - t.clientWidth; pg.style.width = (t.clientWidth / t.scrollWidth * 100) + '%'; pg.style.left = (max ? t.scrollLeft / t.scrollWidth * 100 : 0) + '%'; cnt.textContent = String(t.scrollLeft >= max - 2 && max > 0 ? n : Math.min(n, Math.round(t.scrollLeft / step()) + 1)).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); };
+      const bar = c.querySelector('.pg'); let bd = null;
+      const seek = e => { const r = bar.getBoundingClientRect(), th = pg.getBoundingClientRect().width; t.scrollLeft = Math.max(0, Math.min(1, (e.clientX - r.left - bd) / Math.max(1, r.width - th))) * (t.scrollWidth - t.clientWidth); };
+      bar.addEventListener('pointerdown', e => { const ir = pg.getBoundingClientRect(); bd = (e.clientX >= ir.left && e.clientX <= ir.right) ? e.clientX - ir.left : ir.width / 2; bar.setPointerCapture(e.pointerId); bar.classList.add('on'); t.style.scrollSnapType = 'none'; seek(e); e.preventDefault(); });
+      bar.addEventListener('pointermove', e => { if (bd !== null) seek(e); });
+      const end = () => { if (bd === null) return; bd = null; bar.classList.remove('on'); t.style.scrollSnapType = ''; };
+      bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
       t.addEventListener('scroll', upd, { passive: true }); upd();
       let gx = null, sl = 0, moved = false;
       t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; gx = e.clientX; sl = t.scrollLeft; moved = false; t.classList.add('drag'); });
