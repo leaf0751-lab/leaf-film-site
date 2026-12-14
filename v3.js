@@ -287,21 +287,36 @@
   function vplayer(f, src) {
     const ov = f.querySelector('.ov'); if (ov) ov.remove();
     f.classList.add('vp4');
-    f.insertAdjacentHTML('beforeend', `<video class="mp4" src="${src}" autoplay playsinline preload="auto"></video><div class="vpc mono"><div class="sk"><i class="bf"></i><i class="pr"></i><b></b></div><div class="rw"><button type="button" class="pp">PAUSE</button><span class="tm">00:00 / 00:00</span><span class="sp"></span><button type="button" class="mu">SOUND ON</button><button type="button" class="fs">FULL</button></div></div>`);
-    const vd = f.querySelector('video.mp4'), c = f.querySelector('.vpc'), sk = c.querySelector('.sk'), pr = sk.querySelector('.pr'), bf = sk.querySelector('.bf'), kn = sk.querySelector('b'), pp = c.querySelector('.pp'), tm = c.querySelector('.tm'), mu = c.querySelector('.mu'), fs = c.querySelector('.fs');
+    f.insertAdjacentHTML('beforeend', `<video class="mp4" src="${src}" autoplay playsinline preload="auto"></video><div class="vpc mono"><div class="sk"><i class="bf"></i><i class="pr"></i><b></b></div><div class="rw"><button type="button" class="pp">PAUSE</button><span class="tm">00:00 / 00:00</span><span class="sp"></span><span class="vol"><button type="button" class="mu">VOL</button><span class="vs" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i class="vf"></i><b></b></span><span class="vn">100</span></span><button type="button" class="fs" aria-label="Fullscreen" title="Fullscreen"><span class="i1"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></span><span class="i2"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></span></button></div></div>`);
+    const vd = f.querySelector('video.mp4'), c = f.querySelector('.vpc'), sk = c.querySelector('.sk'), pr = sk.querySelector('.pr'), bf = sk.querySelector('.bf'), kn = sk.querySelector('b'), pp = c.querySelector('.pp'), tm = c.querySelector('.tm'), mu = c.querySelector('.mu'), vs = c.querySelector('.vs'), vf = c.querySelector('.vf'), vk = vs.querySelector('b'), vn = c.querySelector('.vn'), fs = c.querySelector('.fs');
     const upd = () => { const d = vd.duration || 0, t = vd.currentTime || 0, r = d ? t / d : 0; pr.style.transform = `scaleX(${r})`; kn.style.left = r * 100 + '%'; tm.textContent = `${tc(t)} / ${tc(d)}`; if (vd.buffered.length && d) bf.style.transform = `scaleX(${vd.buffered.end(vd.buffered.length - 1) / d})`; };
-    const st = () => { pp.textContent = vd.paused ? 'PLAY' : 'PAUSE'; f.classList.toggle('paused', vd.paused); mu.textContent = vd.muted ? 'SOUND OFF' : 'SOUND ON'; };
+    const st = () => { pp.textContent = vd.paused ? 'PLAY' : 'PAUSE'; f.classList.toggle('paused', vd.paused); const lv = vd.muted ? 0 : vd.volume; vf.style.transform = `scaleX(${lv})`; vk.style.left = lv * 100 + '%'; vn.textContent = String(Math.round(lv * 100)).padStart(2, '0'); vs.setAttribute('aria-valuenow', Math.round(lv * 100)); mu.textContent = lv ? 'VOL' : 'MUTE'; };
     ['timeupdate', 'loadedmetadata', 'progress', 'seeked'].forEach(e => vd.addEventListener(e, upd)); ['play', 'pause', 'volumechange'].forEach(e => vd.addEventListener(e, st));
     vd.addEventListener('ended', () => { f.classList.add('show'); st(); });
     const tg = () => { vd.paused ? vd.play().catch(() => {}) : vd.pause(); };
     pp.addEventListener('click', e => { e.stopPropagation(); tg(); }); vd.addEventListener('click', tg);
-    mu.addEventListener('click', e => { e.stopPropagation(); vd.muted = !vd.muted; });
-    fs.addEventListener('click', e => { e.stopPropagation(); if (document.fullscreenElement) document.exitFullscreen(); else if (f.requestFullscreen) f.requestFullscreen(); else if (vd.webkitEnterFullscreen) vd.webkitEnterFullscreen(); });
+    mu.addEventListener('click', e => { e.stopPropagation(); if (vd.muted || !vd.volume) { vd.muted = false; if (!vd.volume) vd.volume = .6; } else vd.muted = true; });
+    let vdr = false; const vset = e => { const r = vs.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); vd.volume = x; vd.muted = x === 0; };
+    vs.addEventListener('pointerdown', e => { e.stopPropagation(); vdr = true; vs.setPointerCapture(e.pointerId); vs.classList.add('dr'); vset(e); });
+    vs.addEventListener('pointermove', e => { if (vdr) vset(e); }); const vend = () => { vdr = false; vs.classList.remove('dr'); }; vs.addEventListener('pointerup', vend); vs.addEventListener('pointercancel', vend); vs.addEventListener('click', e => e.stopPropagation());
+    vs.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { vd.muted = false; vd.volume = Math.min(1, vd.volume + .1); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { vd.volume = Math.max(0, vd.volume - .1); e.preventDefault(); } });
+    /* 전체화면: 브라우저 전체화면이 막힌 곳(미리보기 iframe 등)에서는 화면 꽉 채우기로 대체 */
+    const pfsKey = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); pfs(false); } };
+    const pfs = on => { f.classList.toggle('pfs', on); document.documentElement.classList.toggle('pfs-on', on); if (on) addEventListener('keydown', pfsKey, true); else removeEventListener('keydown', pfsKey, true); };
+    const isFull = () => document.fullscreenElement === f || document.webkitFullscreenElement === f || f.classList.contains('pfs');
+    fs.addEventListener('click', e => { e.stopPropagation();
+      if (isFull()) { if (f.classList.contains('pfs')) pfs(false); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      const rq = f.requestFullscreen || f.webkitRequestFullscreen;
+      if (rq && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) { try { const r = rq.call(f); if (r && r.catch) r.catch(() => pfs(true)); } catch (_) { pfs(true); } }
+      else if (vd.webkitEnterFullscreen && !rq) vd.webkitEnterFullscreen(); else pfs(true); });
+    const fsc = () => { if (!document.contains(f)) { removeEventListener('fullscreenchange', fsc); return; } f.classList.toggle('isfs', isFull()); };
+    addEventListener('fullscreenchange', fsc); addEventListener('webkitfullscreenchange', fsc);
+    new MutationObserver(() => fsc()).observe(f, { attributes: true, attributeFilter: ['class'] });
     let dr = false; const seek = e => { const r = sk.getBoundingClientRect(); if (vd.duration) vd.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * vd.duration; upd(); };
     sk.addEventListener('pointerdown', e => { e.stopPropagation(); dr = true; sk.setPointerCapture(e.pointerId); sk.classList.add('dr'); seek(e); });
     sk.addEventListener('pointermove', e => { if (dr) seek(e); }); const end = () => { dr = false; sk.classList.remove('dr'); }; sk.addEventListener('pointerup', end); sk.addEventListener('pointercancel', end);
     sk.addEventListener('click', e => e.stopPropagation());
-    let hid; const show = () => { f.classList.add('show'); clearTimeout(hid); hid = setTimeout(() => { if (!vd.paused && !dr) f.classList.remove('show'); }, 2200); };
+    let hid; const show = () => { f.classList.add('show'); clearTimeout(hid); hid = setTimeout(() => { if (!vd.paused && !dr && !vdr) f.classList.remove('show'); }, 2200); };
     f.addEventListener('pointermove', show); f.addEventListener('pointerdown', show); show(); st();
     vd.play().catch(() => { st(); });
   }
