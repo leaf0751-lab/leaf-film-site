@@ -501,3 +501,101 @@
   const st = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(chk).observe(a, { childList: true, subtree: true }); chk(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', st); else st();
 })();
+
+/* Interaction Lab 추가 시안 2차 (17~) */
+(function () {
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@27f8cda8b4ab2ff24403e2592415748ef0533743/img/', AS = 'https://lyf-film-assets.figma.site/';
+  const I = k => AZ + k + '.webp', IS = k => AZ + k + '_s.webp', VID = AS + 'vid/';
+  const pad = n => String(n).padStart(2, '0');
+  const sec = (n, t, d, inner, cls) => `<section class="lx lxx lx2 ${cls || ''}"><div class="lx-h"><span class="mono">${n}</span><h2>${t}</h2><p class="kr">${d}</p></div>${inner}</section>`;
+  const W = [['SILENT', AS + 'img/t_silent.webp'], ['AZOR', AS + 'img/t_azor.webp'], ['MAX IN SPACE', IS('v4_mx_h')], ['SONY FX3', IS('v4_sy_h')], ['OAKLEY', IS('v4_ok_h')], ['VOIDER', IS('v4_vd_01')], ['McLAREN', IS('v4_mc_h')], ['UI LOOPING', IS('v4_ui_h')], ['LG OLED R', IS('v4_lg_h')]];
+  function build(art) {
+    art.classList.add('x2');
+    const H = [];
+    H.push(sec('17', 'Accordion Gallery', '가로로 놓인 좁은 띠 중 하나에 올리면 그 띠만 넓게 펼쳐져요. 작품 목록이나 샷 나열에.',
+      `<div class="acc">${W.slice(2).map(([t, s]) => `<a href="javascript:void 0"><img src="${s}" alt=""><span class="mono">${t}</span></a>`).join('')}</div>`));
+    H.push(sec('18', 'Hover Shot Scrub', '이미지 위에서 마우스를 좌우로 움직이면 그 영상의 샷이 순서대로 바뀌어요. 썸네일 하나로 영상 전체 미리보기.',
+      `<div class="hss" style="aspect-ratio:16/9">${['v4_mx_01', 'v4_mx_02', 'v4_mx_03', 'v4_mx_04', 'v4_mx_05', 'v4_mx_06', 'v4_mx_07', 'v4_mx_08', 'v4_mx_09', 'v4_mx_10'].map((k, i) => `<img src="${IS(k)}" alt="" class="${i ? '' : 'on'}">`).join('')}<div class="tk">${Array.from({ length: 10 }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><span class="mono lb">MAX IN SPACE  ·  SHOT 01 / 10</span></div>`));
+    H.push(sec('19', 'Clip-path Wipe Reveal', '스크롤로 화면에 들어오면 이미지가 가운데에서 바깥으로 열리듯 나타나요. 히어로 이미지 등장에.',
+      `<div class="cpr" style="aspect-ratio:20/9"><img src="${IS('v4_mc_06')}" alt=""></div>`));
+    H.push(sec('20', 'Scroll Zoom-out Hero', '스크롤하면 화면을 꽉 채운 이미지가 천천히 프레임 크기로 줄어들어요. 상세페이지 첫 화면에.',
+      `<div class="szo"><div class="zs"><div class="zf"><img src="${I('v4_lg_06')}" alt=""></div><span class="mono">SCROLL</span></div></div>`));
+    H.push(sec('21', 'Stacked Cards', '아래로 스크롤하면 카드가 한 장씩 위에 쌓여요. 앞 카드는 살짝 어두워져요. 단계별 과정 보여주기에.',
+      `<div class="stk">${['v4_sy_02', 'v4_sy_05', 'v4_sy_08', 'v4_sy_11'].map((k, i) => `<figure style="--i:${i}"><img src="${IS(k)}" alt=""><figcaption class="mono">STEP ${pad(i + 1)}</figcaption></figure>`).join('')}</div>`));
+    H.push(sec('22', 'Magnetic Play Button', '재생 버튼이 커서 쪽으로 살짝 끌려와요. 영상 위 재생 버튼에.',
+      `<div class="mag" style="aspect-ratio:16/9"><img src="${IS('v4_ui_02')}" alt=""><button type="button" class="mb"><span>PLAY</span></button></div>`));
+    H.push(sec('23', 'Grid Focus', '그리드에서 하나에 올리면 나머지는 흐려지고 어두워져요. WORK 목록이나 스틸 모음에.',
+      `<div class="gfo">${W.map(([t, s]) => `<a href="javascript:void 0"><img src="${s}" alt=""><span class="mono">${t}</span></a>`).join('')}</div>`));
+    H.push(sec('24', 'Text Scramble', '글자에 올리면 무작위 글자로 섞였다가 원래 글자로 맞춰져요. 메뉴, 라벨, 카테고리에.',
+      `<div class="scr">${['SILENT', 'THE FALLEN DEITY : AZOR', 'MAX IN SPACE', 'SONY FX3', 'McLAREN'].map(t => `<a href="javascript:void 0" class="mono" data-t="${t}">${t}</a>`).join('')}</div>`));
+    H.push(sec('25', 'Shutter Transition', '버튼을 누르면 검은 셔터가 위아래로 닫혔다 열리며 다음 이미지로 넘어가요. 페이지 전환이나 갤러리 넘기기에.',
+      `<div class="shu" style="aspect-ratio:16/9">${['v4_lg_02', 'v4_lg_05', 'v4_lg_09'].map((k, i) => `<img src="${IS(k)}" alt="" class="${i ? '' : 'on'}">`).join('')}<i class="t"></i><i class="b"></i><button type="button" class="mono nx">NEXT →</button></div>`));
+    H.push(sec('26', 'Velocity Skew', '빠르게 스크롤할수록 이미지 줄이 살짝 기울어졌다가 멈추면 돌아와요. 스타일프레임 나열에 생동감.',
+      `<div class="vsk">${['v4_ok_01', 'v4_ok_03', 'v4_ok_05', 'v4_ok_07'].map(k => `<img src="${IS(k)}" alt="">`).join('')}</div>`));
+    H.push(sec('27', 'Infinite Marquee', '작품 이름과 이미지가 끊김 없이 흘러가요. 마우스를 올리면 느려져요. 메인 하단이나 ABOUT에.',
+      `<div class="mq"><div class="mt">${[0, 1].map(() => W.map(([t, s]) => `<span class="mi"><img src="${s}" alt=""><b>${t}</b></span>`).join('')).join('')}</div></div>`));
+    H.push(sec('28', 'Chapter Progress', '스크롤 위치에 따라 왼쪽 목차의 현재 섹션이 밝아지고 선이 채워져요. 긴 상세페이지 길잡이.',
+      `<div class="chp"><nav class="cn">${['OVERVIEW', 'CHARACTER', 'POST', 'CREDIT'].map((t, i) => `<a class="mono" data-i="${i}"><i></i>${pad(i + 1)}  ${t}</a>`).join('')}</nav><div class="cc">${['v4_vd_01', 'v4_vd_02', 'v4_vd_03', 'v4_mx_09'].map((k, i) => `<figure data-i="${i}"><img src="${IS(k)}" alt=""></figure>`).join('')}</div></div>`));
+    H.push(sec('29', 'Color Sample Bar', '이미지에서 뽑은 대표 색 5개가 아래 막대로 보여요. 올리면 색 코드가 떠요. 룩뎁 · 그레이딩 설명에.',
+      `<div class="csb"><div style="aspect-ratio:16/9"><img src="${IS('v4_mc_08')}" alt="" crossorigin="anonymous"></div><div class="sw"></div></div>`));
+    H.push(sec('30', 'Hover Caption Slide', '이미지에 올리면 아래에서 정보 줄이 올라와요. 샷 설명, 툴, 시간 표시에.',
+      `<div class="two hcs">${[['v4_sy_06', 'SHOT 06', 'Redshift · Volumetric', '00:09'], ['v4_sy_09', 'SHOT 09', 'Octane · Macro Lens', '00:15']].map(([k, a, b, c]) => `<figure><img src="${IS(k)}" alt=""><figcaption><span class="mono">${a}</span><span>${b}</span><span class="mono">${c}</span></figcaption></figure>`).join('')}</div>`));
+    H.push(sec('31', 'Blur-to-Sharp Focus', '스크롤로 들어오는 동안 흐린 이미지가 초점이 맞듯 선명해져요. 카메라 포커스 느낌.',
+      `<div class="bts" style="aspect-ratio:16/9"><img src="${IS('v4_sy_04')}" alt=""></div>`));
+    H.push(sec('32', 'Split Screen Compare', '가운데 선 없이 마우스 위치로 왼쪽 · 오른쪽 이미지 비율이 바뀌어요. 두 컷 비교에.',
+      `<div class="ssc" style="aspect-ratio:16/9"><div class="l"><img src="${IS('v4_mc_02')}" alt=""><span class="mono">SHOT A</span></div><div class="r"><img src="${IS('v4_mc_10')}" alt=""><span class="mono">SHOT B</span></div></div>`));
+    art.insertAdjacentHTML('beforeend', H.join(''));
+    init(art);
+  }
+  function init(art) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const live = [];
+    const onS = f => { live.push(f); };
+    // 18 hover shot scrub
+    const hs = art.querySelector('.hss'), hims = [...hs.querySelectorAll('img')], hti = [...hs.querySelectorAll('.tk i')], hlb = hs.querySelector('.lb');
+    const hset = x => { const r = hs.getBoundingClientRect(), i = Math.max(0, Math.min(hims.length - 1, Math.floor((x - r.left) / r.width * hims.length))); hims.forEach((m, j) => m.classList.toggle('on', j === i)); hti.forEach((m, j) => m.classList.toggle('on', j === i)); hlb.textContent = `MAX IN SPACE  ·  SHOT ${pad(i + 1)} / ${pad(hims.length)}`; };
+    hs.addEventListener('pointermove', e => hset(e.clientX)); hs.addEventListener('pointerdown', e => hset(e.clientX));
+    // 19/31 reveal (반복)
+    art.querySelectorAll('.cpr, .bts, .stk figure').forEach(el => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('in'); else if (e.boundingClientRect.top > 0) el.classList.remove('in'); }), { threshold: .3 }); io.observe(el); });
+    // 20 zoom-out
+    const sz = art.querySelector('.szo'), zf = sz.querySelector('.zf');
+    onS(() => { const r = sz.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); zf.style.clipPath = `inset(${p * 14}% ${p * 18}% ${p * 14}% ${p * 18}%)`; zf.firstElementChild.style.transform = `scale(${1.15 - p * .15})`; });
+    // 21 stacked: handled by css sticky; darken previous
+    const sk = [...art.querySelectorAll('.stk figure')];
+    onS(() => { sk.forEach((f, i) => { const n = sk[i + 1]; if (!n) return; const r = n.getBoundingClientRect(), t = Math.max(0, Math.min(1, 1 - (r.top - 120) / innerHeight)); f.style.filter = `brightness(${1 - t * .5})`; }); });
+    // 22 magnetic
+    const mg = art.querySelector('.mag'), mb = mg.querySelector('.mb');
+    mg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = mg.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); mb.style.transform = `translate(${dx * .18}px,${dy * .18}px)`; });
+    mg.addEventListener('pointerleave', () => mb.style.transform = '');
+    // 24 scramble
+    const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+    art.querySelectorAll('.scr a').forEach(a => { let raf = 0; a.addEventListener('pointerenter', () => { const t = a.dataset.t, t0 = performance.now(); cancelAnimationFrame(raf); const step = now => { const p = (now - t0) / 450; a.textContent = t.split('').map((c, i) => c === ' ' ? ' ' : i < p * t.length ? c : CH[(Math.random() * CH.length) | 0]).join(''); if (p < 1) raf = requestAnimationFrame(step); else a.textContent = t; }; raf = requestAnimationFrame(step); }); });
+    // 25 shutter
+    const sh = art.querySelector('.shu'), sims = [...sh.querySelectorAll('img')]; let si = 0, busy = false;
+    sh.querySelector('.nx').addEventListener('click', () => { if (busy) return; busy = true; sh.classList.add('close'); setTimeout(() => { sims[si].classList.remove('on'); si = (si + 1) % sims.length; sims[si].classList.add('on'); sh.classList.remove('close'); setTimeout(() => busy = false, 450); }, 420); });
+    // 26 velocity skew
+    const vs = art.querySelector('.vsk'); let ly = scrollY, sk2 = 0;
+    onS(() => { const v = scrollY - ly; ly = scrollY; sk2 += (Math.max(-6, Math.min(6, v * .25)) - sk2) * .2; vs.style.transform = `skewY(${calm ? 0 : sk2.toFixed(2)}deg)`; });
+    // 28 chapter
+    const cn = [...art.querySelectorAll('.chp .cn a')], cf = [...art.querySelectorAll('.chp .cc figure')];
+    onS(() => { let cur = -1; cf.forEach((f, i) => { const r = f.getBoundingClientRect(); if (r.top < innerHeight * .55) cur = i; }); cn.forEach((a, i) => { a.classList.toggle('on', i === cur); a.classList.toggle('done', i < cur); }); });
+    cn.forEach((a, i) => a.addEventListener('click', () => { const y = cf[i].getBoundingClientRect().top + scrollY - 120; window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }));
+    // 29 color sample
+    const cim = art.querySelector('.csb img'), sw = art.querySelector('.csb .sw');
+    const samp = () => { try { const c = document.createElement('canvas'), w = 48, h = 27; c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(cim, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, buckets = {}; for (let i = 0; i < d.length; i += 4) { const k = [d[i] >> 5, d[i + 1] >> 5, d[i + 2] >> 5].join(','); (buckets[k] = buckets[k] || [0, 0, 0, 0]); buckets[k][0] += d[i]; buckets[k][1] += d[i + 1]; buckets[k][2] += d[i + 2]; buckets[k][3]++; } const top = Object.values(buckets).sort((a, b) => b[3] - a[3]).slice(0, 5); sw.innerHTML = top.map(([r, g, b, n]) => { const hx = '#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join(''); return `<i style="background:${hx};flex:${n}"><span class="mono">${hx.toUpperCase()}</span></i>`; }).join(''); } catch (e) { sw.innerHTML = ['#1a1410', '#3b2a1c', '#7a5634', '#c98a4a', '#e9d2b0'].map(h => `<i style="background:${h};flex:1"><span class="mono">${h.toUpperCase()}</span></i>`).join(''); } };
+    if (cim.complete && cim.naturalWidth) samp(); else { cim.addEventListener('load', samp, { once: true }); cim.addEventListener('error', samp, { once: true }); }
+    // 32 split compare
+    const ss = art.querySelector('.ssc');
+    ss.addEventListener('pointermove', e => { const r = ss.getBoundingClientRect(); ss.style.setProperty('--s', ((e.clientX - r.left) / r.width * 100) + '%'); });
+    ss.addEventListener('pointerleave', () => ss.style.setProperty('--s', '50%'));
+    // shared scroll loop
+    let raf = 0; const tick = () => { raf = 0; if (!document.contains(art)) { removeEventListener('scroll', on); return; } live.forEach(f => f()); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', on, { passive: true }); on();
+    // velocity skew settle
+    (function settle() { if (!document.contains(art)) return; if (Math.abs(sk2) > .01) { sk2 *= .85; vs.style.transform = `skewY(${sk2.toFixed(2)}deg)`; } requestAnimationFrame(settle); })();
+  }
+  const chk = () => { const a = document.querySelector('#app article.lab.x:not(.x2)'); if (a) build(a); };
+  const st = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(chk).observe(a, { childList: true, subtree: true }); chk(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', st); else st();
+})();
