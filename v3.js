@@ -311,7 +311,7 @@
     const rows = [...root.querySelectorAll('.v4r')];
     if (!calm) {
       rows.forEach(r => { r.classList.add('rv4'); [...r.children].forEach((c, i) => c.style.setProperty('--i', i)); });
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .01 });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .01 });
       rows.forEach(r => io.observe(r));
     }
     // 샷 카운터 + 진행 바 (스틸 구간에 있을 때만)
