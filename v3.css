@@ -344,3 +344,62 @@ html.pfs-on .main,html.pfs-on .main>.page{animation:none !important;transform:no
 }
 .v3end.idx .pn .sh{display:none}
 @media (max-width:760px){.v3end.idx .pn .fl{display:none}.v3end.idx .pn .sh{display:inline}}
+/* ===== Interaction Lab 추가 시안 10~16 ===== */
+.lxx .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em}
+/* 10 */
+.cpl{position:relative;display:flex;flex-direction:column;border-top:1px solid #1d1d20}
+.cpl a{display:flex;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid #1d1d20;color:#f5f5f2;transition:opacity .35s ease;cursor:pointer}
+.cpl a .mono{font-size:11px;color:#858589}
+.cpl a b{font-family:'Inter',sans-serif;font-weight:700;font-size:34px;letter-spacing:-.01em}
+.cpl a.dim{opacity:.3}
+.cpv{position:absolute;left:0;top:0;width:260px;aspect-ratio:16/10;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .3s ease;z-index:2}
+.cpv img{width:100%;height:100%;object-fit:cover}
+.cpl.on .cpv{opacity:1}
+@media (hover:none){.cpv{display:none}}
+/* 11 */
+.spot{position:relative;overflow:hidden;cursor:none;background:#111}
+.spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spot .g{filter:grayscale(1) brightness(.55)}
+.spot .c{-webkit-mask-image:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 55%,transparent 100%);opacity:0;transition:opacity .35s ease}
+.spot.on .c{opacity:1}
+/* 12 */
+.flip{height:260vh;position:relative}
+.flip .fs{position:sticky;top:12vh}
+.flip .fr{position:relative;overflow:hidden;background:#111}
+.flip .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.flip .fr img.on{opacity:1}
+.flip .fi{display:flex;justify-content:space-between;margin-top:14px;font-size:11px;color:#f5f5f2}
+.flip .fi .t{color:#858589}
+.flip .fb,.phs .pb{height:1px;background:rgba(245,245,242,.15);margin-top:10px}
+.flip .fb i,.phs .pb i{display:block;height:100%;background:#f5f5f2;transform-origin:left;transform:scaleX(0)}
+/* 13 */
+.hvp figure{margin:0}
+.hvp .hv{position:relative;overflow:hidden;background:#111}
+.hvp .hv img,.hvp .hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hvp .hv video{opacity:0;transition:opacity .4s ease}
+.hvp .hv.on video{opacity:1}
+.hvp .hv .pl{position:absolute;left:0;right:0;bottom:0;height:1px;background:#f5f5f2;transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .3s}
+.hvp .hv.on .pl{opacity:1}
+.hvp figcaption{margin-top:12px;font-size:10px;color:#858589}
+/* 14 */
+.tmr{text-align:center;padding:40px 0}
+.tmr h3{font-family:'Inter',sans-serif;font-weight:700;font-size:56px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.tmr h3 span{display:inline-block;overflow:hidden;vertical-align:top}
+.tmr h3 i{display:inline-block;font-style:normal}
+.tmr.pre h3 i{transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 28ms)}
+.tmr.pre.in h3 i{transform:none}
+.tmr p{margin-top:20px;font-size:11px;color:#858589}
+.tmr.pre p{opacity:0;transition:opacity .6s ease .5s}.tmr.pre.in p{opacity:1}
+@media (max-width:760px){.tmr h3{font-size:30px}.cpl a b{font-size:22px}}
+/* 15 */
+.lens{position:relative;max-width:520px;margin:0 auto;overflow:hidden;cursor:none;background:#111}
+.lens img{width:100%;height:100%;object-fit:cover;display:block}
+.lens .lz{position:absolute;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:1px solid rgba(245,245,242,.6);background-repeat:no-repeat;pointer-events:none;opacity:0;transition:opacity .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lens.on .lz{opacity:1}
+/* 16 */
+.phs{position:relative}
+.phs .ps{position:sticky;top:18vh;overflow:hidden}
+.phs .pt{display:flex;gap:8px;width:max-content;will-change:transform}
+.phs figure{margin:0;width:min(560px,78vw)}
+.phs figure img{width:100%;aspect-ratio:20/9;object-fit:cover;display:block}
+.phs figcaption{margin-top:10px;font-size:10px;color:#858589}

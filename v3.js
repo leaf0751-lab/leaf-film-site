@@ -426,3 +426,78 @@
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('hashchange', () => setTimeout(upd, 300));
   new ResizeObserver(upd).observe(document.body); upd();
 })();
+
+/* Interaction Lab 추가 시안 (10~16) — 메뉴에는 없고 #/lab 주소로만 열림 */
+(function () {
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@27f8cda8b4ab2ff24403e2592415748ef0533743/img/';
+  const I = k => AZ + k + '.webp', IS = k => /^http/.test(k) ? k : AZ + k + '_s.webp', VID = 'https://lyf-film-assets.figma.site/vid/';
+  const pad = n => String(n).padStart(2, '0');
+  const sec = (n, t, d, inner) => `<section class="lx lxx"><div class="lx-h"><span class="mono">${n}</span><h2>${t}</h2><p class="kr">${d}</p></div>${inner}</section>`;
+  const LIST = [['SILENT', 'https://lyf-film-assets.figma.site/img/t_silent.webp'], ['MAX IN SPACE', 'v4_mx_05'], ['SONY FX3', 'v4_sy_h'], ['OAKLEY PLANTARIS', 'v4_ok_h'], ['McLAREN', 'v4_mc_h'], ['UI LOOPING', 'v4_ui_h'], ['LG SIGNATURE OLED R', 'v4_lg_h']];
+  const SEQ = ['v4_sy_01', 'v4_sy_02', 'v4_sy_03', 'v4_sy_04', 'v4_sy_05', 'v4_sy_06', 'v4_sy_07', 'v4_sy_08', 'v4_sy_09', 'v4_sy_10', 'v4_sy_11'];
+  const SEQT = [2.5, 4, 5.5, 6.5, 7.5, 9, 10.5, 12, 15.5, 17.5, 21];
+  function build(art) {
+    art.classList.add('x');
+    art.insertAdjacentHTML('beforeend', `
+      ${sec('10', 'Cursor Preview List', '작품 이름 위에 마우스를 올리면 커서를 따라 작은 미리보기가 떠다녀요. WORK 목록을 글자형으로 만들 때.',
+        `<div class="cpl">${LIST.map(([t, k], i) => `<a href="javascript:void 0" data-k="${k}"><span class="mono">${pad(i + 1)}</span><b>${t}</b></a>`).join('')}<div class="cpv"><img alt=""></div></div>`)}
+      ${sec('11', 'Spotlight Reveal', '흑백 화면 위에서 커서 주변만 원래 색으로 보여요. 컬러 그레이딩 전/후, 라이팅 강조에.',
+        `<div class="spot" style="aspect-ratio:16/9"><img src="${IS('v4_lg_08')}" alt="" class="g"><img src="${IS('v4_lg_08')}" alt="" class="c"></div>`)}
+      ${sec('12', 'Scroll Flipbook', '스크롤하는 동안 화면이 고정되고 스틸이 영상처럼 한 장씩 넘어가요. 시간 표시가 같이 움직여요.',
+        `<div class="flip"><div class="fs"><div class="fr" style="aspect-ratio:16/9">${SEQ.map((k, i) => `<img src="${IS(k)}" alt="" class="${i ? '' : 'on'}">`).join('')}</div><div class="fi mono"><span class="n">SHOT 01 / ${pad(SEQ.length)}</span><span class="t">00:02 / 00:27</span></div><div class="fb"><i></i></div></div></div>`)}
+      ${sec('13', 'Hover Video Preview', '스틸 위에 마우스를 올리면 그 자리에서 무음 영상이 재생되고, 아래 선이 재생 위치를 보여줘요. 모바일은 화면에 보이면 재생.',
+        `<div class="two hvp">${[['v4_ui_h', 'ui', 'UI LOOPING'], ['v4_mc_h', 'mclaren', 'McLAREN']].map(([k, v, t]) => `<figure><div class="hv" style="aspect-ratio:16/9"><img src="${IS(k)}" alt=""><video muted loop playsinline preload="none" data-src="${VID}${v}.mp4"></video><i class="pl"></i></div><figcaption class="mono">${t}  ·  HOVER TO PLAY</figcaption></figure>`).join('')}</div>`)}
+      ${sec('14', 'Title Mask Rise', '제목 글자가 아래에서 한 글자씩 올라와요. 상세페이지 제목이나 섹션 제목 등장에. (다시 보려면 스크롤을 올렸다 내리세요)',
+        `<div class="tmr"><h3 aria-label="LG SIGNATURE OLED R">${'LG SIGNATURE OLED R'.split('').map((c, i) => `<span style="--i:${i}"><i>${c === ' ' ? '&nbsp;' : c}</i></span>`).join('')}</h3><p class="mono">3D PRODUCT FILM  ·  50s  ·  2025</p></div>`)}
+      ${sec('15', 'Detail Lens', '이미지 위에 마우스를 올리면 돋보기 안에 원본 해상도로 확대돼요. 텍스처, 모델링 디테일을 보여줄 때.',
+        `<div class="lens" style="aspect-ratio:4/5"><img src="${IS('v4_vd_02')}" alt=""><span class="lz"></span></div>`)}
+      ${sec('16', 'Pinned Horizontal Scroll', '아래로 스크롤하면 화면이 고정된 채로 스틸 줄이 옆으로 흘러가요. 스토리보드, 스타일프레임 나열에.',
+        `<div class="phs"><div class="ps"><div class="pt">${['v4_mc_01', 'v4_mc_03', 'v4_mc_05', 'v4_mc_07', 'v4_mc_09', 'v4_mc_11', 'v4_mc_12'].map((k, i) => `<figure><img src="${IS(k)}" alt=""><figcaption class="mono">${pad(i + 1)}</figcaption></figure>`).join('')}</div><div class="pb"><i></i></div></div></div>`)}
+    `);
+    init(art);
+  }
+  function init(art) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    // 10 cursor preview
+    const cpl = art.querySelector('.cpl'), cpv = cpl.querySelector('.cpv'), cim = cpv.querySelector('img');
+    let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; cpv.style.transform = `translate3d(${x}px,${y}px,0)`; raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(loop) : 0; };
+    cpl.querySelectorAll('a').forEach(a => { a.addEventListener('pointerenter', () => { cim.src = IS(a.dataset.k); cpl.classList.add('on'); cpl.querySelectorAll('a').forEach(b => b.classList.toggle('dim', b !== a)); on = true; if (!raf) raf = requestAnimationFrame(loop); }); });
+    cpl.addEventListener('pointermove', e => { const r = cpl.getBoundingClientRect(); tx = e.clientX - r.left + 24; ty = e.clientY - r.top - 90; });
+    cpl.addEventListener('pointerleave', () => { cpl.classList.remove('on'); cpl.querySelectorAll('a').forEach(b => b.classList.remove('dim')); on = false; });
+    // 11 spotlight
+    const sp = art.querySelector('.spot');
+    const sset = e => { const r = sp.getBoundingClientRect(); sp.style.setProperty('--x', (e.clientX - r.left) + 'px'); sp.style.setProperty('--y', (e.clientY - r.top) + 'px'); sp.classList.add('on'); };
+    sp.addEventListener('pointermove', sset); sp.addEventListener('pointerdown', sset); sp.addEventListener('pointerleave', () => sp.classList.remove('on'));
+    // 12 flipbook
+    const fl = art.querySelector('.flip'), fims = [...fl.querySelectorAll('.fr img')], fn = fl.querySelector('.n'), ft = fl.querySelector('.t'), fb = fl.querySelector('.fb i');
+    let last = -1;
+    const fup = () => { if (!document.contains(fl)) return removeEventListener('scroll', fup); const r = fl.getBoundingClientRect(), tot = r.height - innerHeight, p = Math.max(0, Math.min(.9999, -r.top / Math.max(1, tot))), i = Math.floor(p * fims.length); fb.style.transform = `scaleX(${p})`; if (i === last) return; last = i; fims.forEach((m, j) => m.classList.toggle('on', j === i)); fn.textContent = `SHOT ${pad(i + 1)} / ${pad(fims.length)}`; ft.textContent = `00:${pad(Math.floor(SEQT[i]))} / 00:27`; };
+    addEventListener('scroll', fup, { passive: true }); fup();
+    // 13 hover video
+    art.querySelectorAll('.hvp .hv').forEach(h => {
+      const v = h.querySelector('video'), pl = h.querySelector('.pl'); let tk = 0;
+      const tick = () => { if (v.duration) pl.style.transform = `scaleX(${v.currentTime / v.duration})`; tk = v.paused ? 0 : requestAnimationFrame(tick); };
+      const play = () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => { h.classList.add('on'); if (!tk) tk = requestAnimationFrame(tick); }).catch(() => {}); };
+      const stop = () => { v.pause(); h.classList.remove('on'); };
+      if (fine) { h.addEventListener('pointerenter', play); h.addEventListener('pointerleave', stop); }
+      else { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : stop()), { threshold: .6 }); io.observe(h); }
+    });
+    // 14 title rise (반복)
+    const tm = art.querySelector('.tmr');
+    if (!calm) { tm.classList.add('pre'); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tm.classList.add('in'); else if (e.boundingClientRect.top > 0) tm.classList.remove('in'); }), { threshold: .5 }); io.observe(tm); }
+    // 15 lens
+    const ln = art.querySelector('.lens'), lz = ln.querySelector('.lz'), full = I('v4_vd_02');
+    lz.style.backgroundImage = `url("${full}")`;
+    const lset = e => { const r = ln.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height, Z = 2.6; lz.style.left = (e.clientX - r.left) + 'px'; lz.style.top = (e.clientY - r.top) + 'px'; lz.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`; lz.style.backgroundPosition = `${-(px * r.width * Z - 90)}px ${-(py * r.height * Z - 90)}px`; ln.classList.add('on'); };
+    ln.addEventListener('pointermove', lset); ln.addEventListener('pointerdown', lset); ln.addEventListener('pointerleave', () => ln.classList.remove('on'));
+    // 16 pinned horizontal
+    const ph = art.querySelector('.phs'), pt = ph.querySelector('.pt'), pb = ph.querySelector('.pb i');
+    const size = () => { ph.style.height = (innerHeight + Math.max(0, pt.scrollWidth - pt.parentElement.clientWidth)) + 'px'; };
+    const pup = () => { if (!document.contains(ph)) { removeEventListener('scroll', pup); removeEventListener('resize', size); return; } const r = ph.getBoundingClientRect(), tot = r.height - innerHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, tot))); pt.style.transform = `translate3d(${-p * Math.max(0, pt.scrollWidth - pt.parentElement.clientWidth)}px,0,0)`; pb.style.transform = `scaleX(${p})`; };
+    addEventListener('scroll', pup, { passive: true }); addEventListener('resize', size); pt.querySelectorAll('img').forEach(i => i.addEventListener('load', () => { size(); pup(); }, { once: true })); size(); pup();
+  }
+  const chk = () => { const a = document.querySelector('#app article.lab:not(.x)'); if (a) build(a); };
+  const st = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(chk).observe(a, { childList: true, subtree: true }); chk(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', st); else st();
+})();
