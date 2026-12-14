@@ -143,6 +143,8 @@
   .v3grid:has(> div[style*="344/146"]){grid-template-columns:repeat(2,1fr)!important}
   .v3c .xp{display:none}
   .pgtop{bottom:64px}
+  .v3sec h2{font-size:16px;letter-spacing:.16em}
 }
+.v3sec .intro,.v3 p{text-wrap:pretty}
 .v3c video::-webkit-media-controls,.v3c video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 /* v3 detail end */
