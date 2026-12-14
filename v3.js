@@ -113,7 +113,7 @@
   /* 순서: … VOIDER → McLAREN → UI LOOPING → LG (피그마 07 · 08 · 09 페이지와 같게) */
   { const a = S.works.findIndex(w => w.slug === 'mclaren'), b = S.works.findIndex(w => w.slug === 'ui'); if (a > b && b >= 0) S.works.splice(b, 0, S.works.splice(a, 1)[0]); }
   Object.keys(V4).forEach(s => { const j = S.works.findIndex(w => w.slug === s); if (j >= 0) S.works[j] = Object.assign({}, S.works[j], { v3: true, v4: V4[s], cls: 'az v4' + (V4[s].vt ? ' vt' : '') + (V4[s].posters ? ' vp' : '') }); });
-  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@3dd5da2a77b87f6e93f385444a33d97ae5d1f5b9/'; /* AZOR 새 루프 (assets-az1 브랜치) */
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@27f8cda8b4ab2ff24403e2592415748ef0533743/'; /* AZOR 새 루프 (assets-az1 브랜치) */
   const AZK = new Set(['az_mv', 'az_eg', 'az_px01', 'az_zb01', 'az_zb08', 'az_tx1', 'az_tx2', 'az_tx3']);
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
