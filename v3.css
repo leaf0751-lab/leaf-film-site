@@ -133,4 +133,15 @@
 .lbox .lbn:hover{opacity:1;background:rgba(245,245,242,.1);border-color:#f5f5f2}
 .lbox .lbn.p{left:28px}.lbox .lbn.n{right:28px}
 @media (max-width:760px){.lbox .lbn{width:40px;height:40px;font-size:20px}.lbox .lbn.p{left:10px}.lbox .lbn.n{right:10px}}
+/* v3.2 모바일 정리 (12/14) */
+@media (max-width:760px){
+  .v3 .film .play{width:48px;height:48px}.v3 .film .play:before{border-width:8px 0 8px 13px}
+  .v3 .film .ov{gap:10px}
+  .v3 .film .ov .mono{font-size:10px;letter-spacing:1px}
+  .v3stage .th{display:none}.v3stage .vw{aspect-ratio:4/5}
+  .v3stage .tabs button{font-size:10px;letter-spacing:.6px;white-space:normal;line-height:1.4}
+  .v3grid:has(> div[style*="344/146"]){grid-template-columns:repeat(2,1fr)!important}
+  .v3c .xp{display:none}
+  .pgtop{bottom:64px}
+}
 /* v3 detail end */
