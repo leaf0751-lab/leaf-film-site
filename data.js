@@ -43,7 +43,7 @@ window.SITE = {
     },
     {
       slug: 'azor', tags: ['cinematic'], type: 'film', ratio: 240/426, title: 'THE FALLEN DEITY : AZOR', sub: 'Cinematic Card Character · 2026', kind: 'Pwnisher TOP 100',
-      thumb: 't_azor', bg: 'bg_azor', vbg: 'v_azor', hero: 's014_142', heroRatio: '16/9', film: 'WATCH FILM · 0:05', video: 'https://vimeo.com/1244671665', behance: '', extra: [['Pwnisher Challenge', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=423s']],
+      thumb: 't_azor', bg: 'bg_azor', vbg: 'v_azor', hero: 's014_142', heroRatio: '16/9', film: 'WATCH FILM · 0:05', video: 'https://vimeo.com/1244671665', behance: '', extra: [['Pwnisher Challenge', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=413s']],
       info: [['PERIOD', '약 2~3주'], ['RUNTIME', '5s · Vertical 4K'], ['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher Challenge\nTOP 100 (2026.08)'], ['TOOLS', 'C4D · Octane · ZBrush\nMarvelous · Substance\nEmberGen · After Effects']],
       sections: [
         { label: '01 — PLANNING & DIRECTION', title: 'The Fallen Deity', body: '봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다. 5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.', blocks: [

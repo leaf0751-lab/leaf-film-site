@@ -34,7 +34,7 @@
   const iA = S.works.findIndex(w => w.slug === 'azor');
   if (iA >= 0) S.works[iA] = Object.assign({}, S.works[iA], {
     v3: true, cls: 'az', h1: 'AZOR', cat: 'THE FALLEN DEITY  ·  5s VERTICAL CARD  ·  PWNISHER TOP 100  ·  2026', heroRatio: '9/16',
-    links: [['TOP 100 MONTAGE', 'Pwnisher · YouTube ↗', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=423s'], ['BREAKDOWN', 'Instagram ↗', 'https://www.instagram.com/leefy.creative/reel/DdRLxBlpYm1/']],
+    links: [['TOP 100 MONTAGE', 'Pwnisher · YouTube ↗', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=413s'], ['BREAKDOWN', 'Instagram ↗', 'https://www.instagram.com/leefy.creative/reel/DdRLxBlpYm1/']],
     kicker: 'PWNISHER 13TH COMMUNITY CHALLENGE — GAUNTLET OF GODS',
     desc: '봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다.\n5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.',
     infoLine: '개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K',
