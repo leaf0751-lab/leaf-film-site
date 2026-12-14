@@ -44,7 +44,7 @@
       { title: 'STORYBOARD.', body: '작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.', blocks: [
         { k: 'row', ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
       { title: 'CHARACTER & ASSET.', body: '챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.', blocks: [
-        { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/516', items: ['az_c1', 'az_c2'] },
+        { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_c1', 'az_c2'] },
         { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
         { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
       { title: 'POST PROCESSING.', body: '카메라와 동작은 고정된 조건이었고, 프레임 안의 공간과 합성으로 완성했습니다.', blocks: [
@@ -78,13 +78,13 @@
   function v3media(k, cls, sz) {
     if (!k) return `<div class="v3c empty ${cls || ''}"></div>`;
     if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none"></video></div>`;
-    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${AZK.has(k) ? AZ : k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
+    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${AZK.has(k) ? AZ : k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${(AZK.has(k) ? '' : sz) || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
   }
   function v3block(b) {
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
     const r = b.ratio || '2.37/1';
     if (b.k === 'loops') return h + `<div class="v3grid two">${b.items.map(([k, sz]) => `<div class="${sz === 'half' ? 'h' : 'f'}" style="aspect-ratio:${r}">${v3media(k, 'loop', sz === 'half' ? '(max-width:760px) 50vw, 520px' : '')}</div>`).join('')}</div>`;
-    if (b.k === 'row') return h + `<div class="v3grid v3row" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([k, c]) => `<figure><div style="aspect-ratio:${r}">${v3media(k, '', `(max-width:760px) 50vw, ${Math.round(1040 / b.items.length)}px`)}</div>${c ? `<figcaption class="mono">${esc(c)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    if (b.k === 'row') return h + `<div class="v3grid v3row" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([k, c]) => `<figure><div style="aspect-ratio:${r}">${v3media(k, '', `(max-width:760px) 50vw, ${Math.round(1040 / b.items.length)}px`)}</div>${c ? `<figcaption class="kr">${esc(c)}</figcaption>` : ''}</figure>`).join('')}</div>`;
     if (b.k === 'grid') return h + `<div class="v3grid" style="${b.w ? `max-width:${b.w}px;margin:0 auto;` : ''}grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
     if (b.k === 'pair') return h + `<div class="v3pair">${b.items.map(([k, rr]) => { const [a, c] = rr.split('/').map(Number); return `<div style="flex:${a / c};aspect-ratio:${rr}">${v3media(k)}</div>`; }).join('')}</div>`;
     if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb data-full="${img(k)}">`).join('')}<div class="th">${b.items.map(([k], i) => `<button class="${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}" aria-label="${i + 1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;

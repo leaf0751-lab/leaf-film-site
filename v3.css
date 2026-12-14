@@ -148,31 +148,42 @@
 .v3sec .intro,.v3 p{text-wrap:pretty}
 .v3c video::-webkit-media-controls,.v3c video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 /* v3 detail end */
-/* ===== AZOR v3 — 가운데 정렬 · 세로 영상 (.v3.az) ===== */
-.v3.az{text-align:center}
-.v3.az .v3head h1{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.02em;margin:20px 0 48px}
+/* ===== AZOR v3 — 가운데 정렬 · 세로 영상 (.v3.az) · 간격은 피그마 B안(228:2) 기준 ===== */
+.v3.az{text-align:center;--g:160px}
+.v3.az .mono{font-size:11px;line-height:15px;letter-spacing:.11em}
+.v3.az .v3head .cat{font-size:12px;line-height:16px}
+.v3.az .v3head h1{font-family:'Inter',sans-serif;font-weight:700;font-size:48px;line-height:58px;letter-spacing:-.01em;margin:43px 0 49px}
 .v3.az .film{width:min(380px,72vw);margin:0 auto;aspect-ratio:9/16}
-.v3links{display:flex;justify-content:center;gap:0;margin:32px auto 0;width:min(380px,72vw)}
+.v3links{display:flex;justify-content:center;margin:40px auto 0;width:min(380px,72vw)}
 .v3links a{flex:1;display:flex;flex-direction:column;gap:8px;align-items:center}
-.v3links a span:last-child{font-size:14px;color:#f5f5f2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4a4e;transition:text-decoration-color .25s}
+.v3links a span:last-child{font-size:14px;line-height:24px;font-weight:300;color:#f5f5f2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4a4e;transition:text-decoration-color .25s}
 .v3links a:hover span:last-child{text-decoration-color:#f5f5f2}
-.v3info.ctr{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:120px}
-.v3info.ctr p{max-width:720px;white-space:pre-line;font-weight:300}
-.v3info.ctr .il{opacity:.7;white-space:pre}
-.v3.az .v3pp{text-align:center}
-.v3.az .v3sec h2{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.01em;font-size:26px}
-.v3.az .v3sec .intro{margin:0 auto 40px;max-width:640px;font-size:15px;font-weight:300}
-.v3.az .v3lab{margin:56px 0 16px}
-.v3.az .v3sec .intro + .v3lab{margin-top:0}
+.v3info.ctr{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:var(--g)}
+.v3info.ctr p{max-width:720px;white-space:pre-line;font-weight:300;font-size:19px;line-height:32px;color:#f5f5f2}
+.v3info.ctr .il{opacity:.5;white-space:pre}
+.v3.az .v3pp{text-align:center;margin-top:var(--g);padding-top:27px}
+.v3.az .v3sec{margin-top:var(--g)}
+.v3.az .v3sec h2{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:26px;line-height:31px;margin:15px 0 0}
+.v3.az .v3sec .intro{margin:20px auto 0;padding:0;max-width:640px;font-size:15px;line-height:26px;font-weight:300;color:#858589}
+.v3.az .v3lab{margin:24px 0 16px}
+.v3.az .v3sec .intro + .v3lab{margin-top:24px}
+.v3.az .v3sec .intro + .v3grid{margin-top:24px}
 .v3row figure{margin:0}
-.v3row figcaption{margin-top:12px;font-size:11px}
-.v3.az .v3cred{text-align:center;grid-template-columns:repeat(3,1fr);gap:46px}
+.v3row figcaption{margin-top:12px;font-size:13px;line-height:22px;font-weight:300;color:#f5f5f2}
+.v3.az .v3sec:last-of-type .no{display:none}
+.v3.az .v3sec:last-of-type h2{margin-top:0}
+.v3.az .v3cred{text-align:center;grid-template-columns:repeat(3,1fr);gap:46px;margin-top:24px}
+.v3.az .v3cred .kr{font-weight:300;margin-top:8px}
+.v3.az .v3end{margin-top:var(--g);padding-top:24px;text-align:left}
+.v3.az .v3end a{gap:0}.v3.az .v3end .im{margin-top:16px}.v3.az .v3end h4{margin-top:20px;line-height:29px}
 @media (max-width:760px){
-  .v3.az .v3head h1{font-size:36px;margin:14px 0 32px}
-  .v3links{width:100%}
-  .v3info.ctr{margin-top:72px;gap:20px}
-  .v3info.ctr p{font-size:16px}
+  .v3.az{--g:96px}
+  .v3.az .v3head h1{font-size:36px;line-height:44px;margin:24px 0 32px}
+  .v3links{width:100%;margin-top:28px}
+  .v3info.ctr{gap:20px}
+  .v3info.ctr p{font-size:16px;line-height:28px}
   .v3info.ctr .il{white-space:normal}
   .v3row{grid-template-columns:repeat(3,1fr) !important}
+  .v3row figcaption{font-size:11px}
   .v3.az .v3cred{grid-template-columns:1fr;gap:28px}
 }
