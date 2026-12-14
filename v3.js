@@ -169,8 +169,9 @@
     const root = app.querySelector('.v3'); if (!root) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
     // reveal
-    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    root.querySelectorAll('.v3sec > *, .v3info, .v3pp').forEach(el => { el.classList.add('rv'); ro.observe(el); });
+    // 화면에 들어오면 나타나고, 아래로 빠지면 다시 숨겨서 올렸다 내려도 매번 다시 나타남
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); else if (e.boundingClientRect.top > 0) e.target.classList.remove('in'); }), { rootMargin: '0px 0px -8% 0px' });
+    root.querySelectorAll('.v3sec > *, .v3info, .v3pp, .v4c').forEach(el => { el.classList.add('rv'); ro.observe(el); });
     // loop videos: play in view, pause out
     const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { v.muted = true; v.playsInline = true; v.src = v.dataset.src; } if (!calm) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px 0px' });
     root.querySelectorAll('video[data-src]').forEach(v => { vo.observe(v); v.addEventListener('playing', () => v.classList.add('on'), { once: true }); });
@@ -322,13 +323,6 @@
   }
   function v4init(root, p) {
     const v = p.v4, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
-    // 등장: WORK 목록 카드와 같은 방식 (아래에서 떠오르며 흐림 → 선명, 같은 줄은 90ms 차이)
-    const rows = [...root.querySelectorAll('.v4r')];
-    if (!calm) {
-      rows.forEach(r => { r.classList.add('rv4'); [...r.children].forEach((c, i) => c.style.setProperty('--i', i)); });
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .01 });
-      rows.forEach(r => io.observe(r));
-    }
     // 샷 카운터 + 진행 바 (스틸 구간에 있을 때만)
     const cnt = root.querySelector('.v4cnt'), sec = root.querySelector('.v4s');
     if (cnt && sec) {
