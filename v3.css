@@ -144,4 +144,5 @@
   .v3c .xp{display:none}
   .pgtop{bottom:64px}
 }
+.v3c video::-webkit-media-controls,.v3c video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 /* v3 detail end */

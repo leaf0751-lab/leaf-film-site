@@ -42,7 +42,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
     const o = document.createElement('div'); o.className = 'lbox';
-    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>${list.length > 1 ? '<button class="lbn p" type="button" aria-label="Previous">‹</button><button class="lbn n" type="button" aria-label="Next">›</button>' : ''}`; };
+    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>${list.length > 1 ? '<button class="lbn p" type="button" aria-label="Previous">‹</button><button class="lbn n" type="button" aria-label="Next">›</button>' : ''}`; };
     show(); document.body.appendChild(o);
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); } };
     const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
@@ -52,8 +52,8 @@
   /* ---------- v3 detail (WWIP header + seamless stack) ---------- */
   function v3media(k, cls, sz) {
     if (!k) return `<div class="v3c empty ${cls || ''}"></div>`;
-    if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline preload="none"></video></div>`;
-    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
+    if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none"></video></div>`;
+    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
   }
   function v3block(b) {
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
@@ -85,7 +85,7 @@
     const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     root.querySelectorAll('.v3sec > *, .v3info, .v3pp').forEach(el => { el.classList.add('rv'); ro.observe(el); });
     // loop videos: play in view, pause out
-    const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!calm) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px 0px' });
+    const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { v.muted = true; v.playsInline = true; v.src = v.dataset.src; } if (!calm) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px 0px' });
     root.querySelectorAll('video[data-src]').forEach(v => { vo.observe(v); v.addEventListener('playing', () => v.classList.add('on'), { once: true }); });
     // stage scrub
     root.querySelectorAll('.v3stage').forEach(st => {
