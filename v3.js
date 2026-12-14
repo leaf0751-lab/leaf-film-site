@@ -175,8 +175,33 @@
       ${endnav(p, prev, next)}
     </article>`;
   }
+  /* 상세페이지 왼쪽 메뉴 아래 챕터 목차 (Lab 28 Chapter Progress) — 스크롤 위치의 파트가 밝아지고 선이 채워짐, 누르면 그 파트로 이동 */
+  function chap(root) {
+    const side = app.querySelector('.side'); if (!side) return;
+    side.querySelectorAll('.chap').forEach(n => n.remove());
+    const h2 = s => (s.querySelector('h2') ? s.querySelector('h2').textContent : '').replace(/\.\s*$/, '').trim();
+    let parts;
+    if (root.classList.contains('v4')) {
+      const vp = root.classList.contains('vp');
+      parts = vp ? [['POSTERS', root.querySelector('.v4p')], ['INFO', root.querySelector('.v3info')], ['CREDIT', root.querySelector('.v4cr')]]
+        : [['FILM', root.querySelector('.film')], ['STILLS', root.querySelector('.v4s')], ['CREDIT', root.querySelector('.v4cr')]];
+    } else parts = [['FILM', root.querySelector('.film')], ...[...root.querySelectorAll('.v3sec')].map(s => [h2(s), s])];
+    parts = parts.filter(([t, el]) => t && el);
+    if (parts.length < 2) return;
+    const nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Chapters');
+    nav.innerHTML = `<span class="ch">CHAPTER</span>${parts.map(([t], i) => `<a href="javascript:void 0" data-i="${i}"><i></i><span>${String(i + 1).padStart(2, '0')}  ${esc(t)}</span></a>`).join('')}`;
+    const soc = side.querySelector('.soc'), anchor = soc && soc.previousElementSibling && soc.previousElementSibling.classList.contains('gap') ? soc.previousElementSibling : soc;
+    side.insertBefore(nav, anchor || null);
+    const as = [...nav.querySelectorAll('a')];
+    as.forEach((a, i) => a.addEventListener('click', () => { const y = parts[i][1].getBoundingClientRect().top + scrollY - 40; window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
+    let raf = 0;
+    const upd = () => { raf = 0; if (!document.contains(root)) { removeEventListener('scroll', on); return; } let cur = 0; parts.forEach(([, el], i) => { if (el.getBoundingClientRect().top < innerHeight * .45) cur = i; }); as.forEach((a, i) => { a.classList.toggle('on', i === cur); a.classList.toggle('done', i < cur); }); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    addEventListener('scroll', on, { passive: true }); upd();
+  }
   function v3init() {
     const root = app.querySelector('.v3'); if (!root) return;
+    chap(root);
     const strip = root.querySelector('.v3end.idx .strip'), cur = strip && strip.querySelector('.cur4'); if (cur && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.clientWidth) / 2;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
     // reveal
