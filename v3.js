@@ -327,13 +327,16 @@
       if (!v.posters) { const f = document.createElement('div'); f.className = 'film v4f'; f.style.setProperty('--hr', v.hr); f.innerHTML = v4img(v.hero, v.vt ? '(max-width:760px) 80vw, 468px' : '(max-width:760px) 100vw, 1040px').replace(' loading="lazy"', ' fetchpriority="high"'); if (ov) { if (v.mp4) ov.dataset.mp4 = v.mp4; f.appendChild(ov); } film = f; }
       const tmp = document.createElement('div'); tmp.innerHTML = v4html(p, prev, next, '<i class="v3film"></i>');
       const art = tmp.firstElementChild, ph = art.querySelector('.v3film'); if (ph) ph.replaceWith(film);
-      old.replaceWith(art); v3init(); v4init(art, p); return;
+      old.replaceWith(art); v3init(); v4init(art, p); toTop(); return;
     }
     const tmp = document.createElement('div'); tmp.innerHTML = v3html(p, prev, next, '<i class="v3film"></i>');
     const art = tmp.firstElementChild; art.querySelector('.v3film').replaceWith(film);
     const hi = film && film.querySelector(':scope > img'); if (hi && p.hero && p.hero.startsWith('v3_')) { hi.src = img(p.hero); hi.srcset = `${img(p.hero + '_s')} 1280w, ${img(p.hero)} 2560w`; hi.sizes = '(max-width:760px) 100vw, 1040px'; }
-    old.replaceWith(art); v3init();
+    old.replaceWith(art); v3init(); toTop();
   }
+  /* 상세 → 다른 상세(이전/다음 · 메뉴)로 넘어갈 때 항상 맨 위에서 시작 (부드러운 스크롤 위치까지 초기화) */
+  const toTop = () => { if (window.__lenis) { window.__lenis.resize && window.__lenis.resize(); window.__lenis.scrollTo(0, { immediate: true, force: true }); } window.scrollTo(0, 0); };
+  addEventListener('hashchange', () => { if (/#\/work\/[^/?]+$/.test(location.hash)) { toTop(); requestAnimationFrame(toTop); } });
   const start = () => { const a = document.getElementById('app'); if (!a) return; new MutationObserver(swap).observe(a, { childList: true, subtree: true }); swap(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
