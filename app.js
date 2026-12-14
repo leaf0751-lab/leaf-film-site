@@ -281,7 +281,10 @@
   }
   function hoverPlay() {
     app.querySelectorAll('.card').forEach(c => {
-      const p = P.find(x => c.getAttribute('href') === '#/work/' + x.slug); const m = p && p.video && p.video.match(/vimeo\.com\/(\d+)/); if (!m) return;
+      const p = P.find(x => c.getAttribute('href') === '#/work/' + x.slug); const m = p && p.video && p.video.match(/vimeo\.com\/(\d+)/); if (!m) { const src = p && (p.bgmp4 || p.mp4); if (!src) return; const th = c.querySelector('.th'); th.insertAdjacentHTML('beforeend', `<video class="hm" muted loop playsinline preload="none" src="${src}"></video>`); const v = th.querySelector('video.hm'); let t2;
+        c.addEventListener('mouseenter', () => { t2 = setTimeout(() => v.play().then(() => c.classList.add('vp')).catch(() => {}), 120); });
+        c.addEventListener('mouseleave', () => { clearTimeout(t2); v.pause(); c.classList.remove('vp'); });
+        return; }
       const th = c.querySelector('.th'); th.classList.add('hv'); let t;
       c.addEventListener('mouseenter', () => { t = setTimeout(() => { if (th.querySelector('iframe')) return; th.insertAdjacentHTML('beforeend', `<iframe src="https://player.vimeo.com/video/${m[1]}?background=1&autoplay=1&loop=1&muted=1&dnt=1" allow="autoplay"></iframe>`); const f = th.querySelector('iframe'); const vr = VR[m[1]] || 16/9, tr = th.clientWidth / th.clientHeight; if (vr < 1) { th.classList.add('vplay'); f.style.height = '100%'; f.style.width = (vr / tr * 100) + '%'; } else if (vr > tr) { f.style.height = '100%'; f.style.width = (vr / tr * 100) + '%'; } else { f.style.width = '100%'; f.style.height = (tr / vr * 100) + '%'; } f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 400)); }, 150); });
       c.addEventListener('mouseleave', () => { clearTimeout(t); th.classList.remove('vplay'); th.querySelector('iframe')?.remove(); });

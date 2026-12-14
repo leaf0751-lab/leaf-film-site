@@ -628,3 +628,5 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .lv .scrollcue i::after{width:6px;left:3px;top:6px;animation-delay:.36s}
 @keyframes cueBar{0%,100%{background-color:rgba(255,255,255,.15)}25%{background-color:rgba(255,255,255,.95)}60%{background-color:rgba(255,255,255,.15)}}
 @media (prefers-reduced-motion:reduce){.lv .scrollcue i,.lv .scrollcue i::before,.lv .scrollcue i::after{animation:none;background:rgba(255,255,255,.6)}}
+.card .th video.hm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}
+.card.vp .th video.hm{opacity:1}
