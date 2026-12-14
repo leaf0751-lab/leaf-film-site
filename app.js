@@ -171,7 +171,7 @@
     return h;
   }
   function embed(u) {
-    const m = u.match(/vimeo\.com\/(\d+)/); if (m) return `https://player.vimeo.com/video/${m[1]}?autoplay=1&quality=4k&title=0&byline=0&portrait=0&badge=0&dnt=1`;
+    const m = u.match(/vimeo\.com\/(\d+)/); if (m) return `https://player.vimeo.com/video/${m[1]}?autoplay=1&quality=2k&title=0&byline=0&portrait=0&badge=0&dnt=1`;
     const y = u.match(/(?:youtu\.be\/|v=)([\w-]{11})/); if (y) return `https://www.youtube.com/embed/${y[1]}?autoplay=1`;
     return u;
   }
