@@ -53,21 +53,63 @@
         { k: 'credit', items: [['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher 13th Challenge · TOP 100'], ['TOOLS', 'C4D · Octane · ZBrush · Marvelous\nSubstance · EmberGen · AE']] }] }
     ]
   });
-  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@8ddf09a3cf56f5d916c92686d2c2111cb6581cd9/'; /* AZOR 새 루프 (assets-az1 브랜치) */
+  /* v4 간소화 상세 (MAX · SONY · OAKLEY · VOIDER · McLAREN) — 제목 · 영상 · 소개 · 스틸 · 크레딧 · 이전/다음
+     스틸 항목: [키, 영상 속 시간(초)] · rows 의 숫자 2개 = 2칸 줄 */
+  const V4 = {
+    'max-in-space': { cat: '3D CHARACTER ANIMATION  ·  33s SHORT FILM  ·  2025', hr: '16/9', hero: 'v4_mx_h', dur: 33,
+      kicker: 'PERSONAL SHORT — LOST IN ZERO GRAVITY',
+      desc: '우주선 사고로 무중력에 던져진 MAX —\n당황한 캐릭터의 표정과 몸짓만으로 상황을 전달하는 33초 단편을 기획했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   약 1개월   /   33s · 16:9 FHD',
+      st: [['v4_mx_01', 2.5], ['v4_mx_02', 6], ['v4_mx_03', 9.5], ['v4_mx_04', 13.8], ['v4_mx_05', 16], ['v4_mx_06', 18.2], ['v4_mx_07', 19], ['v4_mx_08', 20], ['v4_mx_09', 24.3], ['v4_mx_10', 27]],
+      rows: [1, 1, 1, 1, 2, 1, 1, 1], sr: '16/9',
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['PERIOD', '약 1개월 · 33s · 16:9 FHD'], ['TOOLS', 'Cinema 4D · Redshift · Substance\nAfter Effects · Premiere · Photoshop']] },
+    'sony-fx3': { cat: '3D PRODUCT FILM  ·  27s  ·  2025', hr: '16/9', hero: 'v4_sy_h', dur: 27,
+      kicker: 'PERSONAL PRODUCT FILM — LIGHT REVEALS THE FORM',
+      desc: '빛이 바디 · REC · 렌즈 · 센서를 차례로 비추는 FX3 —\n블랙과 블루 하이라이트로 시네마 카메라의 정밀함을 전달하는 27초 제품 필름을 기획했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   약 2주   /   27s · 16:9 FHD',
+      st: [['v4_sy_01', 2.5], ['v4_sy_02', 4], ['v4_sy_03', 5.5], ['v4_sy_04', 6.5], ['v4_sy_05', 7.5], ['v4_sy_06', 9], ['v4_sy_07', 10.5], ['v4_sy_08', 12], ['v4_sy_09', 15.5], ['v4_sy_10', 17.5], ['v4_sy_11', 21]],
+      rows: [1, 1, 1, 2, 1, 1, 1, 1, 1], sr: '16/9',
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['PERIOD', '약 2주 · 27s · 16:9 FHD'], ['TOOLS', 'Cinema 4D · Redshift · Substance\nAfter Effects · Premiere · Photoshop']] },
+    'oakley-plantaris': { cat: '3D PRODUCT FILM  ·  18s VERTICAL  ·  2025', hr: '4/5', vt: true, hero: 'v4_ok_h', dur: 18,
+      kicker: 'PERSONAL PRODUCT FILM — CLEAR VISION ON MARS',
+      desc: '극한의 화성 모래 폭풍 속 OAKLEY 고글 —\n파편이 부딪혀도 흔들림 없는 선명한 시야를 전달하는 18초 세로 제품 필름을 기획했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   약 2주   /   18s · 1080×1350',
+      st: [['v4_ok_01', 1.5], ['v4_ok_02', 3], ['v4_ok_03', 3.6], ['v4_ok_04', 5.5], ['v4_ok_06', 6.2], ['v4_ok_05', 7], ['v4_ok_07', 10], ['v4_ok_08', 11]],
+      rows: [2, 2, 2, 2], sr: '4/5',
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['PERIOD', '약 2주 · 18s · 1080×1350'], ['TOOLS', 'Cinema 4D · Redshift\nPremiere · Photoshop · After Effects']] },
+    'voider': { cat: 'METAHUMAN CHARACTER  ·  KEY VISUAL POSTER  ·  2025',
+      kicker: 'PERSONAL CHARACTER — METAHUMAN KEY VISUAL',
+      desc: '메타휴먼으로 만든 캐릭터 VOIDER —\n언리얼 라이팅과 합성으로 캐릭터의 분위기를 전달하는 키 비주얼 스틸을 제작했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   약 2주   /   Character · Key Visual Still',
+      posters: [['v4_vd_01', 'HOOD'], ['v4_vd_02', 'RUIN'], ['v4_vd_03', 'RUIN BORN']],
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['PERIOD', '약 2주 · Key Visual Still'], ['TOOLS', 'Unreal Engine · Substance\nCinema 4D · Photoshop · Marvelous']] },
+    'mclaren': { cat: 'AI CINEMATIC FILM  ·  40s  ·  2026', hr: '20/9', hero: 'v4_mc_h', dur: 40, mp4: 'https://lyf-film-assets.figma.site/vid/mclaren.mp4',
+      kicker: 'AI PROJECT — SPEED UNVEILED',
+      desc: '천에 덮인 차체에서 질주하는 P1까지 —\nAI 생성 컷과 합성으로 McLAREN의 속도와 존재감을 전달하는 40초 시네마틱 필름을 제작했습니다.',
+      infoLine: '개인 작업 · AI 프로젝트   /   40s · 16:9 FHD',
+      st: [['v4_mc_01', 1.5], ['v4_mc_02', 7], ['v4_mc_03', 10], ['v4_mc_04', 12.5], ['v4_mc_05', 13.5], ['v4_mc_06', 19.3], ['v4_mc_07', 20], ['v4_mc_08', 22.6], ['v4_mc_09', 24], ['v4_mc_10', 25.3], ['v4_mc_11', 27.5], ['v4_mc_12', 32.3]],
+      rows: [1, 1, 1, 1, 2, 1, 1, 1, 1, 1], sr: '20/9',
+      credit: [['ROLE', '개인 작업 · AI 프로젝트'], ['RUNTIME', '40s · 16:9 FHD'], ['TOOLS', 'AI 이미지 · 영상 생성\nAfter Effects · Premiere']] }
+  };
+  /* McLAREN: 클립 → 상세페이지가 있는 작업으로 (메인 배경은 기존 클립 영상 그대로) */
+  const iM = S.works.findIndex(w => w.slug === 'mclaren');
+  if (iM >= 0) S.works[iM] = Object.assign({}, S.works[iM], { type: 'film', kind: 'AI Cinematic Film', sub: 'AI Cinematic Film · 2026', thumb: 'c_mclaren', hero: 'c_mclaren', heroRatio: '20/9', bgmp4: 'https://lyf-film-assets.figma.site/vid/mclaren.mp4', film: 'WATCH FILM · 0:40', video: '', info: [], sections: [] });
+  Object.keys(V4).forEach(s => { const j = S.works.findIndex(w => w.slug === s); if (j >= 0) S.works[j] = Object.assign({}, S.works[j], { v3: true, v4: V4[s], cls: 'az v4' + (V4[s].vt ? ' vt' : '') + (V4[s].posters ? ' vp' : '') }); });
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@3dd5da2a77b87f6e93f385444a33d97ae5d1f5b9/'; /* AZOR 새 루프 (assets-az1 브랜치) */
   const AZK = new Set(['az_mv', 'az_eg', 'az_px01', 'az_zb01', 'az_zb08', 'az_tx1', 'az_tx2', 'az_tx3']);
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
   const PX3 = 'https://stuff-canary-27626137.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
   const H3 = k => k.startsWith('v3_px') ? PX3 : ASSET3;
-  const img = k => k && AZK.has(k.replace(/_s$/, '')) ? `${AZ}img/${k}.webp` : k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
+  const img = k => k && (AZK.has(k.replace(/_s$/, '')) || k.startsWith('v4_')) ? `${AZ}img/${k}.webp` : k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
   const VID3 = 'https://hush-map-74517433.figma.site/';
   const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10', 'v3_px01', 'v3_px22', 'v3_px07', 'v3_px13', 'v3_px19', 'az_mv', 'az_eg', 'az_px01']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
   const SM = /^(v3_(m|i|src|ai|px)\d|az_(mv|eg|px01)$)/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
   const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function openLb(list, i) {
+  function openLb(list, i, pd) {
     const o = document.createElement('div'); o.className = 'lbox';
-    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${i + 1} / ${list.length}</span>${list.length > 1 ? '<button class="lbn p" type="button" aria-label="Previous">‹</button><button class="lbn n" type="button" aria-label="Next">›</button>' : ''}`; };
+    const show = () => { const it = list[i], v = typeof it === 'object' && it.v; o.innerHTML = `${v ? `<video src="${v}" poster="${it.s}" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback></video>` : `<img src="${typeof it === 'object' ? it.s : it}" alt="">`}<span class="mono">${pd ? `${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}` : `${i + 1} / ${list.length}`}</span>${list.length > 1 ? '<button class="lbn p" type="button" aria-label="Previous">‹</button><button class="lbn n" type="button" aria-label="Next">›</button>' : ''}`; };
     show(); document.body.appendChild(o);
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % list.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + list.length) % list.length; show(); } };
     const close = () => { o.remove(); document.removeEventListener('keydown', key, true); };
@@ -146,9 +188,9 @@
         tl.addEventListener('pointermove', e => { if (gx !== null) return; const r = tl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tc.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; tc.style.setProperty('--gx', (x + .5) * 100 + '%'); tc.style.setProperty('--gy', (y + .5) * 100 + '%'); });
         tl.addEventListener('pointerleave', () => { tc.style.transform = ''; }); });
     });
-    if (root.classList.contains('az')) azInit(root, calm, touch);
+    if (root.classList.contains('az') && !root.classList.contains('v4')) azInit(root, calm, touch);
     // lightbox for still images
-    const lbs = [...root.querySelectorAll('img[data-lb]')];
+    const lbs = [...root.querySelectorAll('img[data-lb]')].filter(x => !x.closest('.v4s'));
     root.querySelectorAll('.v3c .xp').forEach(x => x.addEventListener('click', () => x.previousElementSibling && x.previousElementSibling.click()));
     lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => { const lv = x.nextElementSibling && x.nextElementSibling.matches('video.lp') ? x.nextElementSibling.dataset.src.replace(/_m\.mp4$/, '.mp4') : ''; return { s: x.dataset.full || x.currentSrc || x.src, v: lv }; }), i)));
   }
@@ -199,13 +241,93 @@
   }
 
 
+  /* ---------- v4 간소화 상세 ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const tc = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
+  const v4img = (k, sz, cls) => `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 1920w" sizes="${sz}" alt="" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} data-full="${img(k)}">`;
+  function v4html(p, prev, next, film) {
+    const v = p.v4, sz1 = '(max-width:760px) 100vw, 1040px', sz2 = '(max-width:760px) 50vw, 520px';
+    let stills = '';
+    if (v.st) {
+      let k = 0;
+      stills = `<section class="v4s" aria-label="Stills">${v.rows.map(n => { const cells = v.st.slice(k, k + n).map(([key, t]) => { k++; return `<figure class="v4c" data-n="${k}" data-t="${t}" style="aspect-ratio:${v.sr}">${v4img(key, n > 1 ? sz2 : sz1).replace('<img ', '<img data-lb ')}</figure>`; }).join(''); return `<div class="v4r${n > 1 ? ' two' : ''}">${cells}</div>`; }).join('')}</section>`;
+    }
+    const posters = v.posters ? `<section class="v4p" aria-label="Posters"><div class="trk">${v.posters.map(([key, l], i) => `<figure class="pc" style="--d:${i * .12}s"><button type="button" class="pi" aria-label="${pad(i + 1)} ${esc(l)}">${v4img(key, '(max-width:760px) 75vw, 334px')}<span class="gl" aria-hidden="true"></span></button><figcaption class="mono">${pad(i + 1)}&nbsp;&nbsp;${esc(l)}</figcaption></figure>`).join('')}</div><div class="dots" aria-hidden="true">${v.posters.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></section>` : '';
+    const links = p.behance ? `<div class="v3links"><a href="${p.behance}" target="_blank" rel="noopener"><span class="mono">BEHANCE</span><span>Project page ↗</span></a></div>` : '';
+    return `<article class="detail v3 ${p.cls || ''}" data-prev="${prev.slug}" data-next="${next.slug}">
+      <header class="v3head"><div class="cat mono">${esc(v.cat)}</div><h1>${esc(p.title)}</h1></header>
+      ${v.posters ? posters : film + links}
+      <div class="v3info ctr"><div class="mono">${esc(v.kicker)}</div><p class="kr">${esc(v.desc)}</p><div class="mono il">${esc(v.infoLine)}</div></div>
+      ${stills}
+      <section class="v3sec v4cr"><h2>CREDIT.</h2><div class="v3cred">${v.credit.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div></section>
+      <nav class="v3end"><a href="#/work/${prev.slug}"><span class="mono">← Previous</span><div class="im"><img src="${img(prev.thumb)}" alt="" loading="lazy"></div><h4>${esc(prev.title)}</h4></a><a href="#/work/${next.slug}"><span class="mono">Next →</span><div class="im"><img src="${img(next.thumb)}" alt="" loading="lazy"></div><h4>${esc(next.title)}</h4></a></nav>
+      ${v.st ? `<div class="v4cnt mono" aria-hidden="true"><span class="n">SHOT 01 / ${pad(v.st.length)}</span><span class="d">·</span><span class="t">${tc(v.st[0][1])}</span><i><b></b></i></div>` : ''}
+    </article>`;
+  }
+  function v4init(root, p) {
+    const v = p.v4, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
+    // 마스크 리빌: 이미지는 그대로, 덮개만 위→아래 (2칸 줄은 왼→오, 0.12s 차이)
+    const rows = [...root.querySelectorAll('.v4r')];
+    if (!calm) {
+      rows.forEach(r => r.classList.add('rv4'));
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .01 });
+      rows.forEach(r => io.observe(r));
+    }
+    // 샷 카운터 + 진행 바 (스틸 구간에 있을 때만)
+    const cnt = root.querySelector('.v4cnt'), sec = root.querySelector('.v4s');
+    if (cnt && sec) {
+      const cells = [...sec.querySelectorAll('.v4c')], n = cells.length, dur = v.dur, nEl = cnt.querySelector('.n'), tEl = cnt.querySelector('.t'), bar = cnt.querySelector('b');
+      document.body.appendChild(cnt);
+      let raf = 0, last = -1;
+      const bye = () => { removeEventListener('scroll', on); removeEventListener('resize', on); removeEventListener('hashchange', bye); cnt.remove(); };
+      const upd = () => {
+        raf = 0; if (!document.contains(root)) { bye(); return; }
+        const sr = sec.getBoundingClientRect(), vis = sr.top < innerHeight * .7 && sr.bottom > innerHeight * .3;
+        cnt.classList.toggle('on', vis); if (!vis) return;
+        const mid = innerHeight / 2; let bi = 0, bd = 1e9;
+        cells.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; bi = i; } });
+        if (bi === last) return; last = bi;
+        const t = +cells[bi].dataset.t;
+        nEl.textContent = `SHOT ${pad(+cells[bi].dataset.n)} / ${pad(n)}`; tEl.textContent = `${tc(t)} / ${tc(dur)}`; bar.style.transform = `scaleX(${Math.min(1, t / dur)})`;
+        cells.forEach((c, i) => c.classList.toggle('cur', i === bi));
+      };
+      const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+      addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('hashchange', bye); upd();
+    }
+    // 스틸 라이트박스
+    const ls = [...root.querySelectorAll('.v4s img[data-lb]')];
+    ls.forEach((im, i) => im.addEventListener('click', () => openLb(ls.map(x => x.dataset.full), i, true)));
+    // VOIDER 포스터: 등장 · 호버 집중/틸트 · 클릭 뷰어 · 모바일 스냅 + 점
+    const pw = root.querySelector('.v4p');
+    if (pw) {
+      const trk = pw.querySelector('.trk'), pcs = [...pw.querySelectorAll('.pc')], dots = [...pw.querySelectorAll('.dots i')], full = pcs.map(pc => pc.querySelector('img').dataset.full);
+      if (!calm) { pw.classList.add('pre'); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pw.classList.add('in'); io.disconnect(); setTimeout(() => pw.classList.remove('pre', 'in'), 1100); } }), { threshold: .15 }); io.observe(pw); }
+      pcs.forEach((pc, i) => {
+        const b = pc.querySelector('.pi');
+        b.addEventListener('click', () => openLb(full, i, true));
+        if (calm || touch) return;
+        pc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { trk.classList.add('hv'); pc.classList.add('on'); } });
+        pc.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; b.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; b.style.setProperty('--gx', (x + .5) * 100 + '%'); b.style.setProperty('--gy', (y + .5) * 100 + '%'); });
+        pc.addEventListener('pointerleave', () => { trk.classList.remove('hv'); pc.classList.remove('on'); b.style.transform = ''; });
+      });
+      trk.addEventListener('scroll', () => { const w = pcs[0].getBoundingClientRect().width, i = Math.max(0, Math.min(pcs.length - 1, Math.round(trk.scrollLeft / Math.max(1, w + 12)))); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
+    }
+  }
+
   function swap() {
     app = document.getElementById('app'); if (!app) return;
     const old = app.querySelector('article.sheet.detail'); if (!old) return;
     const m = location.hash.match(/#\/work\/([^/?]+)/); if (!m) return;
     const W = S.works.filter(w => w.type !== 'clip'), i = W.findIndex(w => w.slug === m[1]); if (i < 0 || !W[i].v3) return;
     const p = W[i], prev = W.find(w => w.slug === old.dataset.prev) || W[(i - 1 + W.length) % W.length], next = W.find(w => w.slug === old.dataset.next) || W[(i + 1) % W.length];
-    const film = old.querySelector('.film');
+    let film = old.querySelector('.film');
+    if (p.v4) {
+      const v = p.v4, ov = film && film.querySelector('.ov');
+      if (!v.posters) { const f = document.createElement('div'); f.className = 'film v4f'; f.style.setProperty('--hr', v.hr); f.innerHTML = v4img(v.hero, v.vt ? '(max-width:760px) 80vw, 468px' : '(max-width:760px) 100vw, 1040px').replace(' loading="lazy"', ' fetchpriority="high"'); if (ov) { if (v.mp4) ov.dataset.mp4 = v.mp4; f.appendChild(ov); } film = f; }
+      const tmp = document.createElement('div'); tmp.innerHTML = v4html(p, prev, next, '<i class="v3film"></i>');
+      const art = tmp.firstElementChild, ph = art.querySelector('.v3film'); if (ph) ph.replaceWith(film);
+      old.replaceWith(art); v3init(); v4init(art, p); return;
+    }
     const tmp = document.createElement('div'); tmp.innerHTML = v3html(p, prev, next, '<i class="v3film"></i>');
     const art = tmp.firstElementChild; art.querySelector('.v3film').replaceWith(film);
     const hi = film && film.querySelector(':scope > img'); if (hi && p.hero && p.hero.startsWith('v3_')) { hi.src = img(p.hero); hi.srcset = `${img(p.hero + '_s')} 1280w, ${img(p.hero)} 2560w`; hi.sizes = '(max-width:760px) 100vw, 1040px'; }

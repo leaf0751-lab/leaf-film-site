@@ -219,3 +219,60 @@
 .lpb{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(58,58,62,.9);pointer-events:none}
 .lpb i{display:block;height:100%;width:0;background:#f5f5f2}
 @media (max-width:760px){.zt{grid-template-columns:repeat(3,1fr);row-gap:12px}.v3row.tl{padding-bottom:0}.v3row.tl .tlbar,.v3row.tl:before{display:none}}
+
+/* ===== v4 간소화 상세 (MAX · SONY · OAKLEY · VOIDER · McLAREN) ===== */
+.v3.az.v4 .film{width:100%;aspect-ratio:var(--hr,16/9);margin:0 auto}
+.v3.az.v4.vt .film{width:min(468px,80vw)}
+.v3.az.v4 .film > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3.az.v4 .film video.mp4{object-fit:cover}
+.v3.az.v4 .v3links{width:auto}
+.v3.az.v4 .v3info.ctr p{max-width:880px}
+.v4s{margin-top:var(--g);display:flex;flex-direction:column;gap:4px}
+.v4r{display:grid;grid-template-columns:1fr;gap:4px}
+.v4r.two{grid-template-columns:1fr 1fr}
+.v4c{margin:0;position:relative;overflow:hidden;background:#0c0c0e}
+.v4c img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+/* 마스크 리빌 — 이미지는 고정, 가림막만 걷힘 */
+.v4r.rv4 .v4c{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1)}
+.v4r.rv4.two .v4c{clip-path:inset(0 100% 0 0);transition-duration:.7s}
+.v4r.rv4.two .v4c + .v4c{transition-delay:.12s}
+.v4r.rv4.in .v4c{clip-path:inset(0 0 0 0)}
+/* 샷 카운터 */
+.v4cnt{position:fixed;left:40px;bottom:72px;z-index:55;display:grid;grid-template-columns:auto auto auto;column-gap:8px;row-gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:15px;letter-spacing:.11em;color:#f5f5f2;opacity:0;transition:opacity .4s;pointer-events:none;mix-blend-mode:difference}
+.v4cnt.on{opacity:1}
+.v4cnt .d,.v4cnt .t{color:#858589}
+.v4cnt i{grid-column:1/-1;display:block;height:1px;background:rgba(245,245,242,.22);overflow:hidden}
+.v4cnt b{display:block;height:100%;background:#f5f5f2;transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.65,0,.35,1)}
+/* 크레딧 */
+.v3.az.v4 .v4cr{margin-top:var(--g)}
+.v3.az.v4 .v4cr h2{margin-top:0}
+/* VOIDER 포스터 */
+.v4p{margin-top:8px}
+.v4p .trk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.v4p .pc{margin:0;transition:opacity .4s ease}
+.v4p .pi{all:unset;display:block;position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#0c0c0e;cursor:zoom-in;transition:transform .4s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.v4p .pi:focus-visible{outline:1px solid #f5f5f2;outline-offset:4px}
+.v4p .pi img{width:100%;height:100%;object-fit:cover;display:block}
+.v4p .gl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.14),transparent 55%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+.v4p .pc.on .gl{opacity:1}
+.v4p .pc.on .pi{transition:transform .12s linear}
+.v4p .trk.hv .pc:not(.on){opacity:.35}
+.v4p figcaption{margin-top:16px}
+.v4p .dots{display:none}
+.v4p.pre .pc{opacity:0;transform:translateY(12px);transition:opacity .7s ease var(--d),transform .7s ease var(--d)}
+.v4p.pre.in .pc{opacity:1;transform:none}
+.v3.az.vp .v3info.ctr{margin-top:var(--g)}
+/* 뷰어 크로스페이드 */
+.lbox img{animation:lbf .3s ease}
+@keyframes lbf{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.v4r.rv4 .v4c,.v4p.pre .pc{clip-path:none;opacity:1;transform:none;transition:none}.lbox img{animation:none}}
+@media (max-width:760px){
+  .v4cnt{left:16px;bottom:16px;font-size:10px}
+  .v4p{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+  .v4p .trk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12.5vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .v4p .trk::-webkit-scrollbar{display:none}
+  .v4p .pc{flex:0 0 75vw;scroll-snap-align:center}
+  .v4p .dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+  .v4p .dots i{width:5px;height:5px;border-radius:50%;background:#3a3a3e;transition:background .3s}
+  .v4p .dots i.on{background:#f5f5f2}
+}

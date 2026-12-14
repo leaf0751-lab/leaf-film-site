@@ -23,7 +23,7 @@
     const P = (S.home || []).map(s => W.find(w => w.slug === s)).filter(Boolean).map(w => w.type === 'clip' ? { key: w.slug, title: w.title, mp4: `${ASSET}vid/${w.slug}.mp4`, bgv: `${ASSET}vid/${w.slug}_bg.mp4` } : w);
     app.innerHTML = `
     <section class="landing page lv" id="top"><div class="stick">
-      ${P.map((p, i) => !p.mp4 && BGV.includes(p.slug) ? mvBg(p, i) : p.mp4 ? `<div class="bg mp ${i === 0 ? 'on' : ''}"><video muted loop playsinline autoplay preload="auto" src="${p.mp4}"></video></div>` : `${(() => { const id = vid(p.video), r = VR[id] || 16/9, vert = r < 1, src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+      ${P.map((p, i) => !p.mp4 && BGV.includes(p.slug) ? mvBg(p, i) : (p.mp4 || p.bgmp4) ? `<div class="bg mp ${i === 0 ? 'on' : ''}"><video muted loop playsinline autoplay preload="auto" src="${p.mp4 || p.bgmp4}"></video></div>` : `${(() => { const id = vid(p.video), r = VR[id] || 16/9, vert = r < 1, src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
         return `<div class="bg ${vert ? 'vert' : ''} ${p.bgGray ? 'gray' : ''} ${i === 0 ? 'on' : ''}">${id ? (vert ? `<iframe class="blur" data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe><iframe class="fg" data-r="${r}" data-fit="contain" data-src="${src}" allow="autoplay" title=""></iframe>` : `<iframe data-r="${r}" data-src="${src}" allow="autoplay" title=""></iframe>`) : ''}</div>`; })()}`).join('')}
       <div class="vign"></div>
       <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
