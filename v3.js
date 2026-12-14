@@ -153,6 +153,16 @@
     if (b.k === 'cols') return h + `<div class="v3cols">${b.items.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div>`;
     return h;
   }
+  /* 이전/다음 — 작품 인덱스 띠 (C안): 전체 작품 썸네일 + 현재 작품 표시 + 글자 이전/다음 */
+  const SHORT = { 'the fallen deity : azor': 'AZOR', 'max in space': 'MAX', 'sony fx3': 'SONY', 'oakley plantaris': 'OAKLEY', 'ui looping': 'UI LOOPING', 'lg signature oled r': 'LG OLED R' };
+  function endnav(p, prev, next) {
+    const W = S.works.filter(w => w.type !== 'clip'), n = W.length, ci = W.findIndex(w => w.slug === p.slug);
+    return `<nav class="v3end idx" aria-label="Works">
+      <div class="ih mono"><span>ALL WORKS</span><span>${pad(ci + 1)} / ${pad(n)}</span></div>
+      <div class="strip">${W.map((w, i) => `<a href="#/work/${w.slug}" class="${i === ci ? 'cur4' : ''}"${i === ci ? ' aria-current="page"' : ''}><div class="im"><img src="${img(w.thumb)}" alt="" loading="lazy"></div><span class="mono">${pad(i + 1)}&nbsp;&nbsp;${esc(SHORT[w.title.toLowerCase()] || w.title)}</span></a>`).join('')}</div>
+      <div class="pn"><a href="#/work/${prev.slug}" class="pv"><h4><i>←</i> <span class="fl">${esc(prev.title)}</span><span class="sh">${esc(SHORT[prev.title.toLowerCase()] || prev.title)}</span></h4><span class="mono">PREVIOUS</span></a><a href="#/work/${next.slug}" class="nx"><h4><span class="fl">${esc(next.title)}</span><span class="sh">${esc(SHORT[next.title.toLowerCase()] || next.title)}</span> <i>→</i></h4><span class="mono">NEXT</span></a></div>
+    </nav>`;
+  }
   function v3html(p, prev, next, film) {
     const secs = p.sections.map((s, i) => `<section class="v3sec"><div class="no mono">${String(i + 1).padStart(2, '0')}</div><h2>${esc(s.title)}</h2>${s.head ? `<h3>${esc(s.head)}</h3>` : ''}${s.body ? `<p class="kr intro">${esc(s.body)}</p>` : ''}${s.blocks.map(v3block).join('')}</section>`).join('');
     return `<article class="detail v3 ${p.cls || ''}" data-prev="${prev.slug}" data-next="${next.slug}">
@@ -162,11 +172,12 @@
       ${p.kicker ? `<div class="v3info ctr"><div class="mono">${esc(p.kicker)}</div><p class="kr">${esc(p.desc || '')}</p><div class="mono il">${esc(p.infoLine || '')}</div></div>` : `<div class="v3info"><p class="kr">${esc(p.desc || '')}</p><div class="cr">${p.info.map(([a, b]) => `<div><div class="mono">${a}</div><div class="kr">${esc(b)}</div></div>`).join('')}</div></div>`}
       <div class="v3pp mono">PROJECT / PROCESS</div>
       ${secs}
-      <nav class="v3end"><a href="#/work/${prev.slug}"><span class="mono">← Previous</span><div class="im"><img src="${img(prev.thumb)}" alt="" loading="lazy"></div><h4>${esc(prev.title)}</h4></a><a href="#/work/${next.slug}"><span class="mono">Next →</span><div class="im"><img src="${img(next.thumb)}" alt="" loading="lazy"></div><h4>${esc(next.title)}</h4></a></nav>
+      ${endnav(p, prev, next)}
     </article>`;
   }
   function v3init() {
     const root = app.querySelector('.v3'); if (!root) return;
+    const strip = root.querySelector('.v3end.idx .strip'), cur = strip && strip.querySelector('.cur4'); if (cur && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.clientWidth) / 2;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
     // reveal
     // 화면에 들어오면 나타나고, 아래로 빠지면 다시 숨겨서 올렸다 내려도 매번 다시 나타남
@@ -280,7 +291,7 @@
       <div class="v3info ctr"><div class="mono">${esc(v.kicker)}</div><p class="kr">${esc(v.desc)}</p><div class="mono il">${esc(v.infoLine)}</div></div>
       ${stills}
       <section class="v3sec v4cr"><h2>CREDIT.</h2><div class="v3cred">${v.credit.map(([a, t]) => `<div><div class="mono">${esc(a)}</div><div class="kr">${esc(t)}</div></div>`).join('')}</div></section>
-      <nav class="v3end"><a href="#/work/${prev.slug}"><span class="mono">← Previous</span><div class="im"><img src="${img(prev.thumb)}" alt="" loading="lazy"></div><h4>${esc(prev.title)}</h4></a><a href="#/work/${next.slug}"><span class="mono">Next →</span><div class="im"><img src="${img(next.thumb)}" alt="" loading="lazy"></div><h4>${esc(next.title)}</h4></a></nav>
+      ${endnav(p, prev, next)}
       ${v.st ? `<div class="v4cnt mono" aria-hidden="true"><span class="n">SHOT 01 / ${pad(v.st.length)}</span><span class="d">·</span><span class="t">${tc(v.st[0][1])}</span><i><b></b></i></div>` : ''}
     </article>`;
   }
