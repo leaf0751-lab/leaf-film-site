@@ -44,8 +44,8 @@
       { title: 'STORYBOARD.', body: '웅크린 정지에서 각성까지, 5초의 흐름을 다섯 컷으로 나눴습니다.', blocks: [
         { k: 'row', timeline: true, ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
       { title: 'CHARACTER & ASSET.', body: '스컬핑에서 불꽃까지, 모델링 · 텍스처 · 시뮬레이션 순서로 이어집니다.', blocks: [
-        { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_c1', 'az_c2'] },
-        { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
+        { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_zb01', 'az_zb08'] },
+        { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_tx1', 'az_tx2', 'az_tx3'] },
         { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, prog: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
       { title: 'POST PROCESSING.', body: '클레이 렌더에서 최종 컷까지, 합성 과정을 와이퍼로 보여줍니다.', blocks: [
         { k: 'grid', label: 'BREAKDOWN · 9.7s', cols: 1, w: 380, loop: true, ratio: '9/16', items: ['az_px01'] }] },
@@ -53,8 +53,8 @@
         { k: 'credit', items: [['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher 13th Challenge · TOP 100'], ['TOOLS', 'C4D · Octane · ZBrush · Marvelous\nSubstance · EmberGen · AE']] }] }
     ]
   });
-  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@7b7ca90abcf6e07d62f866eca9de3fa051002838/'; /* AZOR 새 루프 (assets-az1 브랜치) */
-  const AZK = new Set(['az_mv', 'az_eg', 'az_px01']);
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@8ddf09a3cf56f5d916c92686d2c2111cb6581cd9/'; /* AZOR 새 루프 (assets-az1 브랜치) */
+  const AZK = new Set(['az_mv', 'az_eg', 'az_px01', 'az_zb01', 'az_zb08', 'az_tx1', 'az_tx2', 'az_tx3']);
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
   const PX3 = 'https://stuff-canary-27626137.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
