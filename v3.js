@@ -89,11 +89,29 @@
       infoLine: '개인 작업 · AI 프로젝트   /   40s · 16:9 FHD',
       st: [['v4_mc_01', 1.5], ['v4_mc_02', 7], ['v4_mc_03', 10], ['v4_mc_04', 12.5], ['v4_mc_05', 13.5], ['v4_mc_06', 19.3], ['v4_mc_07', 20], ['v4_mc_08', 22.6], ['v4_mc_09', 24], ['v4_mc_10', 25.3], ['v4_mc_11', 27.5], ['v4_mc_12', 32.3]],
       rows: [1, 1, 1, 1, 2, 1, 1, 1, 1, 1], sr: '20/9',
-      credit: [['ROLE', '개인 작업 · AI 프로젝트'], ['RUNTIME', '40s · 16:9 FHD'], ['TOOLS', 'AI 이미지 · 영상 생성\nAfter Effects · Premiere']] }
+      credit: [['ROLE', '개인 작업 · AI 프로젝트'], ['RUNTIME', '40s · 16:9 FHD'], ['TOOLS', 'AI 이미지 · 영상 생성\nAfter Effects · Premiere']] },
+    'ui': { cat: 'FIGMA UI MOTION  ·  16s LOOP  ·  2025', hr: '16/9', hero: 'v4_ui_h', dur: 16, mp4: 'https://lyf-film-assets.figma.site/vid/ui.mp4',
+      kicker: 'PERSONAL MOTION — FIGMA UI LOOP',
+      desc: '종이처럼 접히고 튀어나오는 Figma 작업 공간 —\n3D 오브젝트와 UI 레이어가 끊김 없이 이어지는 16초 루프 모션을 제작했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   16s · 16:9 FHD · Seamless Loop',
+      st: [['v4_ui_01', 0.6], ['v4_ui_02', 1.6], ['v4_ui_03', 2.5], ['v4_ui_04', 3.7], ['v4_ui_05', 4.4], ['v4_ui_06', 5.4], ['v4_ui_07', 6.4]],
+      rows: [1, 1, 2, 1, 2], sr: '16/9',
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['RUNTIME', '16s · 16:9 FHD · Loop'], ['TOOLS', 'Cinema 4D · Redshift\nAfter Effects · Figma']] },
+    '3di': { cat: '3D PRODUCT FILM  ·  50s  ·  2025', hr: '16/9', hero: 'v4_lg_h', dur: 50, mp4: 'https://lyf-film-assets.figma.site/vid/3di.mp4',
+      kicker: 'PERSONAL PRODUCT FILM — THE SCREEN THAT ROLLS',
+      desc: '거실 벽 앞에 놓인 OLED R이 천천히 펼쳐지는 순간 —\n빛과 공간 연출로 롤러블 TV의 우아함을 전달하는 50초 제품 필름을 기획했습니다.',
+      infoLine: '개인 작업 · 전 과정   /   50s · 16:9 FHD',
+      st: [['v4_lg_01', 1], ['v4_lg_02', 5], ['v4_lg_03', 9], ['v4_lg_04', 15], ['v4_lg_05', 19], ['v4_lg_06', 24], ['v4_lg_07', 29], ['v4_lg_08', 35], ['v4_lg_09', 38], ['v4_lg_10', 43]],
+      rows: [1, 1, 2, 1, 1, 2, 1, 1], sr: '16/9',
+      credit: [['ROLE', '개인 작업 · 전 과정'], ['RUNTIME', '50s · 16:9 FHD'], ['TOOLS', 'Cinema 4D · Redshift\nAfter Effects · Premiere']] }
   };
+  /* UI LOOPING · LG: 클립 → 상세페이지 (메인 배경은 기존 클립 영상) */
+  [['ui', 'Figma UI Motion · Loop', 'WATCH FILM · 0:16'], ['3di', '3D Product Film · 2025', 'WATCH FILM · 0:50']].forEach(([sl, sub, film]) => { const j = S.works.findIndex(w => w.slug === sl); if (j >= 0) S.works[j] = Object.assign({}, S.works[j], { type: 'film', sub, kind: sub, thumb: 'c_' + sl, hero: 'c_' + sl, heroRatio: '16/9', bgmp4: 'https://lyf-film-assets.figma.site/vid/' + sl + '.mp4', film, video: '', info: [], sections: [] }); });
   /* McLAREN: 클립 → 상세페이지가 있는 작업으로 (메인 배경은 기존 클립 영상 그대로) */
   const iM = S.works.findIndex(w => w.slug === 'mclaren');
   if (iM >= 0) S.works[iM] = Object.assign({}, S.works[iM], { type: 'film', kind: 'AI Cinematic Film', sub: 'AI Cinematic Film · 2026', thumb: 'c_mclaren', hero: 'c_mclaren', heroRatio: '20/9', bgmp4: 'https://lyf-film-assets.figma.site/vid/mclaren.mp4', film: 'WATCH FILM · 0:40', video: '', info: [], sections: [] });
+  /* 순서: … VOIDER → McLAREN → UI LOOPING → LG (피그마 07 · 08 · 09 페이지와 같게) */
+  { const a = S.works.findIndex(w => w.slug === 'mclaren'), b = S.works.findIndex(w => w.slug === 'ui'); if (a > b && b >= 0) S.works.splice(b, 0, S.works.splice(a, 1)[0]); }
   Object.keys(V4).forEach(s => { const j = S.works.findIndex(w => w.slug === s); if (j >= 0) S.works[j] = Object.assign({}, S.works[j], { v3: true, v4: V4[s], cls: 'az v4' + (V4[s].vt ? ' vt' : '') + (V4[s].posters ? ' vp' : '') }); });
   const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@3dd5da2a77b87f6e93f385444a33d97ae5d1f5b9/'; /* AZOR 새 루프 (assets-az1 브랜치) */
   const AZK = new Set(['az_mv', 'az_eg', 'az_px01', 'az_zb01', 'az_zb08', 'az_tx1', 'az_tx2', 'az_tx3']);
@@ -251,7 +269,7 @@
     let stills = '';
     if (v.st) {
       let k = 0;
-      stills = `<section class="v4s" aria-label="Stills">${v.rows.map(n => { const cells = v.st.slice(k, k + n).map(([key, t]) => { k++; return `<figure class="v4c" data-n="${k}" data-t="${t}" style="aspect-ratio:${v.sr}">${v4img(key, n > 1 ? sz2 : sz1).replace('<img ', '<img data-lb ')}</figure>`; }).join(''); return `<div class="v4r${n > 1 ? ' two' : ''}">${cells}</div>`; }).join('')}</section>`;
+      stills = `<section class="v4s" aria-label="Stills">${v.rows.map(n => { const cells = v.st.slice(k, k + n).map(([key, t]) => { k++; return `<figure class="v4c" data-n="${k}" data-t="${t}" style="aspect-ratio:${v.sr}">${v4img(key, n > 1 ? sz2 : sz1).replace('<img ', '<img data-lb ')}<figcaption class="v4l mono">SHOT ${pad(k)} / ${pad(v.st.length)}&nbsp;&nbsp;·&nbsp;&nbsp;${tc(t)}</figcaption></figure>`; }).join(''); return `<div class="v4r${n > 1 ? ' two' : ''}">${cells}</div>`; }).join('')}</section>`;
     }
     const posters = v.posters ? `<section class="v4p" aria-label="Posters"><div class="trk">${v.posters.map(([key, l], i) => `<figure class="pc" style="--d:${i * .12}s"><button type="button" class="pi" aria-label="${pad(i + 1)} ${esc(l)}">${v4img(key, '(max-width:760px) 75vw, 334px')}<span class="gl" aria-hidden="true"></span></button><figcaption class="mono">${pad(i + 1)}&nbsp;&nbsp;${esc(l)}</figcaption></figure>`).join('')}</div><div class="dots" aria-hidden="true">${v.posters.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></section>` : '';
     const links = p.behance ? `<div class="v3links"><a href="${p.behance}" target="_blank" rel="noopener"><span class="mono">BEHANCE</span><span>Project page ↗</span></a></div>` : '';
@@ -265,12 +283,34 @@
       ${v.st ? `<div class="v4cnt mono" aria-hidden="true"><span class="n">SHOT 01 / ${pad(v.st.length)}</span><span class="d">·</span><span class="t">${tc(v.st[0][1])}</span><i><b></b></i></div>` : ''}
     </article>`;
   }
+  /* 자체 영상 플레이어 — 사이트 톤 (모노 글자 · 1px 진행선) */
+  function vplayer(f, src) {
+    const ov = f.querySelector('.ov'); if (ov) ov.remove();
+    f.classList.add('vp4');
+    f.insertAdjacentHTML('beforeend', `<video class="mp4" src="${src}" autoplay playsinline preload="auto"></video><div class="vpc mono"><div class="sk"><i class="bf"></i><i class="pr"></i><b></b></div><div class="rw"><button type="button" class="pp">PAUSE</button><span class="tm">00:00 / 00:00</span><span class="sp"></span><button type="button" class="mu">SOUND ON</button><button type="button" class="fs">FULL</button></div></div>`);
+    const vd = f.querySelector('video.mp4'), c = f.querySelector('.vpc'), sk = c.querySelector('.sk'), pr = sk.querySelector('.pr'), bf = sk.querySelector('.bf'), kn = sk.querySelector('b'), pp = c.querySelector('.pp'), tm = c.querySelector('.tm'), mu = c.querySelector('.mu'), fs = c.querySelector('.fs');
+    const upd = () => { const d = vd.duration || 0, t = vd.currentTime || 0, r = d ? t / d : 0; pr.style.transform = `scaleX(${r})`; kn.style.left = r * 100 + '%'; tm.textContent = `${tc(t)} / ${tc(d)}`; if (vd.buffered.length && d) bf.style.transform = `scaleX(${vd.buffered.end(vd.buffered.length - 1) / d})`; };
+    const st = () => { pp.textContent = vd.paused ? 'PLAY' : 'PAUSE'; f.classList.toggle('paused', vd.paused); mu.textContent = vd.muted ? 'SOUND OFF' : 'SOUND ON'; };
+    ['timeupdate', 'loadedmetadata', 'progress', 'seeked'].forEach(e => vd.addEventListener(e, upd)); ['play', 'pause', 'volumechange'].forEach(e => vd.addEventListener(e, st));
+    vd.addEventListener('ended', () => { f.classList.add('show'); st(); });
+    const tg = () => { vd.paused ? vd.play().catch(() => {}) : vd.pause(); };
+    pp.addEventListener('click', e => { e.stopPropagation(); tg(); }); vd.addEventListener('click', tg);
+    mu.addEventListener('click', e => { e.stopPropagation(); vd.muted = !vd.muted; });
+    fs.addEventListener('click', e => { e.stopPropagation(); if (document.fullscreenElement) document.exitFullscreen(); else if (f.requestFullscreen) f.requestFullscreen(); else if (vd.webkitEnterFullscreen) vd.webkitEnterFullscreen(); });
+    let dr = false; const seek = e => { const r = sk.getBoundingClientRect(); if (vd.duration) vd.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * vd.duration; upd(); };
+    sk.addEventListener('pointerdown', e => { e.stopPropagation(); dr = true; sk.setPointerCapture(e.pointerId); sk.classList.add('dr'); seek(e); });
+    sk.addEventListener('pointermove', e => { if (dr) seek(e); }); const end = () => { dr = false; sk.classList.remove('dr'); }; sk.addEventListener('pointerup', end); sk.addEventListener('pointercancel', end);
+    sk.addEventListener('click', e => e.stopPropagation());
+    let hid; const show = () => { f.classList.add('show'); clearTimeout(hid); hid = setTimeout(() => { if (!vd.paused && !dr) f.classList.remove('show'); }, 2200); };
+    f.addEventListener('pointermove', show); f.addEventListener('pointerdown', show); show(); st();
+    vd.play().catch(() => { st(); });
+  }
   function v4init(root, p) {
     const v = p.v4, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches;
-    // 마스크 리빌: 이미지는 그대로, 덮개만 위→아래 (2칸 줄은 왼→오, 0.12s 차이)
+    // 등장: WORK 목록 카드와 같은 방식 (아래에서 떠오르며 흐림 → 선명, 같은 줄은 90ms 차이)
     const rows = [...root.querySelectorAll('.v4r')];
     if (!calm) {
-      rows.forEach(r => r.classList.add('rv4'));
+      rows.forEach(r => { r.classList.add('rv4'); [...r.children].forEach((c, i) => c.style.setProperty('--i', i)); });
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .01 });
       rows.forEach(r => io.observe(r));
     }
@@ -324,7 +364,7 @@
     let film = old.querySelector('.film');
     if (p.v4) {
       const v = p.v4, ov = film && film.querySelector('.ov');
-      if (!v.posters) { const f = document.createElement('div'); f.className = 'film v4f'; f.style.setProperty('--hr', v.hr); f.innerHTML = v4img(v.hero, v.vt ? '(max-width:760px) 80vw, 468px' : '(max-width:760px) 100vw, 1040px').replace(' loading="lazy"', ' fetchpriority="high"'); if (ov) { if (v.mp4) ov.dataset.mp4 = v.mp4; f.appendChild(ov); } film = f; }
+      if (!v.posters) { const f = document.createElement('div'); f.className = 'film v4f'; f.style.setProperty('--hr', v.hr); f.innerHTML = v4img(v.hero, v.vt ? '(max-width:760px) 80vw, 468px' : '(max-width:760px) 100vw, 1040px').replace(' loading="lazy"', ' fetchpriority="high"'); if (ov) { if (v.mp4) { ov.dataset.mp4 = v.mp4; f.addEventListener('click', e => { if (!e.target.closest('.ov')) return; e.stopPropagation(); e.preventDefault(); vplayer(f, v.mp4); }, true); } f.appendChild(ov); } film = f; }
       const tmp = document.createElement('div'); tmp.innerHTML = v4html(p, prev, next, '<i class="v3film"></i>');
       const art = tmp.firstElementChild, ph = art.querySelector('.v3film'); if (ph) ph.replaceWith(film);
       old.replaceWith(art); v3init(); v4init(art, p); toTop(); return;

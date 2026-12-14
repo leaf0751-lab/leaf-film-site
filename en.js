@@ -1,5 +1,9 @@
 // English translations: Korean text on the page -> English. Edit the right side to change wording.
 window.EN = {
+"종이처럼 접히고 튀어나오는 Figma 작업 공간 —\n3D 오브젝트와 UI 레이어가 끊김 없이 이어지는 16초 루프 모션을 제작했습니다.": "A Figma workspace that folds and pops like paper —\nI made a 16-second seamless loop where 3D objects and UI layers flow into each other.",
+"개인 작업 · 전 과정   /   16s · 16:9 FHD · Seamless Loop": "Solo · Full pipeline   /   16s · 16:9 FHD · Seamless Loop",
+"거실 벽 앞에 놓인 OLED R이 천천히 펼쳐지는 순간 —\n빛과 공간 연출로 롤러블 TV의 우아함을 전달하는 50초 제품 필름을 기획했습니다.": "The moment the OLED R slowly unrolls in a living room —\nI planned a 50-second product film that conveys a rollable TV's elegance through light and space.",
+"개인 작업 · 전 과정   /   50s · 16:9 FHD": "Solo · Full pipeline   /   50s · 16:9 FHD",
 "우주선 사고로 무중력에 던져진 MAX —\n당황한 캐릭터의 표정과 몸짓만으로 상황을 전달하는 33초 단편을 기획했습니다.": "MAX, thrown into zero gravity by a spaceship accident —\nI planned a 33-second short that tells the situation only through his flustered face and body language.",
 "개인 작업 · 전 과정   /   약 1개월   /   33s · 16:9 FHD": "Solo · Full pipeline   /   About 1 month   /   33s · 16:9 FHD",
 "약 1개월 · 33s · 16:9 FHD": "About 1 month · 33s · 16:9 FHD",
