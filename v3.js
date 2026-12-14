@@ -290,7 +290,7 @@
         if (bi === last) return; last = bi;
         const t = +cells[bi].dataset.t;
         nEl.textContent = `SHOT ${pad(+cells[bi].dataset.n)} / ${pad(n)}`; tEl.textContent = `${tc(t)} / ${tc(dur)}`; bar.style.transform = `scaleX(${Math.min(1, t / dur)})`;
-        cells.forEach((c, i) => c.classList.toggle('cur', i === bi));
+        cells.forEach((c, i) => c.classList.toggle('now', i === bi));
       };
       const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
       addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('hashchange', bye); upd();
