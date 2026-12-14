@@ -5,7 +5,7 @@ window.EN = {
 "작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.": "Before building, I set the character's silhouette, outfit and lighting through references.",
 "작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.": "Before building, I worked out the character's action and timing as a sketch animatic.",
 "챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.": "I sculpted the champion character myself and made the outfit, textures and fire FX.",
-"렌더 위에 빛 · 불꽃 · 연기를 한 겹씩 쌓아 최종 카드를 완성했습니다.": "I built the final card by layering light, fire and smoke over the render, one pass at a time.",
+"클레이 렌더에서 최종 컷까지, 합성 과정을 와이퍼로 보여줍니다.": "From clay render to final shot: the compositing process, shown as a wipe.",
 "개인 작업 · 전 과정": "Solo · Full pipeline",
 "3D 단편, 제품 필름, 캐릭터 작업을 합니다.": "I make 3D short films, product films and character work.",
 "기획과 콘티부터 렌더, 컴포지팅까지 직접 진행하며, 필요한 컷에는 AI를 함께 활용합니다.": "I handle everything from planning and storyboards to rendering and compositing, and bring in AI for the shots that need it.",

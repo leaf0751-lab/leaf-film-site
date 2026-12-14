@@ -47,7 +47,7 @@
         { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_c1', 'az_c2'] },
         { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
         { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, prog: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
-      { title: 'POST PROCESSING.', body: '렌더 위에 빛 · 불꽃 · 연기를 한 겹씩 쌓아 최종 카드를 완성했습니다.', blocks: [
+      { title: 'POST PROCESSING.', body: '클레이 렌더에서 최종 컷까지, 합성 과정을 와이퍼로 보여줍니다.', blocks: [
         { k: 'grid', label: 'BREAKDOWN · 9.7s', cols: 1, w: 380, loop: true, ratio: '9/16', items: ['az_px01'] }] },
       { title: 'CREDIT.', blocks: [
         { k: 'credit', items: [['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher 13th Challenge · TOP 100'], ['TOOLS', 'C4D · Octane · ZBrush · Marvelous\nSubstance · EmberGen · AE']] }] }
