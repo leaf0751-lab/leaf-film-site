@@ -1,5 +1,8 @@
 // English translations: Korean text on the page -> English. Edit the right side to change wording.
 window.EN = {
+"스컬핑에서 불꽃까지, 캐릭터 제작 과정을 모델링 · 텍스처 · 시뮬레이션 순서로 보여줍니다.": "From sculpt to fire: the character build, shown as modeling, texturing and simulation.",
+"웅크린 정지에서 각성까지, 5초의 동작과 타이밍을 다섯 컷으로 보여줍니다.": "From a crouched stillness to awakening: five seconds of motion and timing, in five cuts.",
+"뿔에서 조명까지, 캐릭터를 정한 레퍼런스를 다섯 갈래로 보여줍니다.": "From horns to lighting: the references that shaped the character, in five groups.",
 "봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다.\n5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.": "A character who regains his power by drawing a sealed sword.\nIn five seconds, the card moves from stillness to awakening.",
 "개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K": "Solo · Full pipeline   /   About 2–3 weeks   /   5s · Vertical 4K",
 "작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.": "Before building, I set the character's silhouette, outfit and lighting through references.",

@@ -39,11 +39,11 @@
     desc: '봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다.\n5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.',
     infoLine: '개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K',
     sections: [
-      { title: 'OVERVIEW.', body: '작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.', blocks: [
+      { title: 'OVERVIEW.', body: '뿔에서 조명까지, 캐릭터를 정한 레퍼런스를 다섯 갈래로 보여줍니다.', blocks: [
         { k: 'grid', label: 'REFERENCE', cols: 1, w: 640, ratio: '1/1', items: ['az_ref'], zones: [['HORNS', 0, 0, 38.6, 47], ['OUTFIT & CLOTH', 38.6, 0, 60.7, 47], ['HALO', 60.7, 0, 100, 47], ['ENVIRONMENT', 0, 47, 47, 100], ['LIGHTING', 47, 47, 100, 100]] }] },
-      { title: 'STORYBOARD.', body: '작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.', blocks: [
+      { title: 'STORYBOARD.', body: '웅크린 정지에서 각성까지, 5초의 동작과 타이밍을 다섯 컷으로 보여줍니다.', blocks: [
         { k: 'row', timeline: true, ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
-      { title: 'CHARACTER & ASSET.', body: '챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.', blocks: [
+      { title: 'CHARACTER & ASSET.', body: '스컬핑에서 불꽃까지, 캐릭터 제작 과정을 모델링 · 텍스처 · 시뮬레이션 순서로 보여줍니다.', blocks: [
         { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_c1', 'az_c2'] },
         { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
         { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, prog: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
