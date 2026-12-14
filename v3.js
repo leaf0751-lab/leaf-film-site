@@ -333,6 +333,8 @@
     const st = () => { pp.textContent = vd.paused ? 'PLAY' : 'PAUSE'; f.classList.toggle('paused', vd.paused); const lv = vd.muted ? 0 : vd.volume; vf.style.transform = `scaleX(${lv})`; vk.style.left = lv * 100 + '%'; vn.textContent = String(Math.round(lv * 100)).padStart(2, '0'); vs.setAttribute('aria-valuenow', Math.round(lv * 100)); mu.textContent = lv ? 'VOL' : 'MUTE'; };
     ['timeupdate', 'loadedmetadata', 'progress', 'seeked'].forEach(e => vd.addEventListener(e, upd)); ['play', 'pause', 'volumechange'].forEach(e => vd.addEventListener(e, st));
     vd.addEventListener('ended', () => { f.classList.add('show'); st(); });
+    /* 틀 비율을 영상 비율에 맞춰 좌우·위아래 검은 띠 없애기 (v4는 cover라 제외) */
+    if (!f.classList.contains('v4f')) vd.addEventListener('loadedmetadata', () => { if (vd.videoWidth && vd.videoHeight) f.style.aspectRatio = vd.videoWidth + ' / ' + vd.videoHeight; });
     const tg = () => { vd.paused ? vd.play().catch(() => {}) : vd.pause(); };
     pp.addEventListener('click', e => { e.stopPropagation(); tg(); }); vd.addEventListener('click', tg);
     mu.addEventListener('click', e => { e.stopPropagation(); if (vd.muted || !vd.volume) { vd.muted = false; if (!vd.volume) vd.volume = .6; } else vd.muted = true; });
