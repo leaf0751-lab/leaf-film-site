@@ -218,4 +218,4 @@
 .v3row.tl.scr:before{opacity:1}
 .lpb{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(58,58,62,.9);pointer-events:none}
 .lpb i{display:block;height:100%;width:0;background:#f5f5f2}
-@media (max-width:760px){.zt{grid-template-columns:repeat(3,1fr);row-gap:12px}}
+@media (max-width:760px){.zt{grid-template-columns:repeat(3,1fr);row-gap:12px}.v3row.tl{padding-bottom:0}.v3row.tl .tlbar,.v3row.tl:before{display:none}}

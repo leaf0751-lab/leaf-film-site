@@ -179,7 +179,7 @@
       tabs.forEach(t => t.addEventListener('click', () => set(t.classList.contains('on') ? null : t.dataset.z)));
     });
     // 스토리보드 타임라인
-    root.querySelectorAll('.v3row.tl').forEach(rw => {
+    if (!matchMedia('(max-width:760px)').matches) root.querySelectorAll('.v3row.tl').forEach(rw => {
       const figs = [...rw.querySelectorAll('figure')], bar = rw.querySelector('.tlbar'), n = figs.length;
       const at = p => { p = Math.max(0, Math.min(.9999, p)); const i = Math.floor(p * n); figs.forEach((f, j) => f.classList.toggle('dim', j !== i)); bar.style.setProperty('--p', p * 100 + '%'); rw.style.setProperty('--pp', p * 100 + '%'); rw.classList.add('scr'); };
       const off = () => { figs.forEach(f => f.classList.remove('dim')); rw.classList.remove('scr'); };
