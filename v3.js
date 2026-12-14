@@ -19,7 +19,7 @@
           { k: 'grid', label: 'TEXTURE · CAPE / ARMOR / SKIN (SUBSTANCE)', cols: 3, ratio: '344/510', items: ['v3_tx1', 'v3_tx2', 'v3_tx3'] },
           { k: 'carousel', label: 'ASSET · MODELING', items: [['v3_as1', '기계 팔'], ['v3_as2', '마스크'], ['v3_as3', '커넥터'], ['v3_as4', '인젝터'], ['v3_as5', '바이러스 키트'], ['v3_as6', '런처']] }] },
         { title: 'POST PROCESSING.', body: 'FX 합성 위주의 장면을 와이퍼와 레이어 브레이크다운으로 보여줍니다. 렌더 위에 빛 · 대기 · 불꽃 · 연기 같은 요소를 한 겹씩 쌓아 최종 컷을 완성했습니다.', blocks: [
-          { k: 'grid', label: 'VFX · FINAL SHOTS', cols: 1, loop: true, ratio: '1040/439', items: ['v3_m01', 'v3_i13', 'v3_m22'] },
+          { k: 'grid', label: 'VFX · FINAL SHOTS', cols: 1, loop: true, ratio: '1040/439', items: ['v3_px01', 'v3_i13', 'v3_m22'] },
           { k: 'grid', cols: 2, loop: true, ratio: '518/219', items: ['v3_m07', 'v3_i12'] }] },
         { title: 'AI PIPELINE.', body: '3D로 비효율적인 컷은 AI로 만들고, 컴포지팅으로 3D 컷과 톤을 맞춰 하나의 영상으로 이었습니다.', blocks: [
           { k: 'grid', cols: 2, loop: true, ratio: '518/217', items: ['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6'] }] },
@@ -32,10 +32,12 @@
   const i0 = S.works.findIndex(w => w.slug === V3.slug); if (i0 >= 0) S.works[i0] = V3;
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
-  const img = k => k && k.startsWith('v3_') ? `${ASSET3}img/${k}.webp` : `${ASSET}img/${k}.webp`;
+  const PX3 = 'https://launch-asset-16832532.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
+  const H3 = k => k.startsWith('v3_px') ? PX3 : ASSET3;
+  const img = k => k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
   const VID3 = 'https://hush-map-74517433.figma.site/';
-  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
-  const SM = /^v3_(m|i|src|ai)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
+  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10', 'v3_px01']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
+  const SM = /^v3_(m|i|src|ai|px)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
   const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
@@ -51,7 +53,7 @@
   function v3media(k, cls, sz) {
     if (!k) return `<div class="v3c empty ${cls || ''}"></div>`;
     if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline preload="none"></video></div>`;
-    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
+    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
   }
   function v3block(b) {
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
