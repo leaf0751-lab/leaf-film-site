@@ -32,7 +32,7 @@
   const i0 = S.works.findIndex(w => w.slug === V3.slug); if (i0 >= 0) S.works[i0] = V3;
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
-  const PX3 = 'https://poster-gains-33081927.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
+  const PX3 = 'https://pony-swept-60203024.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
   const H3 = k => k.startsWith('v3_px') ? PX3 : ASSET3;
   const img = k => k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
   const VID3 = 'https://hush-map-74517433.figma.site/';
