@@ -40,13 +40,13 @@
     infoLine: '개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K',
     sections: [
       { title: 'OVERVIEW.', body: '작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.', blocks: [
-        { k: 'grid', label: 'REFERENCE', cols: 1, w: 640, ratio: '1/1', items: ['az_ref'] }] },
+        { k: 'grid', label: 'REFERENCE', cols: 1, w: 640, ratio: '1/1', items: ['az_ref'], zones: [['HORNS', 0, 0, 38.6, 47], ['OUTFIT & CLOTH', 38.6, 0, 60.7, 47], ['HALO', 60.7, 0, 100, 47], ['ENVIRONMENT', 0, 47, 47, 100], ['LIGHTING', 47, 47, 100, 100]] }] },
       { title: 'STORYBOARD.', body: '작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.', blocks: [
-        { k: 'row', ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
+        { k: 'row', timeline: true, ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
       { title: 'CHARACTER & ASSET.', body: '챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.', blocks: [
         { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/502', items: ['az_c1', 'az_c2'] },
         { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
-        { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
+        { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, prog: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
       { title: 'POST PROCESSING.', body: '카메라와 동작은 고정된 조건이었고, 프레임 안의 공간과 합성으로 완성했습니다.', blocks: [
         { k: 'grid', label: 'BREAKDOWN · 9.7s', cols: 1, w: 380, loop: true, ratio: '9/16', items: ['az_px01'] }] },
       { title: 'CREDIT.', blocks: [
@@ -84,8 +84,8 @@
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
     const r = b.ratio || '2.37/1';
     if (b.k === 'loops') return h + `<div class="v3grid two">${b.items.map(([k, sz]) => `<div class="${sz === 'half' ? 'h' : 'f'}" style="aspect-ratio:${r}">${v3media(k, 'loop', sz === 'half' ? '(max-width:760px) 50vw, 520px' : '')}</div>`).join('')}</div>`;
-    if (b.k === 'row') return h + `<div class="v3grid v3row" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([k, c]) => `<figure><div style="aspect-ratio:${r}">${v3media(k, '', `(max-width:760px) 50vw, ${Math.round(1040 / b.items.length)}px`)}</div>${c ? `<figcaption class="kr">${esc(c)}</figcaption>` : ''}</figure>`).join('')}</div>`;
-    if (b.k === 'grid') return h + `<div class="v3grid" style="${b.w ? `max-width:${b.w}px;margin:0 auto;` : ''}grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
+    if (b.k === 'row') return h + `<div class="v3grid v3row${b.timeline ? ' tl' : ''}" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([k, c]) => `<figure><div style="aspect-ratio:${r}">${v3media(k, '', `(max-width:760px) 50vw, ${Math.round(1040 / b.items.length)}px`)}</div>${c ? `<figcaption class="kr">${esc(c)}</figcaption>` : ''}</figure>`).join('')}${b.timeline ? '<div class="tlbar" aria-hidden="true"><i></i></div>' : ''}</div>`;
+    if (b.k === 'grid') return h + `<div class="v3grid" style="${b.w ? `max-width:${b.w}px;margin:0 auto;` : ''}grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}${b.zones ? `<div class="zn">${b.zones.map(([n, x1, y1, x2, y2]) => `<i data-z="${esc(n)}" style="left:${x1}%;top:${y1}%;width:${x2 - x1}%;height:${y2 - y1}%"></i>`).join('')}</div>` : ''}${b.prog ? '<div class="lpb" aria-hidden="true"><i></i></div>' : ''}</div>`).join('')}</div>${b.zones ? `<div class="zt" style="max-width:${b.w || 1040}px">${b.zones.map(([n]) => `<button type="button" class="mono" data-z="${esc(n)}"><i></i>${esc(n)}</button>`).join('')}</div>` : ''}`;
     if (b.k === 'pair') return h + `<div class="v3pair">${b.items.map(([k, rr]) => { const [a, c] = rr.split('/').map(Number); return `<div style="flex:${a / c};aspect-ratio:${rr}">${v3media(k)}</div>`; }).join('')}</div>`;
     if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb data-full="${img(k)}">`).join('')}<div class="th">${b.items.map(([k], i) => `<button class="${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}" aria-label="${i + 1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;
     if (b.k === 'carousel') return h + `<div class="v3car"><div class="trk">${b.items.map(([k, n]) => `<figure class="tl"><div class="tc">${v3media(k)}<figcaption class="kr">${esc(n)}</figcaption></div></figure>`).join('')}</div><div class="ctl"><div class="pg"><i></i></div><span class="mono cnt">01 / ${String(b.items.length).padStart(2, '0')}</span></div></div>`;
@@ -146,10 +146,56 @@
         tl.addEventListener('pointermove', e => { if (gx !== null) return; const r = tl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tc.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; tc.style.setProperty('--gx', (x + .5) * 100 + '%'); tc.style.setProperty('--gy', (y + .5) * 100 + '%'); });
         tl.addEventListener('pointerleave', () => { tc.style.transform = ''; }); });
     });
+    if (root.classList.contains('az')) azInit(root, calm, touch);
     // lightbox for still images
     const lbs = [...root.querySelectorAll('img[data-lb]')];
     root.querySelectorAll('.v3c .xp').forEach(x => x.addEventListener('click', () => x.previousElementSibling && x.previousElementSibling.click()));
     lbs.forEach((im, i) => im.addEventListener('click', () => openLb(lbs.map(x => { const lv = x.nextElementSibling && x.nextElementSibling.matches('video.lp') ? x.nextElementSibling.dataset.src.replace(/_m\.mp4$/, '.mp4') : ''; return { s: x.dataset.full || x.currentSrc || x.src, v: lv }; }), i)));
+  }
+
+  /* AZOR 인터랙션 — 히어로 틸트 · 줄 페이드 · 레퍼런스 하이라이트 · 스토리보드 타임라인 · 루프 진행 바 */
+  function azInit(root, calm, touch) {
+    const film = root.querySelector('.film');
+    if (film && !calm) {
+      film.classList.add('tilt'); const gl = document.createElement('span'); gl.className = 'glare'; film.appendChild(gl);
+      if (!touch) {
+        film.addEventListener('pointermove', e => { if (film.classList.contains('playing')) return; const r = film.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; film.style.transform = `perspective(1200px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; film.style.setProperty('--gx', (x + .5) * 100 + '%'); film.style.setProperty('--gy', (y + .5) * 100 + '%'); film.classList.add('hov'); });
+        film.addEventListener('pointerleave', () => { film.style.transform = ''; film.classList.remove('hov'); });
+      }
+      // 무음 루프 미리보기: 데스크톱은 호버, 모바일은 화면에 보이면
+      const m = (S.works.find(w => w.slug === 'azor') || {}).video, id = m && (m.match(/vimeo\.com\/(\d+)/) || [])[1];
+      const pv = () => { if (!id || film.querySelector('iframe') || !film.querySelector('.ov')) return; const f = document.createElement('iframe'); f.className = 'pv'; f.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1`; f.allow = 'autoplay'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 400)); film.insertBefore(f, film.querySelector('.ov')); };
+      if (touch) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pv(); io.disconnect(); } }), { threshold: .5 }); io.observe(film); } else film.addEventListener('pointerenter', pv, { once: true });
+      film.addEventListener('click', () => { film.style.transform = ''; const p = film.querySelector('iframe.pv'); if (p) p.remove(); }, true);
+    }
+    // 설명글 줄 단위 페이드
+    const info = root.querySelector('.v3info.ctr'); if (info && !calm) info.classList.add('stg');
+    // 레퍼런스 하이라이트
+    root.querySelectorAll('.zn').forEach(zn => {
+      const cell = zn.parentElement, tabs = [...zn.closest('.v3sec').querySelectorAll('.zt button')], zs = [...zn.children];
+      const set = n => { cell.classList.toggle('zon', !!n); zs.forEach(z => z.classList.toggle('on', z.dataset.z === n)); tabs.forEach(t => t.classList.toggle('on', t.dataset.z === n)); };
+      zs.forEach(z => { z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(z.dataset.z); }); z.addEventListener('click', () => cell.querySelector('img').click()); });
+      zn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(null); });
+      tabs.forEach(t => t.addEventListener('click', () => set(t.classList.contains('on') ? null : t.dataset.z)));
+    });
+    // 스토리보드 타임라인
+    root.querySelectorAll('.v3row.tl').forEach(rw => {
+      const figs = [...rw.querySelectorAll('figure')], bar = rw.querySelector('.tlbar'), n = figs.length;
+      const at = p => { p = Math.max(0, Math.min(.9999, p)); const i = Math.floor(p * n); figs.forEach((f, j) => f.classList.toggle('dim', j !== i)); bar.style.setProperty('--p', p * 100 + '%'); rw.style.setProperty('--pp', p * 100 + '%'); rw.classList.add('scr'); };
+      const off = () => { figs.forEach(f => f.classList.remove('dim')); rw.classList.remove('scr'); };
+      const pos = e => { const r = rw.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+      let auto = 0, drag = false;
+      rw.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || drag) { cancelAnimationFrame(auto); auto = 0; at(pos(e)); } });
+      rw.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+      rw.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { drag = true; at(pos(e)); } });
+      addEventListener('pointerup', () => { if (drag) { drag = false; off(); } });
+      if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now(); const step = t => { const p = (t - t0) / 5000; if (p >= 1) { off(); auto = 0; return; } at(p); auto = requestAnimationFrame(step); }; auto = requestAnimationFrame(step); }), { threshold: .6 }); io.observe(rw); }
+    });
+    // 루프 진행 바
+    root.querySelectorAll('.lpb').forEach(pb => { const v = pb.parentElement.querySelector('video.lp'), i = pb.firstElementChild; if (!v) return; const tick = () => { if (v.duration) i.style.width = (v.currentTime / v.duration * 100) + '%'; if (document.contains(v)) requestAnimationFrame(tick); }; v.addEventListener('playing', () => requestAnimationFrame(tick), { once: true }); });
+    // 두 루프 동시 시작
+    const pv2 = [...root.querySelectorAll('.lpb')].map(pb => pb.parentElement.querySelector('video.lp')).filter(Boolean);
+    if (pv2.length === 2) pv2.forEach(v => v.addEventListener('playing', () => { const o = pv2.find(x => x !== v); if (o && !o.paused && Math.abs(o.currentTime - v.currentTime) > .08) o.currentTime = v.currentTime; }));
   }
 
 
