@@ -148,3 +148,31 @@
 .v3sec .intro,.v3 p{text-wrap:pretty}
 .v3c video::-webkit-media-controls,.v3c video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 /* v3 detail end */
+/* ===== AZOR v3 — 가운데 정렬 · 세로 영상 (.v3.az) ===== */
+.v3.az{text-align:center}
+.v3.az .v3head h1{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.02em;margin:20px 0 48px}
+.v3.az .film{width:min(380px,72vw);margin:0 auto;aspect-ratio:9/16}
+.v3links{display:flex;justify-content:center;gap:0;margin:32px auto 0;width:min(380px,72vw)}
+.v3links a{flex:1;display:flex;flex-direction:column;gap:8px;align-items:center}
+.v3links a span:last-child{font-size:14px;color:#f5f5f2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4a4e;transition:text-decoration-color .25s}
+.v3links a:hover span:last-child{text-decoration-color:#f5f5f2}
+.v3info.ctr{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:120px}
+.v3info.ctr p{max-width:720px;white-space:pre-line;font-weight:300}
+.v3info.ctr .il{opacity:.7;white-space:pre}
+.v3.az .v3pp{text-align:center}
+.v3.az .v3sec h2{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:.01em;font-size:26px}
+.v3.az .v3sec .intro{margin:0 auto 40px;max-width:640px;font-size:15px;font-weight:300}
+.v3.az .v3lab{margin:56px 0 16px}
+.v3.az .v3sec .intro + .v3lab{margin-top:0}
+.v3row figure{margin:0}
+.v3row figcaption{margin-top:12px;font-size:11px}
+.v3.az .v3cred{text-align:center;grid-template-columns:repeat(3,1fr);gap:46px}
+@media (max-width:760px){
+  .v3.az .v3head h1{font-size:36px;margin:14px 0 32px}
+  .v3links{width:100%}
+  .v3info.ctr{margin-top:72px;gap:20px}
+  .v3info.ctr p{font-size:16px}
+  .v3info.ctr .il{white-space:normal}
+  .v3row{grid-template-columns:repeat(3,1fr) !important}
+  .v3.az .v3cred{grid-template-columns:1fr;gap:28px}
+}

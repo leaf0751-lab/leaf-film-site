@@ -1,5 +1,12 @@
 // English translations: Korean text on the page -> English. Edit the right side to change wording.
 window.EN = {
+"봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다.\n5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.": "A character who regains his power by drawing a sealed sword.\nIn five seconds, the card moves from stillness to awakening.",
+"개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K": "Solo · Full pipeline   /   About 2–3 weeks   /   5s · Vertical 4K",
+"작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.": "Before building, I set the character's silhouette, outfit and lighting through references.",
+"작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.": "Before building, I worked out the character's action and timing as a sketch animatic.",
+"챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.": "I sculpted the champion character myself and made the outfit, textures and fire FX.",
+"카메라와 동작은 고정된 조건이었고, 프레임 안의 공간과 합성으로 완성했습니다.": "Camera and motion were fixed by the challenge, so I finished the piece through the space inside the frame and compositing.",
+"개인 작업 · 전 과정": "Solo · Full pipeline",
 "3D 단편, 제품 필름, 캐릭터 작업을 합니다.": "I make 3D short films, product films and character work.",
 "기획과 콘티부터 렌더, 컴포지팅까지 직접 진행하며, 필요한 컷에는 AI를 함께 활용합니다.": "I handle everything from planning and storyboards to rendering and compositing, and bring in AI for the shots that need it.",
 "약 6개월": "About 6 months",

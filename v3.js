@@ -30,14 +30,39 @@
       ]
     };
   const i0 = S.works.findIndex(w => w.slug === V3.slug); if (i0 >= 0) S.works[i0] = V3;
+  /* AZOR v3 — 쇼츠라 가벼운 구성 · 가운데 정렬 (.v3.az) */
+  const iA = S.works.findIndex(w => w.slug === 'azor');
+  if (iA >= 0) S.works[iA] = Object.assign({}, S.works[iA], {
+    v3: true, cls: 'az', h1: 'AZOR', cat: 'THE FALLEN DEITY  ·  5s VERTICAL CARD  ·  PWNISHER TOP 100  ·  2026', heroRatio: '9/16',
+    links: [['TOP 100 MONTAGE', 'Pwnisher · YouTube ↗', 'https://www.youtube.com/watch?v=MbNGuD7mCVw&t=423s'], ['BREAKDOWN', 'Instagram ↗', 'https://www.instagram.com/leefy.creative/reel/DdRLxBlpYm1/']],
+    kicker: 'PWNISHER 13TH COMMUNITY CHALLENGE — GAUNTLET OF GODS',
+    desc: '봉인된 칼을 뽑으며 힘을 되찾는 캐릭터를 기획했습니다.\n5초 안에 정적인 상태에서 각성까지의 변화가 보이도록 구성했습니다.',
+    infoLine: '개인 작업 · 전 과정   /   약 2~3주   /   5s · Vertical 4K',
+    sections: [
+      { title: 'OVERVIEW.', body: '작업 전 캐릭터의 실루엣 · 의상 · 빛을 레퍼런스로 먼저 정리했습니다.', blocks: [
+        { k: 'grid', label: 'REFERENCE', cols: 1, w: 640, ratio: '1/1', items: ['az_ref'] }] },
+      { title: 'STORYBOARD.', body: '작업 전 캐릭터 동작과 타이밍을 스케치 영상으로 먼저 정리했습니다.', blocks: [
+        { k: 'row', ratio: '3/4', items: [['az_s1', 'C01 0.0—0.6s'], ['az_s2', 'C02 0.6—1.4s'], ['az_s3', 'C03 1.4—2.2s'], ['az_s4', 'C04 2.2—3.0s'], ['az_s5', 'C05 3.0—5.0s']] }] },
+      { title: 'CHARACTER & ASSET.', body: '챔피언 캐릭터를 직접 스컬핑하고, 의상 · 텍스처 · 화염 FX까지 제작했습니다.', blocks: [
+        { k: 'grid', label: 'MODELING · ZBRUSH', cols: 2, w: 692, ratio: '344/516', items: ['az_c1', 'az_c2'] },
+        { k: 'grid', label: 'TEXTURE', cols: 3, ratio: '344/378', items: ['az_t1', 'az_t2', 'az_t3'] },
+        { k: 'grid', label: 'MARVELOUS · EMBERGEN  —  LOOP', cols: 2, loop: true, ratio: '518/460', items: ['az_mv', 'az_eg'] }] },
+      { title: 'POST PROCESSING.', body: '카메라와 동작은 고정된 조건이었고, 프레임 안의 공간과 합성으로 완성했습니다.', blocks: [
+        { k: 'grid', label: 'BREAKDOWN · 9.7s', cols: 1, w: 380, loop: true, ratio: '9/16', items: ['az_px01'] }] },
+      { title: 'CREDIT.', blocks: [
+        { k: 'credit', items: [['ROLE', '개인 작업 · 전 과정'], ['AWARD', 'Pwnisher 13th Challenge · TOP 100'], ['TOOLS', 'C4D · Octane · ZBrush · Marvelous\nSubstance · EmberGen · AE']] }] }
+    ]
+  });
+  const AZ = 'https://cdn.jsdelivr.net/gh/leaf0751-lab/leaf-film-site@7b7ca90abcf6e07d62f866eca9de3fa051002838/'; /* AZOR 새 루프 (assets-az1 브랜치) */
+  const AZK = new Set(['az_mv', 'az_eg', 'az_px01']);
   const ASSET = 'https://lyf-film-assets.figma.site/';
   const ASSET3 = 'https://hush-map-74517433.figma.site/';
   const PX3 = 'https://stuff-canary-27626137.figma.site/'; /* POST 브레이크다운 에셋 (v3_px*) */
   const H3 = k => k.startsWith('v3_px') ? PX3 : ASSET3;
-  const img = k => k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
+  const img = k => k && AZK.has(k.replace(/_s$/, '')) ? `${AZ}img/${k}.webp` : k && k.startsWith('v3_') ? `${H3(k)}img/${k}.webp` : `${ASSET}img/${k}.webp`;
   const VID3 = 'https://hush-map-74517433.figma.site/';
-  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10', 'v3_px01', 'v3_px22', 'v3_px07', 'v3_px13', 'v3_px19']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
-  const SM = /^v3_(m|i|src|ai|px)\d/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
+  const VL = new Set(['v3_ai1', 'v3_ai2', 'v3_ai3', 'v3_ai4', 'v3_ai5', 'v3_ai6', 'v3_i06', 'v3_i07', 'v3_i08', 'v3_i12', 'v3_i13', 'v3_m01', 'v3_m03', 'v3_m05', 'v3_m06', 'v3_m07', 'v3_m08', 'v3_m09', 'v3_m16', 'v3_m18', 'v3_m21', 'v3_m22', 'v3_src03', 'v3_x10', 'v3_px01', 'v3_px22', 'v3_px07', 'v3_px13', 'v3_px19', 'az_mv', 'az_eg', 'az_px01']); /* 루프 영상이 있는 칸 (vid/키.mp4 · 모바일/작은 칸은 키_m.mp4) */
+  const SM = /^(v3_(m|i|src|ai|px)\d|az_(mv|eg|px01)$)/; /* 작은 버전(_s, 1280px)이 있는 스틸 */
   const imgTag = (k, sz) => SM.test(k) ? `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 2560w" sizes="${sz || '(max-width:760px) 100vw, 1040px'}" alt="" loading="lazy" data-lb data-full="${img(k)}">` : `<img src="${img(k)}" alt="" loading="lazy" data-lb data-full="${img(k)}">`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function openLb(list, i) {
@@ -53,13 +78,14 @@
   function v3media(k, cls, sz) {
     if (!k) return `<div class="v3c empty ${cls || ''}"></div>`;
     if (k.startsWith('v:')) return `<div class="v3c ${cls || ''}"><video data-src="${ASSET}vid/${k.slice(2)}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none"></video></div>`;
-    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
+    return `<div class="v3c ${cls || ''}">${imgTag(k, sz)}${(cls || '').includes('loop') && VL.has(k) ? `<video class="lp" data-src="${AZK.has(k) ? AZ : k.startsWith('v3_px') ? PX3 : VID3}vid/${k}${sz || innerWidth <= 760 ? '_m' : ''}.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true"></video>` : ''}<span class="xp" aria-hidden="true">⤢</span></div>`;
   }
   function v3block(b) {
     let h = b.label ? `<div class="v3lab mono">${esc(b.label)}</div>` : '';
     const r = b.ratio || '2.37/1';
     if (b.k === 'loops') return h + `<div class="v3grid two">${b.items.map(([k, sz]) => `<div class="${sz === 'half' ? 'h' : 'f'}" style="aspect-ratio:${r}">${v3media(k, 'loop', sz === 'half' ? '(max-width:760px) 50vw, 520px' : '')}</div>`).join('')}</div>`;
-    if (b.k === 'grid') return h + `<div class="v3grid" style="grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
+    if (b.k === 'row') return h + `<div class="v3grid v3row" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([k, c]) => `<figure><div style="aspect-ratio:${r}">${v3media(k, '', `(max-width:760px) 50vw, ${Math.round(1040 / b.items.length)}px`)}</div>${c ? `<figcaption class="mono">${esc(c)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    if (b.k === 'grid') return h + `<div class="v3grid" style="${b.w ? `max-width:${b.w}px;margin:0 auto;` : ''}grid-template-columns:repeat(${b.cols || 2},1fr)">${b.items.map(k => `<div style="aspect-ratio:${r}">${v3media(k, b.loop ? 'loop' : '', (b.cols || 2) > 1 ? `(max-width:760px) ${b.cols > 2 ? 34 : 50}vw, ${Math.round(1040 / (b.cols || 2))}px` : '')}</div>`).join('')}</div>`;
     if (b.k === 'pair') return h + `<div class="v3pair">${b.items.map(([k, rr]) => { const [a, c] = rr.split('/').map(Number); return `<div style="flex:${a / c};aspect-ratio:${rr}">${v3media(k)}</div>`; }).join('')}</div>`;
     if (b.k === 'stage') return h + `<div class="v3stage" data-frames="${b.items.map(i => i[0]).join(',')}"><div class="vw" style="--r:${r}">${b.items.map(([k], i) => `<img src="${img(k)}" alt="" class="${i === b.items.length - 1 ? 'on' : ''}" data-lb data-full="${img(k)}">`).join('')}<div class="th">${b.items.map(([k], i) => `<button class="${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}" aria-label="${i + 1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div><div class="tabs">${b.items.map(([, l], i) => `<button class="mono ${i === b.items.length - 1 ? 'on' : ''}" data-i="${i}"><i></i>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;${esc(l)}</button>`).join('')}</div></div>`;
     if (b.k === 'carousel') return h + `<div class="v3car"><div class="trk">${b.items.map(([k, n]) => `<figure class="tl"><div class="tc">${v3media(k)}<figcaption class="kr">${esc(n)}</figcaption></div></figure>`).join('')}</div><div class="ctl"><div class="pg"><i></i></div><span class="mono cnt">01 / ${String(b.items.length).padStart(2, '0')}</span></div></div>`;
@@ -69,10 +95,11 @@
   }
   function v3html(p, prev, next, film) {
     const secs = p.sections.map((s, i) => `<section class="v3sec"><div class="no mono">${String(i + 1).padStart(2, '0')}</div><h2>${esc(s.title)}</h2>${s.head ? `<h3>${esc(s.head)}</h3>` : ''}${s.body ? `<p class="kr intro">${esc(s.body)}</p>` : ''}${s.blocks.map(v3block).join('')}</section>`).join('');
-    return `<article class="detail v3" data-prev="${prev.slug}" data-next="${next.slug}">
-      <header class="v3head"><div class="cat mono">${esc(p.sub)}</div><h1>${esc(p.title)}</h1></header>
+    return `<article class="detail v3 ${p.cls || ''}" data-prev="${prev.slug}" data-next="${next.slug}">
+      <header class="v3head"><div class="cat mono">${esc(p.cat || p.sub)}</div><h1>${esc(p.h1 || p.title)}</h1></header>
       ${film}
-      <div class="v3info"><p class="kr">${esc(p.desc || '')}</p><div class="cr">${p.info.map(([a, b]) => `<div><div class="mono">${a}</div><div class="kr">${esc(b)}</div></div>`).join('')}</div></div>
+      ${p.links ? `<div class="v3links">${p.links.map(([a, t, u]) => `<a href="${u}" target="_blank" rel="noopener"><span class="mono">${esc(a)}</span><span>${esc(t)}</span></a>`).join('')}</div>` : ''}
+      ${p.kicker ? `<div class="v3info ctr"><div class="mono">${esc(p.kicker)}</div><p class="kr">${esc(p.desc || '')}</p><div class="mono il">${esc(p.infoLine || '')}</div></div>` : `<div class="v3info"><p class="kr">${esc(p.desc || '')}</p><div class="cr">${p.info.map(([a, b]) => `<div><div class="mono">${a}</div><div class="kr">${esc(b)}</div></div>`).join('')}</div></div>`}
       <div class="v3pp mono">PROJECT / PROCESS</div>
       ${secs}
       <nav class="v3end"><a href="#/work/${prev.slug}"><span class="mono">← Previous</span><div class="im"><img src="${img(prev.thumb)}" alt="" loading="lazy"></div><h4>${esc(prev.title)}</h4></a><a href="#/work/${next.slug}"><span class="mono">Next →</span><div class="im"><img src="${img(next.thumb)}" alt="" loading="lazy"></div><h4>${esc(next.title)}</h4></a></nav>
