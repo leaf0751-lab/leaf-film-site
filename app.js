@@ -102,7 +102,7 @@
       <a class="logo" href="#/">Lyf</a>
       <a class="h" href="#/work">WORK</a>
       ${P.map(p => `<a class="p ${cur === p.slug ? 'on' : ''}" href="#/work/${p.slug}">${esc(p.title)}</a>`).join('')}
-      <a class="p lablink ${cur === 'lab' ? 'on' : ''}" href="#/lab">Interaction Lab ✦</a>
+      ${cur === 'lab' ? `<a class="p lablink on" href="#/lab">Interaction Lab ✦</a>` : ''}
       <div class="gap"></div>
       <a class="p ${page === 'about' ? 'on' : ''}" href="#/about">About</a><a class="p" href="#/about">Contact</a>
       <div class="gap"></div><div class="soc">${socials()}</div>
