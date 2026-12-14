@@ -5,7 +5,7 @@
   const S = window.SITE; if (!S) return;
   const V3 = {
       slug: 'silent', v3: true, tags: ['cinematic'], type: 'film', ratio: 426/180, title: 'SILENT', sub: '3D Cinematic Short Film · 2026', kind: 'Short Film',
-      thumb: 't_silent', bg: 'bg_silent', hero: 'v3_m15', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606',
+      thumb: 't_silent', bg: 'bg_silent', hero: 'v3_m15', heroRatio: '2.39/1', film: 'WATCH FILM · 1:12', video: 'https://vimeo.com/1244675606', filmSrc: 'vid/silent/index.m3u8',
       desc: '2055년, 고요해진 세계. 폐허와 거대한 시설, 깨어나는 존재, 행성 규모의 결말을 한 사람의 시선으로 담은 3D 시네마틱 단편.',
       info: [['RUNTIME', '1:12 · 2.39:1 · 24fps']],
       /* v3 상세: 항목 키가 'v:이름' 이면 vid/이름.mp4 무음 루프(화면에 보일 때 재생), 아니면 img/키.webp 정지 이미지 */
@@ -324,8 +324,11 @@
   function vplayer(f, src) {
     const ov = f.querySelector('.ov'); if (ov) ov.remove();
     f.classList.add('vp4');
-    f.insertAdjacentHTML('beforeend', `<video class="mp4" src="${src}" autoplay playsinline preload="auto"></video><div class="vpc mono"><div class="sk"><i class="bf"></i><i class="pr"></i><b></b></div><div class="rw"><button type="button" class="pp">PAUSE</button><span class="tm">00:00 / 00:00</span><span class="sp"></span><span class="vol"><button type="button" class="mu">VOL</button><span class="vs" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i class="vf"></i><b></b></span><span class="vn">100</span></span><button type="button" class="fs" aria-label="Fullscreen" title="Fullscreen"><span class="i1"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></span><span class="i2"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></span></button></div></div>`);
+    const hls = /\.m3u8($|\?)/.test(src);
+    f.insertAdjacentHTML('beforeend', `<video class="mp4" ${hls ? '' : `src="${src}"`} autoplay playsinline preload="auto"></video><div class="vpc mono"><div class="sk"><i class="bf"></i><i class="pr"></i><b></b></div><div class="rw"><button type="button" class="pp">PAUSE</button><span class="tm">00:00 / 00:00</span><span class="sp"></span><span class="vol"><button type="button" class="mu">VOL</button><span class="vs" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i class="vf"></i><b></b></span><span class="vn">100</span></span><button type="button" class="fs" aria-label="Fullscreen" title="Fullscreen"><span class="i1"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></span><span class="i2"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></span></button></div></div>`);
     const vd = f.querySelector('video.mp4'), c = f.querySelector('.vpc'), sk = c.querySelector('.sk'), pr = sk.querySelector('.pr'), bf = sk.querySelector('.bf'), kn = sk.querySelector('b'), pp = c.querySelector('.pp'), tm = c.querySelector('.tm'), mu = c.querySelector('.mu'), vs = c.querySelector('.vs'), vf = c.querySelector('.vf'), vk = vs.querySelector('b'), vn = c.querySelector('.vn'), fs = c.querySelector('.fs');
+    /* 원본 화질 스트리밍(HLS, 같은 사이트에서 제공): 사파리는 기본 재생, 그 외는 hls.js */
+    if (hls) { const mse = window.MediaSource && MediaSource.isTypeSupported && MediaSource.isTypeSupported('video/mp4; codecs="avc1.640033"'); if (!mse && vd.canPlayType('application/vnd.apple.mpegurl')) { vd.src = src; vd.play().catch(() => {}); } else { const go = () => { const h = new window.Hls({ startLevel: -1, capLevelToPlayerSize: false, maxBufferLength: 30 }); h.loadSource(src); h.attachMedia(vd); h.on(window.Hls.Events.MANIFEST_PARSED, () => vd.play().catch(() => { f.classList.add('paused'); })); f._hls = h; }; if (window.Hls) go(); else { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.light.min.js'; sc.onload = go; document.head.appendChild(sc); } } }
     const upd = () => { const d = vd.duration || 0, t = vd.currentTime || 0, r = d ? t / d : 0; pr.style.transform = `scaleX(${r})`; kn.style.left = r * 100 + '%'; tm.textContent = `${tc(t)} / ${tc(d)}`; if (vd.buffered.length && d) bf.style.transform = `scaleX(${vd.buffered.end(vd.buffered.length - 1) / d})`; };
     const st = () => { pp.textContent = vd.paused ? 'PLAY' : 'PAUSE'; f.classList.toggle('paused', vd.paused); const lv = vd.muted ? 0 : vd.volume; vf.style.transform = `scaleX(${lv})`; vk.style.left = lv * 100 + '%'; vn.textContent = String(Math.round(lv * 100)).padStart(2, '0'); vs.setAttribute('aria-valuenow', Math.round(lv * 100)); mu.textContent = lv ? 'VOL' : 'MUTE'; };
     ['timeupdate', 'loadedmetadata', 'progress', 'seeked'].forEach(e => vd.addEventListener(e, upd)); ['play', 'pause', 'volumechange'].forEach(e => vd.addEventListener(e, st));
@@ -416,6 +419,7 @@
     }
     const tmp = document.createElement('div'); tmp.innerHTML = v3html(p, prev, next, '<i class="v3film"></i>');
     const art = tmp.firstElementChild; art.querySelector('.v3film').replaceWith(film);
+    if (p.filmSrc && film && film.querySelector('.ov')) film.addEventListener('click', e => { if (!e.target.closest('.ov')) return; e.stopPropagation(); e.preventDefault(); vplayer(film, p.filmSrc); }, true);
     const hi = film && film.querySelector(':scope > img'); if (hi && p.hero && p.hero.startsWith('v3_')) { hi.src = img(p.hero); hi.srcset = `${img(p.hero + '_s')} 1280w, ${img(p.hero)} 2560w`; hi.sizes = '(max-width:760px) 100vw, 1040px'; }
     old.replaceWith(art); v3init(); toTop();
   }
