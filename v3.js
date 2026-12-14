@@ -244,7 +244,8 @@
   /* ---------- v4 간소화 상세 ---------- */
   const pad = n => String(n).padStart(2, '0');
   const tc = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
-  const v4img = (k, sz, cls) => `<img src="${img(k)}" srcset="${img(k + '_s')} 1280w, ${img(k)} 1920w" sizes="${sz}" alt="" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} data-full="${img(k)}">`;
+  const v4w = k => k.startsWith('v4_ok') ? [720, 1080] : k.startsWith('v4_vd') ? [800, 1600] : [1280, 1920];
+  const v4img = (k, sz, cls) => `<img src="${img(k)}" srcset="${img(k + '_s')} ${v4w(k)[0]}w, ${img(k)} ${v4w(k)[1]}w" sizes="${sz}" alt="" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} data-full="${img(k)}">`;
   function v4html(p, prev, next, film) {
     const v = p.v4, sz1 = '(max-width:760px) 100vw, 1040px', sz2 = '(max-width:760px) 50vw, 520px';
     let stills = '';
